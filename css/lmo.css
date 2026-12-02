@@ -1657,3 +1657,36 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
 /* Zoeken in de overlay: filters per soort boven de resultaten */
 .search-overlay-filters { margin: 0.25rem 0 0.5rem; }
 .search-all[hidden] { display: none; }
+
+/* Alle Page heroes (behalve home) zoals de gemeentehero: hoog blok onder
+   de nav, kruimelpad bovenin, titel/intro/labels verticaal in het midden. */
+.section.page-hero.is-dark:not([data-achtergrond]) {
+  --hero-top: 7.5rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 7.5rem;
+  padding-bottom: 7.5rem;
+  min-height: clamp(30rem, 100svh - var(--hero-top) - 1.5rem, 46rem);
+}
+.section.page-hero.is-dark:not([data-achtergrond]) > .page-hero-inner { width: 100%; }
+.section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb { position: absolute; top: 2.75rem; }
+@media (max-width: 991px) {
+  .section.page-hero.is-dark:not([data-achtergrond]) { --hero-top: 5.25rem; }
+}
+@media (max-width: 767px) {
+  .section.page-hero.is-dark:not([data-achtergrond]) {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+    min-height: clamp(26rem, 80svh, 36rem);
+  }
+  .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb { top: 1.75rem; }
+}
+
+/* Ruimte onder de hero: een los blok erna (agenda-evenement, gemeentekaart,
+   wit blok) zweeft er 1rem onder, zoals overal tussen losse blokken. */
+:is(main > .page-hero, [data-gemeente="hero"]) + * { margin-top: 1rem; }
+/* Nieuwslijst heeft zelf geen ruimte boven: geef hem de gewone sectieruimte */
+.page-hero + .news { padding-top: 7rem; }
+@media (max-width: 767px) { .page-hero + .news { padding-top: 4.5rem; } }
