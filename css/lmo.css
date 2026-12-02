@@ -1404,3 +1404,6 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
   [data-gemeente="fotoraster"] { grid-template-columns: 1fr; }
   [data-gemeente="fotoraster"] img { aspect-ratio: 4 / 3 !important; border-radius: 1rem; }
 }
+
+/* Gemeentepagina: kleine titels in de lijsten semibold, niet bold */
+[data-gemeente] :is(h3, h4) { font-weight: 600; }
