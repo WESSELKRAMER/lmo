@@ -1464,7 +1464,7 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
   z-index: 2;
   /* Links onder de content, op één lijn met de tekst van de hero */
   left: calc(var(--hero-zij) + max(2rem, (100% - 2 * var(--hero-zij) - var(--_typografie---ruimte--max-breedte, 120rem)) / 2));
-  bottom: 2.5rem;
+  bottom: 2.75rem;
   width: auto;
   height: 1.75rem;
   max-width: 9rem;
@@ -1473,10 +1473,6 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
   filter: brightness(0) invert(1);
   opacity: 0.9;
   pointer-events: none;
-}
-/* Met logo wat meer ruimte onderin de hero, zodat het onder de labels valt */
-[data-gemeente="hero"]:has([data-gemeente="hero-logo"]:not(.w-dyn-bind-empty, [src=""])) > .page-hero {
-  padding-bottom: 8.5rem;
 }
 [data-gemeente="hero-logo"]:is(.w-dyn-bind-empty, [src=""]) { display: none; }
 /* Het blok In cijfers staat nu niet meer direct naast de hero-section */
@@ -1500,9 +1496,6 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
     bottom: 1.75rem;
     height: 1.5rem;
     max-width: 7rem;
-  }
-  [data-gemeente="hero"]:has([data-gemeente="hero-logo"]:not(.w-dyn-bind-empty, [src=""])) > .page-hero {
-    padding-bottom: 6rem;
   }
 }
 
@@ -1571,4 +1564,26 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
   font-size: var(--_typografie---grootte--body-large);
   line-height: 1.55;
   letter-spacing: normal;
+}
+
+/* Gemeentehero: kruimelpad bovenin, logo onderin (beide links), titel,
+   intro en labels verticaal in het midden. Gelijke ruimte boven en onder
+   houdt het middenstuk precies gecentreerd. */
+[data-gemeente="hero"] > .section.page-hero.is-dark {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 7.5rem;
+  padding-bottom: 7.5rem;
+}
+[data-gemeente="hero"] > .page-hero .breadcrumb {
+  position: absolute;
+  top: 2.75rem;
+}
+@media (max-width: 767px) {
+  [data-gemeente="hero"] > .section.page-hero.is-dark {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+  [data-gemeente="hero"] > .page-hero .breadcrumb { top: 1.75rem; }
 }
