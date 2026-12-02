@@ -1465,9 +1465,11 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
   /* Links onder de content, op één lijn met de tekst van de hero */
   left: calc(var(--hero-zij) + max(2rem, (100% - 2 * var(--hero-zij) - var(--_typografie---ruimte--max-breedte, 120rem)) / 2));
   bottom: 2.75rem;
-  width: auto;
-  height: 1.75rem;
-  max-width: 9rem;
+  /* Vast vlak: brede logo's lopen tegen de breedte aan, vierkante tegen
+     de hoogte, zodat ze optisch ongeveer even groot ogen */
+  width: 9.5rem;
+  height: 2.75rem;
+  max-width: none;
   object-fit: contain;
   object-position: left bottom;
   filter: brightness(0) invert(1);
@@ -1494,8 +1496,8 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
   [data-gemeente="hero-logo"] {
     left: calc(var(--hero-zij) + 1.25rem);
     bottom: 1.75rem;
-    height: 1.5rem;
-    max-width: 7rem;
+    width: 8rem;
+    height: 2.25rem;
   }
 }
 
