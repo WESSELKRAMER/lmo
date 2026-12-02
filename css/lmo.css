@@ -1213,3 +1213,111 @@ html { scrollbar-gutter: stable; }
   background-color: var(--_kleuren---koraal--500, #f28658);
   color: var(--_kleuren---groen--950, #060f05);
 }
+
+/* ---------------------------------------------------------------
+   Gemeentepagina (CMS-template /gemeenten/<slug>).
+   Lege CMS-velden krijgen van Webflow .w-dyn-bind-empty; daarmee
+   verdwijnen labels, cijfers, tip, speerpunten en quote vanzelf.
+   --------------------------------------------------------------- */
+main:has([data-gemeente]) .page-hero .tag.w-dyn-bind-empty { display: none; }
+main:has([data-gemeente]) .stat:has(.stat-number.w-dyn-bind-empty) { display: none; }
+main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(.w-dyn-bind-empty))) { display: none; }
+[data-gemeente="tip"]:has(.w-dyn-bind-empty),
+[data-gemeente="speerpunten"]:has([data-gemeente="lijst"].w-dyn-bind-empty),
+[data-gemeente="praktijk"]:has([data-gemeente="voorbeelden"].w-dyn-bind-empty),
+[data-gemeente="quote"]:has(.testimonial-quote.w-dyn-bind-empty) { display: none; }
+
+/* Verhaal van de gemeente */
+[data-gemeente="tekst"] p {
+  margin: 0 0 1.25rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+[data-gemeente="tekst"] p:last-child { margin-bottom: 0; }
+[data-gemeente="over"] .article-heading { margin-top: 0; }
+
+/* Tip voor andere gemeenten (zijkolom) */
+[data-gemeente="tip"] {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background-color: var(--_kleuren---koraal--100, #fed9ca);
+}
+[data-gemeente="tip-tekst"] {
+  margin: 0.75rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--_kleuren---groen--950, #060f05);
+}
+[data-gemeente="over"] .article-meta .text-link { margin-top: 0.5rem; }
+
+/* Speerpunten 2027: kop links, lijst rechts */
+[data-gemeente="split"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 2rem 4rem;
+  align-items: start;
+}
+[data-gemeente="split"] .h2 { margin: 0; }
+[data-gemeente="lijst"] ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: speerpunt;
+}
+[data-gemeente="lijst"] li {
+  position: relative;
+  padding: 1.25rem 0 1.25rem 3.5rem;
+  border-top: 1px solid var(--_kleuren---zand--300, #d6cfbf);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  counter-increment: speerpunt;
+}
+[data-gemeente="lijst"] li:last-child { border-bottom: 1px solid var(--_kleuren---zand--300, #d6cfbf); }
+[data-gemeente="lijst"] li::before {
+  content: counter(speerpunt, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 1.35rem;
+  font-family: var(--_typografie---font--mono, "Google Sans Code", monospace);
+  font-size: 0.875rem;
+  color: var(--_kleuren---koraal--700, #b4532b);
+}
+
+/* Praktijkvoorbeelden: titel links, korte tekst rechts, per rij een lijn */
+[data-gemeente="voorbeelden"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  column-gap: 4rem;
+  margin-top: 2.5rem;
+}
+[data-gemeente="voorbeelden"] h3,
+[data-gemeente="voorbeelden"] p {
+  margin: 0;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--_kleuren---zand--400, #c4baa5);
+}
+[data-gemeente="voorbeelden"] h3 {
+  grid-column: 1;
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+[data-gemeente="voorbeelden"] p {
+  grid-column: 2;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+[data-gemeente="voorbeelden"] > :nth-last-child(-n + 2) { border-bottom: 1px solid var(--_kleuren---zand--400, #c4baa5); }
+
+@media (max-width: 767px) {
+  [data-gemeente="split"],
+  [data-gemeente="voorbeelden"] { grid-template-columns: minmax(0, 1fr); }
+  [data-gemeente="voorbeelden"] h3,
+  [data-gemeente="voorbeelden"] p { grid-column: 1; }
+  [data-gemeente="voorbeelden"] h3 { padding-bottom: 0.5rem; }
+  [data-gemeente="voorbeelden"] p { padding-top: 0; border-top: 0; }
+  [data-gemeente="voorbeelden"] > h3:nth-last-child(2) { border-bottom: 0; }
+  [data-gemeente="lijst"] li { padding-left: 2.75rem; font-size: 1.0625rem; }
+}
+/* Kaartje op de gemeentenkaart: zonder plekken geen cijferblok */
+.popup .shelter[hidden] { display: none; }

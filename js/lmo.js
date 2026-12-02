@@ -748,6 +748,9 @@ function lmoBouwKaart(blok, bron) {
       zet(".popup-title .h3", g.naam);
       var getallen = popup.querySelectorAll(".shelter-number");
       [g.azc, g.gemeentelijk, g.amv].forEach(function (n, i) { if (getallen[i]) getallen[i].textContent = n; });
+      // Zonder opvangplekken in het CMS het hele cijferblok weglaten.
+      var cijferBlok = getallen[0] && getallen[0].closest(".shelter");
+      if (cijferBlok) cijferBlok.hidden = g.azc === "–" && g.gemeentelijk === "–" && g.amv === "–";
       var citaat = popup.querySelector(".popup-quote");
       if (citaat) {
         citaat.textContent = g.uitdaging ? "“" + g.uitdaging + "”" : "";
