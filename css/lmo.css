@@ -1540,7 +1540,7 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-top: -0.5rem;
+  margin-top: 0;
   padding-left: 0.25rem;
 }
 [data-gemeente="tip"]:has([data-gemeente="tip-tekst"].w-dyn-bind-empty) + [data-gemeente="tip-afzender"] { display: none; }
