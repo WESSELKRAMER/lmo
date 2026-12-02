@@ -1418,6 +1418,7 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
   --hero-zij: 2rem;
   --hero-radius: 1.5rem;
   position: relative;
+  display: flow-root; /* margin van de hero blijft binnen de wrapper */
 }
 [data-gemeente="hero"] > .page-hero { position: relative; z-index: 1; }
 [data-gemeente="hero-beeld"] {
@@ -1462,12 +1463,12 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
   right: calc(var(--hero-zij) + 2.5rem);
   bottom: 2.5rem;
   width: auto;
-  height: 2.5rem;
-  max-width: 11rem;
+  height: 2rem;
+  max-width: 9rem;
   object-fit: contain;
   object-position: right bottom;
   filter: brightness(0) invert(1);
-  opacity: 0.8;
+  opacity: 0.7;
   pointer-events: none;
 }
 [data-gemeente="hero-logo"]:is(.w-dyn-bind-empty, [src=""]) { display: none; }
