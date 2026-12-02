@@ -1360,7 +1360,16 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
 
 /* Gemeentepagina: websiteknop als secundaire CTA in de zijkolom;
    zonder website in het CMS geen knop. */
-[data-gemeente="website"] { align-self: flex-start; }
+[data-gemeente="website"] { align-self: flex-start; color: var(--_kleuren---groen--950, #060f05); }
+/* Outline-knop op zand: donkere tekst en rand, bij hover een lichte zandvulling */
+[data-gemeente="website"] :is(.button-pill, .button-arrow).is-outline {
+  color: inherit;
+  border-color: var(--_kleuren---groen--950, #060f05);
+}
+.button[data-gemeente="website"]:hover :is(.button-pill, .button-arrow).is-outline {
+  background-color: var(--_kleuren---zand--200, #e8e3d9);
+  border-color: var(--_kleuren---groen--950, #060f05);
+}
 [data-gemeente="website"]:not([href^="http"]) { display: none; }
 .article-meta:not(:has([data-gemeente="website"][href^="http"])) { display: none; }
 
