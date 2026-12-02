@@ -1885,8 +1885,17 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
 }
 
 /* Onder een page hero meer lucht dan tussen andere losse blokken, zodat
-   een donker blok eronder (agenda-evenement) er niet tegenaan plakt. */
-main > :is(.page-hero, [data-gemeente="hero"]) + :is(*, .section, .event-section) { margin-top: 3rem; }
+   een donker blok eronder (agenda-evenement) er niet tegenaan plakt.
+   :not(#lmo-x) tilt de specificiteit boven de 1rem-regel voor losse blokken. */
+main > :is(.page-hero, [data-gemeente="hero"]) + :not(#lmo-x) { margin-top: 3rem; }
 @media (max-width: 767px) {
-  main > :is(.page-hero, [data-gemeente="hero"]) + :is(*, .section, .event-section) { margin-top: 2rem; }
+  main > :is(.page-hero, [data-gemeente="hero"]) + :not(#lmo-x) { margin-top: 2rem; }
+}
+
+/* Alle zwevende blokken even breed: evenement en kaart hadden een
+   maximale breedte (120rem) en werden op brede schermen smaller dan de
+   heroes en witte blokken; op mobiel zaten ze 0,25rem verder naar binnen. */
+.event, .municipalities-block { max-width: none; }
+@media (max-width: 767px) {
+  .event-section, .municipalities-section { padding-left: 1rem; padding-right: 1rem; }
 }
