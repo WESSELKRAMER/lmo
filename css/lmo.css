@@ -1899,3 +1899,28 @@ main > :is(.page-hero, [data-gemeente="hero"]) + :not(#lmo-x) { margin-top: 3rem
 @media (max-width: 767px) {
   .event-section, .municipalities-section { padding-left: 1rem; padding-right: 1rem; }
 }
+
+/* Page loader (zie lmoLoader in lmo.js). html.lmo-laden wordt in de head
+   gezet; dit vlak dekt de pagina af tot het script het echte paneel
+   neerzet. Valt het script weg, dan verdwijnt het vlak na 4 seconden. */
+html.lmo-laden::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9001;
+  background-color: var(--_kleuren---groen--900, #182a12);
+  animation: lmo-laden-weg 0s linear 4s forwards;
+}
+@keyframes lmo-laden-weg { to { visibility: hidden; } }
+.lmo-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--_kleuren---groen--900, #182a12);
+  pointer-events: none;
+}
+.lmo-loader__logo { width: clamp(10rem, 24vw, 20rem); aspect-ratio: 991 / 389; }
+.lmo-loader__logo svg { display: block; }
