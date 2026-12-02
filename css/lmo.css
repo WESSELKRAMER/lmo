@@ -179,12 +179,14 @@ html.lenis body { height: auto; }
   margin-right: -0.5rem;
   opacity: 0;
 }
-.text-link:hover .text-link-arrow.is-before {
+.text-link:hover .text-link-arrow.is-before,
+.route-card:is(:hover, :focus-visible) .text-link .text-link-arrow.is-before {
   width: 1.5rem;
   margin-right: 0;
   opacity: 1;
 }
-.text-link:hover .text-link-arrow:not(.is-before) {
+.text-link:hover .text-link-arrow:not(.is-before),
+.route-card:is(:hover, :focus-visible) .text-link .text-link-arrow:not(.is-before) {
   width: 0;
   margin-left: -0.5rem;
   opacity: 0;
@@ -1203,3 +1205,6 @@ html { scrollbar-gutter: stable; }
   margin-right: 0 !important;
   border-radius: 0 !important;
 }
+
+/* Twee routes: secundaire CTA met label onderaan de kaart (de kaart zelf is de link) */
+.route-card > .text-link { margin-top: auto; align-self: flex-start; }
