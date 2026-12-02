@@ -646,6 +646,33 @@ LMO.pagina(function odometer(root) {
 });
 
 
+/* Fotoraster op de gemeentepagina: de rechterfoto begint wat hoger en
+   schuift bij het scrollen soepel op één lijn met de linker. Alleen op
+   brede schermen met twee foto's; zonder JS of met reduced motion staan
+   ze gewoon naast elkaar. */
+LMO.pagina(function fotoOffset(root) {
+  var gsap = window.gsap;
+  if (!gsap || !window.ScrollTrigger) return;
+  var mm = gsap.matchMedia();
+  mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", function () {
+    root.querySelectorAll('[data-gemeente="fotoraster"]').forEach(function (raster) {
+      var fotos = Array.prototype.filter.call(raster.querySelectorAll("img"), function (img) {
+        return !img.classList.contains("w-dyn-bind-empty") && img.getAttribute("src");
+      });
+      if (fotos.length < 2) return;
+      gsap.fromTo(fotos[1], { y: "-4.5rem" }, {
+        y: 0, ease: "none",
+        scrollTrigger: { trigger: raster, start: "top 95%", end: "center 55%", scrub: 0.8 }
+      });
+      gsap.fromTo(fotos[0], { y: "1rem" }, {
+        y: 0, ease: "none",
+        scrollTrigger: { trigger: raster, start: "top 95%", end: "center 55%", scrub: 0.8 }
+      });
+    });
+  });
+  return function () { mm.revert(); };
+});
+
 function initDirectionalListHover() {
 
   const directionMap = {
