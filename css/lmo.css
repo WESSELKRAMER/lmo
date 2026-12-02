@@ -1246,7 +1246,7 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
 }
 [data-gemeente="tip-tekst"] {
   margin: 0.75rem 0 0;
-  font-size: 1.0625rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--_kleuren---groen--950, #060f05);
 }
@@ -1614,3 +1614,42 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
     min-height: clamp(26rem, 80svh, 36rem);
   }
 }
+
+/* Stage hero: intro in body-large zoals de andere heroes, secundaire
+   CTA met wit pijlblokje, foto smaller en gecentreerd */
+.stage-hero .lead {
+  max-width: 37.5rem;
+  font-size: var(--_typografie---grootte--body-large);
+  line-height: 1.55;
+  letter-spacing: normal;
+}
+.stage-hero .text-link.is-light .text-link-arrow {
+  background-color: var(--_kleuren---wit, #fff);
+  color: var(--_kleuren---groen--950, #060f05);
+}
+@media (min-width: 768px) {
+  .stage-hero .stage-hero-media {
+    width: min(80%, 60rem);
+    align-self: center;
+  }
+}
+
+/* Gemeenten raster: optioneel logo tussen naam en aantal voorbeelden.
+   Eenkleurig zodat alle logo's (ook het witte van Leiden) rustig ogen. */
+.member > img {
+  display: block;
+  width: auto;
+  max-width: 7.5rem;
+  height: 2rem;
+  object-fit: contain;
+  object-position: left center;
+  filter: brightness(0);
+  opacity: 0.7;
+}
+.member > img:is([src=""], :not([src]), [src*="placeholder"], .w-dyn-bind-empty) { display: none; }
+
+/* Contactpersoon uitgelicht: de wrapper rondt af (lmo.js animeert
+   van vierkant naar cirkel), de foto zelf niet */
+.contact-photo-wrap { border-radius: 3%; }
+.contact-photo { border-radius: 0; }
+@media (prefers-reduced-motion: reduce) { .contact-photo-wrap { border-radius: 50%; } }
