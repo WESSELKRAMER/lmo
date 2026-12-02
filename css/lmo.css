@@ -1322,3 +1322,22 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
 }
 /* Kaartje op de gemeentenkaart: zonder plekken geen cijferblok */
 .popup .shelter[hidden] { display: none; }
+
+/* Gemeentepagina: ook de donkere hero en het witte blok In cijfers
+   (kleur via de class, zonder data-achtergrond) zweven als los blok. */
+main:has([data-gemeente]) > .section:is(.is-white, .is-dark):not([data-achtergrond]) {
+  margin-left: 2rem;
+  margin-right: 2rem;
+  border-radius: 1.5rem;
+}
+main:has([data-gemeente]) > .section.page-hero { margin-top: 1rem; }
+main:has([data-gemeente]) > .section:is(.is-white, .is-dark, [data-achtergrond="wit"], [data-achtergrond="zand-donker"], [data-achtergrond="donker"])
+  + .section:is(.is-white, .is-dark):not([data-achtergrond]) { margin-top: 1rem; }
+@media (max-width: 767px) {
+  main:has([data-gemeente]) > .section:is(.is-white, .is-dark):not([data-achtergrond]) {
+    margin-left: 1rem;
+    margin-right: 1rem;
+    border-radius: 1rem;
+  }
+  main:has([data-gemeente]) > .section.page-hero { margin-top: 0.5rem; }
+}
