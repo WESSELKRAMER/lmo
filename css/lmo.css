@@ -1460,16 +1460,21 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
 [data-gemeente="hero-logo"] {
   position: absolute;
   z-index: 2;
-  right: calc(var(--hero-zij) + 2.5rem);
+  /* Links onder de content, op één lijn met de tekst van de hero */
+  left: calc(var(--hero-zij) + max(2rem, (100% - 2 * var(--hero-zij) - var(--_typografie---ruimte--max-breedte, 120rem)) / 2));
   bottom: 2.5rem;
   width: auto;
-  height: 2rem;
+  height: 1.75rem;
   max-width: 9rem;
   object-fit: contain;
-  object-position: right bottom;
+  object-position: left bottom;
   filter: brightness(0) invert(1);
-  opacity: 0.7;
+  opacity: 0.9;
   pointer-events: none;
+}
+/* Met logo wat meer ruimte onderin de hero, zodat het onder de labels valt */
+[data-gemeente="hero"]:has([data-gemeente="hero-logo"]:not(.w-dyn-bind-empty, [src=""])) > .page-hero {
+  padding-bottom: 7.5rem;
 }
 [data-gemeente="hero-logo"]:is(.w-dyn-bind-empty, [src=""]) { display: none; }
 /* Het blok In cijfers staat nu niet meer direct naast de hero-section */
@@ -1489,10 +1494,17 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
       rgb(24 42 18 / 0.55) 100%);
   }
   [data-gemeente="hero-logo"] {
-    right: calc(var(--hero-zij) + 1.25rem);
-    bottom: auto;
-    top: calc(var(--hero-top) + 1.5rem);
+    left: calc(var(--hero-zij) + 1.25rem);
+    bottom: 1.75rem;
     height: 1.5rem;
     max-width: 7rem;
   }
+  [data-gemeente="hero"]:has([data-gemeente="hero-logo"]:not(.w-dyn-bind-empty, [src=""])) > .page-hero {
+    padding-bottom: 5.5rem;
+  }
 }
+
+/* Gemeentepagina: ruimte boven het oranje Contact-blok optisch gelijk aan
+   de ruimte eronder tot de footergolf (alleen als er geen quote tussen zit). */
+main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) [data-gemeente="praktijk"] { padding-bottom: 2rem; }
+main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section:has(.cta-banner) { padding-top: 2rem; }
