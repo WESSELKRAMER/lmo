@@ -1576,6 +1576,8 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
   padding-top: 7.5rem;
   padding-bottom: 7.5rem;
 }
+/* In de flexkolom krimpt de container anders tot zijn inhoud en schuift hij naar het midden */
+[data-gemeente="hero"] > .page-hero > .page-hero-inner { width: 100%; }
 [data-gemeente="hero"] > .page-hero .breadcrumb {
   position: absolute;
   top: 2.75rem;
