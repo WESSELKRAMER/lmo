@@ -1407,3 +1407,91 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
 
 /* Gemeentepagina: kleine titels in de lijsten semibold, niet bold */
 [data-gemeente] :is(h3, h4) { font-weight: 600; }
+
+/* Gemeentepagina: hero met foto van de gemeente en subtiel logo.
+   De Page hero staat in [data-gemeente="hero"]; daarnaast een beeldlaag
+   (foto + gradient van donkergroen links naar licht rechts) op exact de
+   plek van het zwevende blok, en het logo klein en wit rechtsonder.
+   Zonder Hero foto blijft het de gewone donkergroene hero. */
+[data-gemeente="hero"] {
+  --hero-top: 7.5rem;
+  --hero-zij: 2rem;
+  --hero-radius: 1.5rem;
+  position: relative;
+}
+[data-gemeente="hero"] > .page-hero { position: relative; z-index: 1; }
+[data-gemeente="hero-beeld"] {
+  position: absolute;
+  top: var(--hero-top);
+  left: var(--hero-zij);
+  right: var(--hero-zij);
+  bottom: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: var(--hero-radius);
+  background-color: var(--_kleuren---groen--900, #182a12);
+}
+[data-gemeente="hero-foto"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+[data-gemeente="hero-beeld"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg,
+    rgb(24 42 18 / 1) 0%,
+    rgb(24 42 18 / 0.95) 30%,
+    rgb(24 42 18 / 0.6) 60%,
+    rgb(24 42 18 / 0.15) 100%);
+}
+/* Met foto: de hero zelf transparant, zodat de beeldlaag zichtbaar is */
+[data-gemeente="hero"]:has([data-gemeente="hero-foto"]:not(.w-dyn-bind-empty, [src=""])) > .page-hero {
+  background-color: transparent;
+}
+[data-gemeente="hero"]:not(:has([data-gemeente="hero-foto"]:not(.w-dyn-bind-empty, [src=""]))) [data-gemeente="hero-beeld"] {
+  display: none;
+}
+[data-gemeente="hero-logo"] {
+  position: absolute;
+  z-index: 2;
+  right: calc(var(--hero-zij) + 2.5rem);
+  bottom: 2.5rem;
+  width: auto;
+  height: 2.5rem;
+  max-width: 11rem;
+  object-fit: contain;
+  object-position: right bottom;
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+  pointer-events: none;
+}
+[data-gemeente="hero-logo"]:is(.w-dyn-bind-empty, [src=""]) { display: none; }
+/* Het blok In cijfers staat nu niet meer direct naast de hero-section */
+[data-gemeente="hero"] + .section:is(.is-white, .is-dark, [data-achtergrond="wit"], [data-achtergrond="zand-donker"], [data-achtergrond="donker"]) {
+  margin-top: 1rem;
+}
+@media (max-width: 991px) {
+  [data-gemeente="hero"] { --hero-top: 5.25rem; }
+}
+@media (max-width: 767px) {
+  [data-gemeente="hero"] { --hero-zij: 1rem; --hero-radius: 1rem; }
+  /* Smal scherm: tekst loopt over de hele breedte, dus overal donker genoeg */
+  [data-gemeente="hero-beeld"]::after {
+    background-image: linear-gradient(0deg,
+      rgb(24 42 18 / 1) 0%,
+      rgb(24 42 18 / 0.85) 55%,
+      rgb(24 42 18 / 0.55) 100%);
+  }
+  [data-gemeente="hero-logo"] {
+    right: calc(var(--hero-zij) + 1.25rem);
+    bottom: auto;
+    top: calc(var(--hero-top) + 1.5rem);
+    height: 1.5rem;
+    max-width: 7rem;
+  }
+}
