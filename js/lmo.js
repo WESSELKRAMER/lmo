@@ -562,6 +562,90 @@ LMO.pagina(function tekstlinks(root) {
 /* ---------------------------------------------------------------
    Directional List Hover — Osmo Supply (ongewijzigd overgenomen)
    --------------------------------------------------------------- */
+/* Cijfers als odometer: elk cijfer rolt als een teller naar zijn waarde
+   zodra het blok in beeld komt, per getal na elkaar. Tekens die geen cijfer
+   zijn ("ca. ", punten) blijven staan. Schermlezers lezen de gewone tekst;
+   bij 'minder beweging' blijft alles zoals het is. */
+LMO.pagina(function odometer(root) {
+  var gsap = window.gsap;
+  if (!gsap || !window.ScrollTrigger) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var RONDES = 2;            // het cijfer draait één keer helemaal rond voor het stopt
+  var opruim = [];
+
+  root.querySelectorAll(".stats-row").forEach(function (rij) {
+    var getallen = Array.prototype.slice.call(rij.querySelectorAll(".stat-number"))
+      .filter(function (el) { return /\d/.test(el.textContent); });
+    if (!getallen.length) return;
+
+    var stroken = getallen.map(function (el) {
+      var tekst = el.textContent;
+      el.setAttribute("data-lmo-odo", tekst);
+      el.textContent = "";
+      var sr = document.createElement("span");
+      sr.className = "lmo-sr";
+      sr.textContent = tekst;
+      var beeld = document.createElement("span");
+      beeld.setAttribute("aria-hidden", "true");
+      beeld.className = "lmo-odo";
+      var perGetal = [];
+      tekst.split("").forEach(function (teken) {
+        if (!/\d/.test(teken)) { beeld.appendChild(document.createTextNode(teken)); return; }
+        var kolom = document.createElement("span");
+        kolom.className = "lmo-odo-kolom";
+        var maat = document.createElement("span");
+        maat.className = "lmo-odo-maat";
+        maat.textContent = teken;
+        var strook = document.createElement("span");
+        strook.className = "lmo-odo-strook";
+        for (var r = 0; r < RONDES; r++) {
+          for (var c = 0; c < 10; c++) {
+            var cijfer = document.createElement("span");
+            cijfer.textContent = c;
+            strook.appendChild(cijfer);
+          }
+        }
+        kolom.appendChild(maat);
+        kolom.appendChild(strook);
+        beeld.appendChild(kolom);
+        perGetal.push({ strook: strook, doel: (RONDES - 1) * 10 + Number(teken) });
+      });
+      el.appendChild(sr);
+      el.appendChild(beeld);
+      return perGetal;
+    });
+
+    var tl = gsap.timeline({ paused: true });
+    stroken.forEach(function (perGetal, i) {
+      perGetal.forEach(function (k, j) {
+        gsap.set(k.strook, { xPercent: -50, yPercent: 0 });
+        tl.to(k.strook, {
+          yPercent: -100 * k.doel / (RONDES * 10),
+          duration: 1.4 + j * 0.12,
+          ease: "power3.out"
+        }, i * 0.3 + j * 0.04);
+      });
+    });
+    var st = window.ScrollTrigger.create({
+      trigger: rij, start: "top 85%", once: true,
+      onEnter: function () { tl.play(); }
+    });
+
+    opruim.push(function () {
+      st.kill();
+      tl.kill();
+      getallen.forEach(function (el) {
+        el.textContent = el.getAttribute("data-lmo-odo");
+        el.removeAttribute("data-lmo-odo");
+      });
+    });
+  });
+
+  return function () { opruim.forEach(function (f) { f(); }); };
+});
+
+
 function initDirectionalListHover() {
 
   const directionMap = {

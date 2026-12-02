@@ -1510,3 +1510,24 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
    de ruimte eronder tot de footergolf (alleen als er geen quote tussen zit). */
 main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) [data-gemeente="praktijk"] { padding-bottom: 2rem; }
 main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section:has(.cta-banner) { padding-top: 2rem; }
+
+/* Odometer voor de cijfers (lmo.js): elke cijferkolom is zo breed als het
+   eindcijfer en knipt alleen verticaal; de strook rolt erin omhoog. */
+.lmo-odo { white-space: nowrap; }
+.lmo-odo-kolom {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  clip-path: inset(0 -0.5em);
+}
+.lmo-odo-maat { visibility: hidden; }
+.lmo-odo-strook {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+}
+.lmo-odo-strook > span { display: block; }
