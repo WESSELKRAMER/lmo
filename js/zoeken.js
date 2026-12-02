@@ -1,9 +1,11 @@
 /* Leernetwerk Menswaardige Opvang — zoeken.
    Figma: "LMO - Zoeken Overlay" en "LMO - Zoekresultaten" (desktop + mobiel).
 
-   - Overlay: opent vanuit de zoekknop in de nav (en met "/"). Suggesties,
-     "Direct naar" (beste 3), veel gezocht en een knop naar alle resultaten.
-     Pijltjes kiezen, Enter opent, Esc sluit.
+   - Overlay: opent vanuit de zoekknop in de nav (en met "/"). Zoeken gebeurt
+     helemaal in de overlay: suggesties, alle resultaten met filters per soort
+     en veel gezocht. Een suggestie of tag vult het zoekveld. Het hero-formulier,
+     het zoekveld in het mobiele menu en links naar /zoeken?q=… openen de
+     overlay. Pijltjes kiezen, Enter opent, Esc sluit.
    - Resultatenpagina /zoeken?q=…: element met data-lmo-zoekresultaten wordt
      gevuld met zoekbalk, filters per soort, sorteren, resultaten en paginering.
      Een element met data-lmo-zoektitel krijgt de kop ("24 resultaten voor …").
@@ -201,7 +203,7 @@
      ================================================================= */
 
   var overlay, paneel, invoer, lijst, kolommen, leegMelding, onderKnop, toetsen, veelBlok, trigger, laatsteFocus;
-  var opties = [], actief = -1, open = false, indexData = null;
+  var opties = [], actief = -1, open = false, indexData = null, soortFilter = "";
 
   function bouwOverlay() {
     overlay = document.createElement("div");
@@ -252,7 +254,17 @@
     veelBlok = overlay.querySelector(".search-popular");
 
     overlay.addEventListener("click", function (e) {
-      if (e.target.closest("[data-zoek-sluit]")) sluit();
+      if (e.target.closest("[data-zoek-sluit]")) { sluit(); return; }
+      var f = e.target.closest(".search-filter");
+      if (f) { soortFilter = f.dataset.soort || ""; teken(true); return; }
+      var term = e.target.closest("[data-q]");
+      if (term) { e.preventDefault(); zoekOp(term.dataset.q); return; }
+      var res = e.target.closest(".search-direct");
+      if (res) {
+        var href = res.getAttribute("href");
+        if (!href || href === "#") { e.preventDefault(); return; }
+        sluit(true);
+      }
     });
     overlay.querySelector(".search-bar").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -260,6 +272,7 @@
     });
     var wacht;
     invoer.addEventListener("input", function () {
+      soortFilter = "";
       clearTimeout(wacht);
       wacht = setTimeout(teken, 60);
     });
@@ -277,12 +290,24 @@
     });
   }
 
-  function teken() {
+  // Zoekterm in het veld zetten en meteen de resultaten tonen.
+  function zoekOp(q) {
+    invoer.value = q;
+    soortFilter = "";
+    teken();
+    invoer.focus();
+  }
+
+  function teken(houdFocus) {
+    if (!indexData) return;
     var q = invoer.value;
     var heeft = q.trim().length > 0;
     var res = heeft ? zoek(indexData, q) : [];
     var sugg = heeft ? suggesties(indexData, q, 5) : [];
-    var direct = res.slice(0, 3);
+    var tellingen = {};
+    res.forEach(function (i) { tellingen[i.soort] = (tellingen[i.soort] || 0) + 1; });
+    if (soortFilter && !tellingen[soortFilter]) soortFilter = "";
+    var direct = soortFilter ? res.filter(function (i) { return i.soort === soortFilter; }) : res;
     var ts = termen(q);
     var html = "";
 
@@ -290,15 +315,26 @@
       html += '<div class="search-column is-suggestions" role="group" aria-labelledby="lmo-zoek-kop-sugg">' +
         '<p class="search-column-heading" id="lmo-zoek-kop-sugg">Suggesties</p><div class="search-suggestion-list">' +
         sugg.map(function (s, i) {
-          return '<a class="search-suggestion" role="option" id="lmo-zoek-s' + i + '" href="' + esc(zoekUrl(s)) + '">' +
+          return '<a class="search-suggestion" role="option" id="lmo-zoek-s' + i + '" href="#" data-q="' + esc(s) + '">' +
             '<span class="search-suggestion-icon">' + SVG_ZOEK_KLEIN + "</span>" +
             '<span class="search-suggestion-text">' + suggestieHTML(s, q) + "</span>" +
             '<span class="search-arrow-box">' + SVG_PIJL_KLEIN + "</span></a>";
         }).join("") + "</div></div>";
     }
     if (direct.length) {
+      var soorten = SOORT_VOLGORDE.filter(function (s) { return tellingen[s]; });
+      var filterHTML = soorten.length > 1
+        ? '<div class="search-filters search-overlay-filters" role="group" aria-label="Filter op soort">' +
+          [["", "Alles", res.length]].concat(soorten.map(function (s) { return [s, SOORTEN[s].meervoud, tellingen[s]]; }))
+            .map(function (k) {
+              var aan = soortFilter === k[0];
+              return '<button type="button" class="search-filter' + (aan ? " is-active" : "") + '" data-soort="' + k[0] + '" aria-pressed="' + aan + '">' +
+                '<span class="search-filter-label">' + esc(k[1]) + '</span><span class="search-filter-count">' + k[2] + "</span></button>";
+            }).join("") + "</div>"
+        : "";
       html += '<div class="search-column is-direct" role="group" aria-labelledby="lmo-zoek-kop-direct">' +
-        '<p class="search-column-heading" id="lmo-zoek-kop-direct">Direct naar</p><div class="search-direct-list">' +
+        '<p class="search-column-heading" id="lmo-zoek-kop-direct">' + (res.length === 1 ? "1 resultaat" : res.length + " resultaten") + "</p>" +
+        filterHTML + '<div class="search-direct-list">' +
         direct.map(function (item, i) {
           var soort = SOORTEN[item.soort] || SOORTEN.nieuws;
           var meta = metaTekst(item, false);
@@ -325,11 +361,12 @@
     leegMelding.hidden = !leegMelding.textContent;
 
     toetsen.hidden = !heeft;
-    onderKnop.innerHTML = res.length
-      ? knopHTML("Alle " + res.length + " resultaten voor “" + q.trim() + "”", zoekUrl(q.trim()), "search-all-button")
-      : "";
-    var kort = onderKnop.querySelector(".button-roll-text");
-    if (kort) kort.setAttribute("data-kort", "Alle " + res.length + " resultaten");
+    onderKnop.innerHTML = "";
+    onderKnop.hidden = true;
+    if (houdFocus === true) {
+      var f = kolommen.querySelector(".search-filter.is-active");
+      if (f) f.focus({ preventScroll: true });
+    }
   }
 
   function zet(i, stil) {
@@ -349,14 +386,17 @@
     var q = invoer.value.trim();
     // Alleen een expliciet met de pijltjes gekozen optie volgen; anders zoeken.
     var o = opties[actief];
-    if (o && o.dataset.gekozen === "1") { ga(o.getAttribute("href")); return; }
-    if (q) ga(zoekUrl(q));
+    if (o && o.dataset.gekozen === "1") { o.click(); return; }
+    if (!q) return;
+    teken();
+    // Mobiel: toetsenbord weg zodat de resultaten in beeld komen.
+    if (!window.matchMedia("(min-width: 768px)").matches) invoer.blur();
   }
 
   function vulVeelGezocht() {
     var tags = overlay.querySelector(".search-tags");
     tags.innerHTML = (indexData.veelGezocht || []).map(function (t) {
-      return '<a class="tag" href="' + esc(zoekUrl(t)) + '">' + esc(t) + "</a>";
+      return '<a class="tag" href="#" data-q="' + esc(t) + '">' + esc(t) + "</a>";
     }).join("");
     veelBlok.hidden = !(indexData.veelGezocht || []).length;
   }
@@ -377,13 +417,17 @@
   }
 
   function openOverlay(beginTekst) {
-    if (open) return;
+    if (open) {
+      if (typeof beginTekst === "string") zoekOp(beginTekst);
+      return;
+    }
     open = true;
     laatsteFocus = document.activeElement;
+    soortFilter = "";
+    if (typeof beginTekst === "string") invoer.value = beginTekst;
     laadIndex().then(function (data) {
       indexData = data;
       vulVeelGezocht();
-      if (typeof beginTekst === "string") invoer.value = beginTekst;
       teken();
     });
     overlay.hidden = false;
@@ -405,7 +449,7 @@
     setTimeout(function () { invoer.focus(); invoer.select(); }, 30);
   }
 
-  function sluit() {
+  function sluit(geenFocus) {
     if (!open) return;
     open = false;
     document.documentElement.classList.remove("lmo-search-open");
@@ -422,12 +466,16 @@
       setTimeout(klaar, 500);  // ook als de animatie niet afloopt (bijv. tab op de achtergrond)
     } else klaar();
     var terug = trigger || laatsteFocus;
-    if (terug && terug.focus) terug.focus();
+    if (geenFocus !== true && terug && terug.focus) terug.focus({ preventScroll: true });
   }
 
   function initOverlay() {
     bouwOverlay();
-    if (window.LMO) window.LMO.sluitZoeken = sluit;  // lmo.js sluit het paneel bij een paginawissel
+    if (window.LMO) {
+      window.LMO.sluitZoeken = function () { sluit(true); };  // lmo.js sluit het paneel bij een paginawissel
+      window.LMO.zoek = openOverlay;                           // mobiel menu en andere zoekvelden
+    }
+    window.lmoZoek = openOverlay;
     // Met pijltjes gekozen opties volgen bij Enter; muis-hover niet.
     invoer.addEventListener("keydown", function (e) {
       if ((e.key === "ArrowDown" || e.key === "ArrowUp") && opties[actief]) {
@@ -438,7 +486,7 @@
 
     trigger = document.querySelector(".nav .search-button");
     if (trigger) {
-      trigger.setAttribute("href", ZOEKPAGINA);
+      trigger.setAttribute("href", "#zoeken");
       trigger.setAttribute("role", "button");
       trigger.setAttribute("aria-haspopup", "dialog");
       trigger.setAttribute("aria-controls", "lmo-zoek");
@@ -457,6 +505,20 @@
         if (e.key === " ") { e.preventDefault(); trigger.click(); }
       });
     }
+
+    // Links naar /zoeken (gemeentetags, "veel gezocht", menu) openen de overlay.
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || overlay.contains(a)) return;
+      var url;
+      try { url = new URL(a.getAttribute("href"), location.href); } catch (x) { return; }
+      if (url.origin !== location.origin || url.pathname.replace(/\/$/, "") !== ZOEKPAGINA) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (window.LMO && window.LMO.sluitMenu) window.LMO.sluitMenu();
+      openOverlay(url.searchParams.get("q") || "");
+    }, true);
 
     // "/" opent het zoeken, behalve als je al in een veld typt.
     document.addEventListener("keydown", function (e) {
@@ -488,7 +550,7 @@
         e.preventDefault();
         e.stopImmediatePropagation();
         var q = veld ? veld.value.trim() : "";
-        ga(q ? zoekUrl(q) : ZOEKPAGINA);
+        openOverlay(q);
       };
       form.addEventListener("submit", stuur, true);
       if (veld) veld.addEventListener("keydown", function (e) { if (e.key === "Enter") stuur(e); });

@@ -1653,3 +1653,7 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
 .contact-photo-wrap { border-radius: 3%; }
 .contact-photo { border-radius: 0; }
 @media (prefers-reduced-motion: reduce) { .contact-photo-wrap { border-radius: 50%; } }
+
+/* Zoeken in de overlay: filters per soort boven de resultaten */
+.search-overlay-filters { margin: 0.25rem 0 0.5rem; }
+.search-all[hidden] { display: none; }

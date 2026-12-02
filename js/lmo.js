@@ -1026,7 +1026,8 @@ LMO.eenmalig(function mobielMenu() {
       clearTimeout(vangnet);
       paneel.hidden = true;
       document.documentElement.classList.remove("lmo-menu-lock");
-      if (window.lmoLenis) window.lmoLenis.start();
+      // Niet weer laten scrollen als het zoeken intussen open is.
+      if (window.lmoLenis && !document.documentElement.classList.contains("lmo-search-open")) window.lmoLenis.start();
       if (gsap) {
         gsap.set(paneel, { clearProps: "clipPath" });
         gsap.set(inhoud(), { clearProps: "opacity,visibility" });
@@ -1058,7 +1059,8 @@ LMO.eenmalig(function mobielMenu() {
   paneel.querySelector("form").addEventListener("submit", function (e) {
     e.preventDefault();
     var q = paneel.querySelector("input").value.trim();
-    LMO.ga(q ? "/zoeken?q=" + encodeURIComponent(q) : "/zoeken");
+    if (LMO.zoek) { sluit(false); LMO.zoek(q); }
+    else LMO.ga(q ? "/zoeken?q=" + encodeURIComponent(q) : "/zoeken");
   });
 
   document.addEventListener("keydown", function (e) {
