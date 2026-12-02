@@ -1223,7 +1223,7 @@ html { scrollbar-gutter: stable; }
 main:has([data-gemeente]) .page-hero .tag:is(:empty, .w-dyn-bind-empty) { display: none; }
 main:has([data-gemeente]) .stat:has(.stat-number:is(:empty, .w-dyn-bind-empty)) { display: none; }
 main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:empty, .w-dyn-bind-empty))) { display: none; }
-[data-gemeente="tip"]:has(.w-dyn-bind-empty),
+[data-gemeente="tip"]:has([data-gemeente="tip-tekst"].w-dyn-bind-empty),
 [data-gemeente="speerpunten"]:has([data-gemeente="lijst"].w-dyn-bind-empty),
 [data-gemeente="praktijk"]:has([data-gemeente="voorbeelden"].w-dyn-bind-empty),
 [data-gemeente="quote"]:has(.testimonial-quote.w-dyn-bind-empty) { display: none; }
@@ -1531,3 +1531,36 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
   will-change: transform;
 }
 .lmo-odo-strook > span { display: block; }
+
+/* Zijkolom gemeentepagina: de lijn staat tussen tipkaart en websiteknop
+   in plaats van erboven. */
+[data-gemeente="over"] .article-aside { border-top: 0; padding-top: 0; }
+[data-gemeente="over"] [data-gemeente="tip"] { margin-bottom: 0; }
+[data-gemeente="over"] .article-meta {
+  border-top: 1px solid var(--_kleuren---zand--300, #d8d2c2);
+  padding-top: 1.75rem;
+}
+/* Wie de tip geeft: klein rond portret met naam onderin de tipkaart */
+[data-gemeente="tip-afzender"] {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+[data-gemeente="portret"] {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--_kleuren---koraal--200, #fcc2aa);
+}
+[data-gemeente="naam"] {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--_kleuren---groen--950, #060f05);
+}
+[data-gemeente="portret"]:is(.w-dyn-bind-empty, [src=""]),
+[data-gemeente="naam"]:is(.w-dyn-bind-empty, :empty) { display: none; }
+[data-gemeente="tip-afzender"]:not(:has([data-gemeente="portret"]:not(.w-dyn-bind-empty, [src=""]))):not(:has([data-gemeente="naam"]:not(.w-dyn-bind-empty, :empty))) { display: none; }
