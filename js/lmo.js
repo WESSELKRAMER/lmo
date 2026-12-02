@@ -269,6 +269,20 @@ LMO.pagina(function animaties(root) {
     };
   });
 
+  /* Contactpersoon uitgelicht: foto begint als vierkant met kleine
+     afronding en wordt een cirkel terwijl hij in beeld scrollt. */
+  mm.add("(prefers-reduced-motion: no-preference)", function () {
+    gsap.utils.toArray(".contact-photo", root).forEach(function (foto) {
+      gsap.fromTo(foto, { borderRadius: "3%" }, {
+        borderRadius: "50%", ease: "none",
+        scrollTrigger: { trigger: foto, start: "top 90%", end: "center 55%", scrub: 0.6 }
+      });
+    });
+    return function () {
+      gsap.set(gsap.utils.toArray(".contact-photo", root), { clearProps: "borderRadius" });
+    };
+  });
+
   /* Statement: markeerstift trekt regel voor regel over de accenttekst. */
   mm.add("(prefers-reduced-motion: no-preference)", function () {
     gsap.utils.toArray(".statement-accent", root).forEach(function (el) {

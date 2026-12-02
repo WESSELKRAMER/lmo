@@ -1164,3 +1164,15 @@ html { scrollbar-gutter: stable; }
 }
 .section[data-achtergrond="donker"] :is(h1, h2, h3, h4, p, li, a:not([class*="button"])) { color: inherit; }
 .section[data-achtergrond="donker"] .kicker-text { color: var(--_kleuren---zand--100, #f0eee5); }
+/* Markeerstift op donkergroen: koraal-op-groen is te weinig contrast,
+   dus lichte koraaltekst op een doorschijnende koraalstrook. */
+.section[data-achtergrond="donker"] .statement-accent {
+  color: var(--_kleuren---koraal--100, #fed9ca);
+  background-image: linear-gradient(rgba(242, 134, 88, 0.3), rgba(242, 134, 88, 0.3));
+}
+/* De laatste section vóór de footer is altijd zand: de footergolf
+   begint op zand, een andere kleur geeft een harde naad. */
+[data-barba="container"] > .section:has(+ .footer),
+[data-barba="container"] > .section:nth-last-child(2) {
+  background-color: var(--_kleuren---zand--100, #f0eee5) !important;
+}
