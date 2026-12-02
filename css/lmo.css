@@ -1564,3 +1564,11 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
 [data-gemeente="portret"]:is(.w-dyn-bind-empty, [src=""]),
 [data-gemeente="naam"]:is(.w-dyn-bind-empty, :empty) { display: none; }
 [data-gemeente="tip-afzender"]:not(:has([data-gemeente="portret"]:not(.w-dyn-bind-empty, [src=""]))):not(:has([data-gemeente="naam"]:not(.w-dyn-bind-empty, :empty))) { display: none; }
+
+/* Intro in de Page hero even groot als de intro van de homehero */
+.page-hero .lead {
+  max-width: 37.5rem;
+  font-size: var(--_typografie---grootte--body-large);
+  line-height: 1.55;
+  letter-spacing: normal;
+}
