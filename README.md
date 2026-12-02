@@ -18,7 +18,7 @@ Site settings › Custom code:
 
 **Head**
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/WESSELKRAMER/lmo@v0.17.7/css/lmo.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/WESSELKRAMER/lmo@v0.17.8/css/lmo.min.css">
 ```
 
 GSAP komt uit Webflow zelf: Site settings › GSAP aan, met **ScrollTrigger** aangevinkt.
@@ -29,8 +29,8 @@ GSAP komt uit Webflow zelf: Site settings › GSAP aan, met **ScrollTrigger** aa
 <script src="https://cdn.prod.website-files.com/gsap/3.15.0/CustomEase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@barba/core@2.10.3/dist/barba.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/WESSELKRAMER/lmo@v0.17.7/js/lmo.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/WESSELKRAMER/lmo@v0.17.7/js/zoeken.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/WESSELKRAMER/lmo@v0.17.8/js/lmo.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/WESSELKRAMER/lmo@v0.17.8/js/zoeken.min.js"></script>
 ```
 
 jsDelivr maakt van elk `.css`/`.js`-bestand automatisch een `.min`-versie.
@@ -102,7 +102,7 @@ Over de themalijst en de lijst Laatste nieuws volgt een afbeelding (22×16rem) d
 
 De pagina `/components` bevat 20 sections om nieuwe pagina's mee op te bouwen: kopieer een section naar een andere pagina. Achtergrond per section met `.section` en een modifier: `is-white`, `is-dark` (donkergroen) of geen (zand). `is-compact` geeft minder ruimte boven en onder.
 
-Per instance kun je de achtergrond overschrijven met de prop **Achtergrond** (groep Stijl): `wit`, `zand`, `zand-donker` of `donker`. Die zet `data-achtergrond` op de section; leeg laat de standaard staan. Wissel ze af zoals op de homepage: zand als basis, wit voor rustige blokken, donker als accent. De laatste section vóór de footer is altijd zand (de footergolf begint op zand). Op `donker` wordt de markeerstift van Statement lichtkoraal. Beschikbaar op Tabs, Statement, Sticky split, Kenmerken, Stappenplan, Gemeenten raster, Contactpersoon uitgelicht, Twee routes en Veelgestelde vragen.
+Per instance kun je de achtergrond overschrijven met de prop **Achtergrond** (groep Stijl): `wit`, `zand`, `zand-donker` of `donker`. Die zet `data-achtergrond` op de section; leeg laat de standaard staan. Wissel ze af zoals op de homepage: zand als basis, wit voor rustige blokken, donker als accent. `wit`, `zand-donker` en `donker` zweven als los blok (2rem marge, 1.5rem afronding) op het zand, zoals de gemeentenkaart op home; gekleurde vlakken over de volle breedte gebruiken we niet. De laatste section vóór de footer is altijd zand (de footergolf begint op zand). Op `donker` wordt de markeerstift van Statement lichtkoraal. Beschikbaar op Tabs, Statement, Sticky split, Kenmerken, Stappenplan, Gemeenten raster, Contactpersoon uitgelicht, Twee routes en Veelgestelde vragen.
 
 | # | Section | Klassen |
 |---|---|---|

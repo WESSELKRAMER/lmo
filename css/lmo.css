@@ -1176,3 +1176,30 @@ html { scrollbar-gutter: stable; }
 [data-barba="container"] > .section:nth-last-child(2) {
   background-color: var(--_kleuren---zand--100, #f0eee5) !important;
 }
+
+/* Gekleurde sections zweven als los blok op het zand, zoals de
+   gemeentenkaart op de homepage: nooit een gekleurd vlak over de volle
+   breedte. Zand blijft de basis en loopt wel door. */
+.section:is([data-achtergrond="wit"], [data-achtergrond="zand-donker"], [data-achtergrond="donker"]) {
+  margin-left: 2rem;
+  margin-right: 2rem;
+  border-radius: 1.5rem;
+}
+.section:is([data-achtergrond="wit"], [data-achtergrond="zand-donker"], [data-achtergrond="donker"])
+  + .section:is([data-achtergrond="wit"], [data-achtergrond="zand-donker"], [data-achtergrond="donker"]) {
+  margin-top: 1rem;
+}
+@media (max-width: 767px) {
+  .section:is([data-achtergrond="wit"], [data-achtergrond="zand-donker"], [data-achtergrond="donker"]) {
+    margin-left: 1rem;
+    margin-right: 1rem;
+    border-radius: 1rem;
+  }
+}
+/* De laatste section vóór de footer is zand en dus geen los blok. */
+[data-barba="container"] > .section:has(+ .footer),
+[data-barba="container"] > .section:nth-last-child(2) {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  border-radius: 0 !important;
+}
