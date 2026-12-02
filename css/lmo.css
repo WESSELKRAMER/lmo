@@ -1924,3 +1924,9 @@ html.lmo-laden::after {
 }
 .lmo-loader__logo { width: clamp(10rem, 24vw, 20rem); aspect-ratio: 991 / 389; }
 .lmo-loader__logo svg { display: block; }
+
+/* Kaartje naast de kaart: niet meer de volle hoogte van de kaart, maar
+   hooguit 34rem en rechtsonder in het kaartblok. */
+@media (min-width: 992px) {
+  .map-panel > .popup { max-height: 34rem; align-self: flex-end; margin-left: auto; }
+}
