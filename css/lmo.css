@@ -1331,8 +1331,19 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
   margin-right: 2rem;
   border-radius: 1.5rem;
 }
+/* Een gekleurde hero begint pas onder de vaste nav (top 1.5rem, ca. 4.8rem
+   hoog): de nav staat dan op het zand erboven. De ruimte die de hero zelf
+   voor de nav vrijhield (padding-top 13rem) gaat naar de marge, zodat de
+   tekst op dezelfde hoogte blijft. */
 .section.page-hero:is(.is-white:not([data-achtergrond]), .is-dark:not([data-achtergrond]), [data-achtergrond="wit"], [data-achtergrond="zand-donker"], [data-achtergrond="donker"]) {
-  margin-top: 1rem;
+  margin-top: 7.5rem;
+  padding-top: 6.5rem;
+}
+@media (max-width: 991px) {
+  .section.page-hero:is(.is-white:not([data-achtergrond]), .is-dark:not([data-achtergrond]), [data-achtergrond="wit"], [data-achtergrond="zand-donker"], [data-achtergrond="donker"]) {
+    margin-top: 5.25rem;
+    padding-top: 4.75rem;
+  }
 }
 .section:is(.is-white:not([data-achtergrond]), .is-dark:not([data-achtergrond]), [data-achtergrond="wit"], [data-achtergrond="zand-donker"], [data-achtergrond="donker"])
   + .section:is(.is-white, .is-dark):not([data-achtergrond]),
@@ -1345,9 +1356,6 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
     margin-left: 1rem;
     margin-right: 1rem;
     border-radius: 1rem;
-  }
-  .section.page-hero:is(.is-white:not([data-achtergrond]), .is-dark:not([data-achtergrond]), [data-achtergrond="wit"], [data-achtergrond="zand-donker"], [data-achtergrond="donker"]) {
-    margin-top: 0.5rem;
   }
 }
 /* Ook hier: de laatste section vóór de footer blijft vol zand. */
