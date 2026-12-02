@@ -1690,3 +1690,48 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
 /* Nieuwslijst heeft zelf geen ruimte boven: geef hem de gewone sectieruimte */
 .page-hero + .news { padding-top: 7rem; }
 @media (max-width: 767px) { .page-hero + .news { padding-top: 4.5rem; } }
+
+/* Losse blokken (wit, donker, kaart, evenement, nieuwsbrief) altijd 1rem
+   uit elkaar, ook als het volgende blok zelf geen ruimte boven heeft. */
+:is(.section.is-white, .section.is-dark, .section:is([data-achtergrond="wit"], [data-achtergrond="zand-donker"], [data-achtergrond="donker"]), .municipalities-section, .event-section, .newsletter, [data-gemeente="hero"])
+  + :is(.section.is-white, .section.is-dark, .section:is([data-achtergrond="wit"], [data-achtergrond="zand-donker"], [data-achtergrond="donker"]), .municipalities-section, .event-section, .newsletter) {
+  margin-top: 1rem;
+}
+/* Een leeg Achtergrond-attribuut (component zonder keuze) telt als geen
+   keuze: het witte of donkere blok zweeft dan ook, niet over de volle breedte. */
+.section:is(.is-white, .is-dark)[data-achtergrond=""] {
+  margin-left: 2rem;
+  margin-right: 2rem;
+  border-radius: 1.5rem;
+}
+@media (max-width: 767px) {
+  .section:is(.is-white, .is-dark)[data-achtergrond=""] { margin-left: 1rem; margin-right: 1rem; border-radius: 1rem; }
+}
+
+/* Kaartblok: overal even veel ruimte rond kaart en kaartje */
+.map-panel { padding: 1.5rem; }
+/* Kaartje: titel boven, uitdaging + goed in + knop als één groep onderin */
+.popup { position: relative; justify-content: flex-start; }
+.popup-title { margin-bottom: auto; padding-right: 9rem; }
+.popup > .popup-block, .popup > .shelter { margin-top: 0; }
+.popup > .button { margin-top: 0.5rem; }
+.popup-logo {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  width: 7.5rem;
+  height: 2.25rem;
+  object-fit: contain;
+  object-position: right top;
+  filter: brightness(0);
+  opacity: 0.75;
+  pointer-events: none;
+}
+.popup-logo[hidden] { display: none; }
+@media (max-width: 767px) {
+  .popup-title { padding-right: 6rem; }
+  .popup-logo { top: 1.5rem; right: 1.5rem; width: 5.5rem; height: 1.75rem; }
+}
+
+/* Stage hero: intro iets kleiner (body in plaats van body-large) */
+.stage-hero .lead { font-size: var(--_typografie---grootte--body, 1.125rem); }

@@ -762,8 +762,12 @@ function lmoBouwKaart(blok, bron) {
   var getal = function (v) { var n = parseFloat(v); return isNaN(n) ? null : n; };
   var gemeenten = bron.map(function (el) {
     var d = el.dataset;
+    var logoEl = el.querySelector("img[data-logo]");
+    var logo = logoEl && !logoEl.classList.contains("w-dyn-bind-empty") && logoEl.getAttribute("src");
+    if (logo && /placeholder/i.test(logo)) logo = "";
     return {
       naam: d.gemeente,
+      logo: logo || "",
       slug: d.slug,
       azc: d.azc || "–",
       gemeentelijk: d.gemeentelijk || "–",
@@ -858,6 +862,16 @@ function lmoBouwKaart(blok, bron) {
 
     var vul = function () {
       zet(".popup-title .h3", g.naam);
+      // Logo van de gemeente rechtsboven in het kaartje (uit het CMS-veld Logo)
+      var logo = popup.querySelector(".popup-logo");
+      if (!logo) {
+        logo = document.createElement("img");
+        logo.className = "popup-logo";
+        logo.alt = "";
+        popup.appendChild(logo);
+      }
+      if (g.logo) { logo.src = g.logo; logo.hidden = false; }
+      else { logo.removeAttribute("src"); logo.hidden = true; }
       var getallen = popup.querySelectorAll(".shelter-number");
       [g.azc, g.gemeentelijk, g.amv].forEach(function (n, i) { if (getallen[i]) getallen[i].textContent = n; });
       // Zonder opvangplekken in het CMS het hele cijferblok weglaten.
