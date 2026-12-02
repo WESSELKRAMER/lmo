@@ -1219,9 +1219,10 @@ html { scrollbar-gutter: stable; }
    Lege CMS-velden krijgen van Webflow .w-dyn-bind-empty; daarmee
    verdwijnen labels, cijfers, tip, speerpunten en quote vanzelf.
    --------------------------------------------------------------- */
-main:has([data-gemeente]) .page-hero .tag.w-dyn-bind-empty { display: none; }
-main:has([data-gemeente]) .stat:has(.stat-number.w-dyn-bind-empty) { display: none; }
-main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(.w-dyn-bind-empty))) { display: none; }
+/* In component-props zet Webflow geen class; die elementen zijn gewoon leeg. */
+main:has([data-gemeente]) .page-hero .tag:is(:empty, .w-dyn-bind-empty) { display: none; }
+main:has([data-gemeente]) .stat:has(.stat-number:is(:empty, .w-dyn-bind-empty)) { display: none; }
+main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:empty, .w-dyn-bind-empty))) { display: none; }
 [data-gemeente="tip"]:has(.w-dyn-bind-empty),
 [data-gemeente="speerpunten"]:has([data-gemeente="lijst"].w-dyn-bind-empty),
 [data-gemeente="praktijk"]:has([data-gemeente="voorbeelden"].w-dyn-bind-empty),
