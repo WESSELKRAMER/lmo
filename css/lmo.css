@@ -1533,12 +1533,23 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
   border-top: 1px solid var(--_kleuren---zand--300, #d8d2c2);
   padding-top: 1.75rem;
 }
-/* Wie de tip geeft: klein rond portret met naam onderin de tipkaart */
+/* Wie de tip geeft: klein rond portret met naam, direct onder de tipkaart */
 [data-gemeente="tip-afzender"] {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 1.25rem;
+  margin-top: -0.5rem;
+  padding-left: 0.25rem;
+}
+[data-gemeente="tip"]:has([data-gemeente="tip-tekst"].w-dyn-bind-empty) + [data-gemeente="tip-afzender"] { display: none; }
+
+/* Tipkaart in licht zand, zijkolom iets breder */
+[data-gemeente="over"] [data-gemeente="tip"] { background-color: var(--_kleuren---zand--50, #f7f7f5); }
+@media (min-width: 992px) {
+  [data-gemeente="over"] .article { grid-template-columns: 19rem minmax(0, 1fr); column-gap: 5rem; }
+}
+@media (max-width: 991px) {
+  [data-gemeente="over"] .article-aside { flex-direction: column; flex-wrap: nowrap; }
 }
 [data-gemeente="portret"] {
   flex: none;
@@ -1546,7 +1557,7 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
   height: 2.5rem;
   border-radius: 50%;
   object-fit: cover;
-  background-color: var(--_kleuren---koraal--200, #fcc2aa);
+  background-color: var(--_kleuren---zand--200, #e8e3d9);
 }
 [data-gemeente="naam"] {
   font-size: 0.9375rem;
