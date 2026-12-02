@@ -1589,3 +1589,15 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
   }
   [data-gemeente="hero"] > .page-hero .breadcrumb { top: 1.75rem; }
 }
+
+/* Gemeentehero: hoog blok (46rem), maar nooit hoger dan het scherm onder
+   de nav toelaat, zodat hij op lage of kleine schermen netjes meeschaalt.
+   De inhoud blijft door de flexkolom in het midden. */
+[data-gemeente="hero"] > .section.page-hero.is-dark {
+  min-height: clamp(30rem, 100svh - var(--hero-top) - 1.5rem, 46rem);
+}
+@media (max-width: 767px) {
+  [data-gemeente="hero"] > .section.page-hero.is-dark {
+    min-height: clamp(26rem, 80svh, 36rem);
+  }
+}
