@@ -1151,3 +1151,15 @@ html, body, [data-barba="container"] {
 /* Ruimte voor de scrollbar altijd vasthouden: geen sprong als een
    pagina korter of langer is, of als het menu het scrollen stopzet. */
 html { scrollbar-gutter: stable; }
+
+/* Achtergrond per section: component-prop "Achtergrond" zet
+   data-achtergrond op de section (wit, zand, zand-donker of donker).
+   Leeg laat de standaard van het component staan. */
+.section[data-achtergrond="wit"] { background-color: var(--_kleuren---neutraal--wit, #fff); }
+.section[data-achtergrond="zand"] { background-color: var(--_kleuren---zand--100, #f0eee5); }
+.section[data-achtergrond="zand-donker"] { background-color: var(--_kleuren---zand--200, #e8e3d9); }
+.section[data-achtergrond="donker"] {
+  background-color: var(--_kleuren---groen--900, #182a12);
+  color: var(--_kleuren---neutraal--wit, #fff);
+}
+.section[data-achtergrond="donker"] :is(h1, h2, h3, h4, p, li, a:not([class*="button"])) { color: inherit; }
