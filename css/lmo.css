@@ -1337,12 +1337,14 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
    tekst op dezelfde hoogte blijft. */
 .section.page-hero:is(.is-white:not([data-achtergrond]), .is-dark:not([data-achtergrond]), [data-achtergrond="wit"], [data-achtergrond="zand-donker"], [data-achtergrond="donker"]) {
   margin-top: 7.5rem;
-  padding-top: 6.5rem;
+  padding-top: 8rem;
+  padding-bottom: 7rem;
 }
 @media (max-width: 991px) {
   .section.page-hero:is(.is-white:not([data-achtergrond]), .is-dark:not([data-achtergrond]), [data-achtergrond="wit"], [data-achtergrond="zand-donker"], [data-achtergrond="donker"]) {
     margin-top: 5.25rem;
-    padding-top: 4.75rem;
+    padding-top: 5.5rem;
+    padding-bottom: 5rem;
   }
 }
 .section:is(.is-white:not([data-achtergrond]), .is-dark:not([data-achtergrond]), [data-achtergrond="wit"], [data-achtergrond="zand-donker"], [data-achtergrond="donker"])
@@ -1474,7 +1476,7 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
 }
 /* Met logo wat meer ruimte onderin de hero, zodat het onder de labels valt */
 [data-gemeente="hero"]:has([data-gemeente="hero-logo"]:not(.w-dyn-bind-empty, [src=""])) > .page-hero {
-  padding-bottom: 7.5rem;
+  padding-bottom: 8.5rem;
 }
 [data-gemeente="hero-logo"]:is(.w-dyn-bind-empty, [src=""]) { display: none; }
 /* Het blok In cijfers staat nu niet meer direct naast de hero-section */
@@ -1500,7 +1502,7 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
     max-width: 7rem;
   }
   [data-gemeente="hero"]:has([data-gemeente="hero-logo"]:not(.w-dyn-bind-empty, [src=""])) > .page-hero {
-    padding-bottom: 5.5rem;
+    padding-bottom: 6rem;
   }
 }
 
