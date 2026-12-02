@@ -1453,6 +1453,85 @@ function initListGridToggle() {
 }
 
 
+// Nieuwsbericht: Nederlandse datum, leestijd, link kopiëren en lege
+// onderdelen (geen foto, bijschrift of download) verbergen.
+LMO.pagina(function nieuwsbericht(root) {
+  var art = root.querySelector('[data-artikel="artikel"]');
+  if (!art) return;
+  var leeg = function (el) {
+    return !el || el.classList.contains("w-dyn-bind-empty") || !el.textContent.trim();
+  };
+
+  var datum = art.querySelector('[data-artikel="datum"]');
+  if (datum && !leeg(datum) && !datum.hasAttribute("data-nl")) {
+    var d = new Date(datum.textContent.trim());
+    if (!isNaN(d)) {
+      datum.textContent = d.toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" });
+      datum.setAttribute("data-nl", "");
+    }
+  }
+
+  var tekst = art.querySelector('[data-artikel="tekst"]');
+  var leestijd = art.querySelector('[data-artikel="leestijd"]');
+  if (leestijd) {
+    var woorden = tekst ? (tekst.textContent.trim().match(/\S+/g) || []).length : 0;
+    if (woorden > 40) leestijd.textContent = Math.max(1, Math.round(woorden / 220)) + " min lezen";
+    else leestijd.textContent = "";
+  }
+  if (tekst && tekst.classList.contains("w-dyn-bind-empty")) tekst.hidden = true;
+
+  var foto = art.querySelector('[data-artikel="foto"]');
+  var beeld = art.querySelector('[data-artikel="beeld"]');
+  if (beeld && (!foto || foto.classList.contains("w-dyn-bind-empty") ||
+      /placeholder/i.test(foto.getAttribute("src") || ""))) beeld.hidden = true;
+  var bijschrift = art.querySelector('[data-artikel="bijschrift"]');
+  if (bijschrift && leeg(bijschrift)) bijschrift.hidden = true;
+  if (foto && bijschrift && !bijschrift.hidden && !foto.getAttribute("alt")) {
+    foto.setAttribute("alt", bijschrift.textContent.trim());
+  }
+
+  var dl = art.querySelector('[data-artikel="download"]');
+  if (dl) {
+    var href = dl.getAttribute("href") || "";
+    if (!href || href === "#" || dl.classList.contains("w-dyn-bind-empty")) dl.hidden = true;
+    else {
+      dl.setAttribute("download", "");
+      dl.setAttribute("target", "_blank");
+      dl.setAttribute("rel", "noopener");
+      var ext = (href.split("?")[0].match(/\.([a-z0-9]{2,5})$/i) || [])[1];
+      var type = art.querySelector('[data-artikel="download-type"]');
+      if (ext && type) type.textContent = ext.toUpperCase();
+      var naam = art.querySelector('[data-artikel="download-naam"]');
+      if (naam && leeg(naam)) naam.textContent = "Bijlage";
+    }
+  }
+
+  var deel = art.querySelector('[data-artikel="deel"]');
+  if (!deel) return;
+  var label = deel.textContent.trim() || "Link kopiëren";
+  var timer;
+  var klik = function () {
+    var url = location.href.split("#")[0];
+    var klaar = function () {
+      deel.classList.add("is-gekopieerd");
+      deel.firstElementChild ? (deel.firstElementChild.textContent = "Gekopieerd") : (deel.textContent = "Gekopieerd");
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        deel.classList.remove("is-gekopieerd");
+        deel.firstElementChild ? (deel.firstElementChild.textContent = label) : (deel.textContent = label);
+      }, 2200);
+    };
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+      navigator.share({ title: document.title, url: url }).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(klaar, function () {});
+    }
+  };
+  deel.setAttribute("aria-live", "polite");
+  deel.addEventListener("click", klik);
+  return function () { deel.removeEventListener("click", klik); clearTimeout(timer); };
+});
+
 LMO.pagina(function listGridKnoppen(root) {
   // Toggle-knoppen die Webflow als <a> zonder href rendert: knop-rol,
   // focusbaar, Enter/Spatie klikt, en geen sprong naar boven.
