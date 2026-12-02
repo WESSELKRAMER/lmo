@@ -1208,3 +1208,8 @@ html { scrollbar-gutter: stable; }
 
 /* Twee routes: secundaire CTA met label onderaan de kaart (de kaart zelf is de link) */
 .route-card > .text-link { margin-top: auto; align-self: flex-start; }
+/* Twee routes: pijlblokje in koraal voor contrast op donker groen én zand */
+.route-card .text-link .text-link-arrow {
+  background-color: var(--_kleuren---koraal--500, #f28658);
+  color: var(--_kleuren---groen--950, #060f05);
+}
