@@ -1543,6 +1543,13 @@ LMO.pagina(function nieuwsLijst(root) {
     if (lijst.hasAttribute("data-lmo-klaar")) return;
     var items = [].slice.call(lijst.children);
     items.forEach(function (item) {
+      var link = item.querySelector("a[data-slug]");
+      var slug = link && link.getAttribute("data-slug");
+      if (slug && link.getAttribute("href").indexOf(slug) < 0) {
+        link.setAttribute("href", "/nieuws/" + slug);
+        link.removeAttribute("aria-current");
+        link.classList.remove("w--current");
+      }
       var el = item.querySelector("[data-lmo-datum]");
       var d = el ? new Date(el.textContent.trim()) : null;
       item._lmoTijd = d && !isNaN(d) ? d.getTime() : 0;
