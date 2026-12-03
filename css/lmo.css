@@ -2022,9 +2022,8 @@ main > .section.page-hero.is-dark:not([data-achtergrond]) > .page-hero-inner {
   width: 83%;
   max-width: 100rem;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: 1.5rem;
-  row-gap: 2.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0;
   align-items: start;
   padding-bottom: 3.5rem;
 }
@@ -2032,19 +2031,19 @@ main > .section.page-hero.is-dark:not([data-achtergrond]) {
   display: block;
   min-height: 0;
 }
-main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb { grid-column: 1 / -1; position: static; }
-main > .section.page-hero.is-dark:not([data-achtergrond]) .h1 { grid-column: 1; color: var(--_kleuren---groen--950, #060f05); }
+main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb { grid-column: 1; position: static; margin-bottom: 2.5rem; }
+main > .section.page-hero.is-dark:not([data-achtergrond]) .h1 { grid-column: 1; margin: 0; color: var(--_kleuren---groen--950, #060f05); }
 main > .section.page-hero.is-dark:not([data-achtergrond]) .lead,
-main > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { grid-column: 2; }
+main > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { grid-column: 1; }
 main > .section.page-hero.is-dark:not([data-achtergrond]) .lead {
   color: var(--_kleuren---olijf--700, #4b4a3b);
   font-size: var(--_typografie---grootte--lead);
   line-height: 1.35;
   letter-spacing: -.005em;
-  max-width: 40rem;
-  margin-top: .35em;
+  max-width: 44rem;
+  margin-top: 1.5rem;
 }
-main > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { margin-top: -1rem; }
+main > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { margin-top: 2rem; }
 main > .section.page-hero.is-dark:not([data-achtergrond]) .tag.is-dark {
   background-color: var(--_kleuren---zand--200, #e4dfd3);
   color: var(--_kleuren---groen--950, #060f05);
@@ -2063,14 +2062,11 @@ main > .section.page-hero.is-dark:not([data-achtergrond]) + :is(.section.is-whit
 }
 @media (max-width: 767px) {
   main > .section.page-hero.is-dark:not([data-achtergrond]) > .page-hero-inner {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 1.5rem;
     padding-bottom: 2.5rem;
   }
-  main > .section.page-hero.is-dark:not([data-achtergrond]) .lead,
-  main > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { grid-column: 1; }
-  main > .section.page-hero.is-dark:not([data-achtergrond]) .lead { margin-top: 0; }
-  main > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { margin-top: 0; }
+  main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb { margin-bottom: 1.75rem; }
+  main > .section.page-hero.is-dark:not([data-achtergrond]) .lead { margin-top: 1.25rem; }
+  main > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { margin-top: 1.5rem; }
   main > .section.page-hero.is-dark:not([data-achtergrond]) { padding-top: 9rem; padding-bottom: 0; }
   main > .section.page-hero.is-dark:not([data-achtergrond]) + :not(.section.is-white, .section.is-dark, .section[data-achtergrond="wit"], .section[data-achtergrond="zand-donker"], .section[data-achtergrond="donker"], .municipalities-section, .event-section, .newsletter) { padding-top: 3rem; }
   main > .section.page-hero.is-dark:not([data-achtergrond]) + :is(.section.is-white, .section.is-dark, .section[data-achtergrond="wit"], .section[data-achtergrond="zand-donker"], .section[data-achtergrond="donker"], .municipalities-section, .event-section, .newsletter) { margin-top: 2rem; }
