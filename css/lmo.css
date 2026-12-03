@@ -2019,8 +2019,7 @@ main > .section.page-hero.is-dark:not([data-achtergrond]) {
   padding-bottom: 0;
 }
 main > .section.page-hero.is-dark:not([data-achtergrond]) > .page-hero-inner {
-  width: 83%;
-  max-width: 100rem;
+  width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   row-gap: 0;
