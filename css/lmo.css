@@ -1957,3 +1957,30 @@ main > :is(.page-hero, [data-gemeente="hero"]) + :not(#lmo-x) { margin-top: var(
 
 /* Nieuwsbrief en CTA-banner even breed als de andere blokken. */
 .newsletter-block, .container-narrow.cta-banner { max-width: none; width: 100%; }
+
+/* Logo-marquee met de echte gemeentelogo's: eigen kleuren, gelijke hoogte,
+   breedte volgt het logo. */
+.logos-track[data-lmo-logos] .municipality-logo {
+  width: auto;
+  height: 2.75rem;
+  max-width: 11rem;
+  object-fit: contain;
+  opacity: 1;
+  filter: none;
+  flex: none;
+}
+@media (max-width: 767px) {
+  .logos-track[data-lmo-logos] .municipality-logo { height: 2.25rem; max-width: 9rem; }
+}
+
+/* Nieuwsoverzicht: bericht zonder foto krijgt een groen vlak met de soort. */
+.list-grid__media.is-leeg { display: flex; align-items: flex-end; padding: 1rem; background-color: var(--_kleuren---groen--900, #1f3b2d); }
+.list-grid__media.is-leeg::after {
+  content: attr(data-soort);
+  color: var(--_kleuren---zand--200, #efe9dc);
+  font-family: var(--_typografie---font--mono, monospace);
+  font-size: 0.75rem; letter-spacing: 0.03em; text-transform: uppercase; line-height: 1.2;
+}
+[data-list-grid-view="list"] .list-grid__media.is-leeg { padding: 0.5rem; }
+[data-list-grid-view="list"] .list-grid__media.is-leeg::after { content: none; }
+.news .list-grid__bar .h2 { margin: 0; }

@@ -1532,6 +1532,73 @@ LMO.pagina(function nieuwsbericht(root) {
   return function () { deel.removeEventListener("click", klik); clearTimeout(timer); };
 });
 
+/* Logo-marquee (home, sectie .logos): vult beide sets met de logo's uit
+   de CMS-lijst van gemeenten (.municipalities-data img[data-logo]), in
+   hun eigen kleuren. Te weinig logo's voor een volle strook: de lijst
+   wordt herhaald (minstens 8 per set). Snelheid: 4 s per logo. */
+/* Nieuwsoverzicht (List/Grid): nieuwste eerst, datum in het Nederlands,
+   en een rustig vlak met de soort als een bericht geen foto heeft. */
+LMO.pagina(function nieuwsLijst(root) {
+  root.querySelectorAll("[data-list-grid-init] .list-grid__list").forEach(function (lijst) {
+    if (lijst.hasAttribute("data-lmo-klaar")) return;
+    var items = [].slice.call(lijst.children);
+    items.forEach(function (item) {
+      var el = item.querySelector("[data-lmo-datum]");
+      var d = el ? new Date(el.textContent.trim()) : null;
+      item._lmoTijd = d && !isNaN(d) ? d.getTime() : 0;
+      if (el && item._lmoTijd) {
+        el.setAttribute("datetime", d.toISOString());
+        el.textContent = d.toLocaleDateString("nl-NL", { day: "numeric", month: "short", year: "numeric" }).replace(".", "");
+      }
+      var media = item.querySelector(".list-grid__media");
+      var img = media && media.querySelector("img");
+      if (media && (!img || img.classList.contains("w-dyn-bind-empty") || !img.getAttribute("src"))) {
+        if (img) img.remove();
+        var soort = item.querySelector(".list-grid__category");
+        media.classList.add("is-leeg");
+        media.setAttribute("data-soort", soort ? soort.textContent.trim() : "");
+      }
+    });
+    items.sort(function (a, b) { return b._lmoTijd - a._lmoTijd; })
+      .forEach(function (item) { lijst.appendChild(item); });
+    lijst.setAttribute("data-lmo-klaar", "");
+  });
+});
+
+LMO.pagina(function logoMarquee(root) {
+  var track = root.querySelector(".logos-track");
+  if (!track) return;
+  var bron = [].slice.call(root.querySelectorAll(".municipalities-data [data-gemeente]"));
+  if (!bron.length) bron = [].slice.call(document.querySelectorAll(".municipalities-data [data-gemeente]"));
+  var logos = bron.map(function (el) {
+    var img = el.querySelector("img[data-logo]");
+    var src = img && !img.classList.contains("w-dyn-bind-empty") && img.getAttribute("src");
+    if (!src || /placeholder/i.test(src)) return null;
+    var v = parseFloat(el.dataset.volgorde);
+    return { src: src, naam: el.dataset.gemeente || "", volgorde: isNaN(v) ? 999 : v };
+  }).filter(Boolean).sort(function (a, b) { return a.volgorde - b.volgorde; });
+  if (!logos.length) return;
+  var rij = logos.slice();
+  while (rij.length < 8) rij = rij.concat(logos);
+  var sets = track.querySelectorAll(".logos-set");
+  [].forEach.call(sets, function (set, i) {
+    set.innerHTML = "";
+    rij.forEach(function (l, j) {
+      var img = document.createElement("img");
+      img.src = l.src;
+      img.className = "municipality-logo";
+      img.loading = "eager";
+      img.decoding = "async";
+      // Alleen de eerste set, eerste ronde is voor schermlezers.
+      img.alt = i === 0 && j < logos.length ? "Gemeente " + l.naam : "";
+      if (img.alt === "") img.setAttribute("aria-hidden", "true");
+      set.appendChild(img);
+    });
+  });
+  track.style.animationDuration = (rij.length * 4) + "s";
+  track.setAttribute("data-lmo-logos", String(logos.length));
+});
+
 LMO.pagina(function listGridKnoppen(root) {
   // Toggle-knoppen die Webflow als <a> zonder href rendert: knop-rol,
   // focusbaar, Enter/Spatie klikt, en geen sprong naar boven.
