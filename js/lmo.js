@@ -1531,17 +1531,34 @@ LMO.pagina(function nieuwsbericht(root) {
 
   var deel = art.querySelector('[data-artikel="deel"]');
   if (!deel) return;
-  var label = deel.textContent.trim() || "Link kopiëren";
+  // Zelfde opbouw als de hoofd-CTA (.button = pill + rondje met icoon),
+  // outlined; tekst rolt en het icoon schuift door zoals bij .button.
+  if (!deel.querySelector(".button-pill")) {
+    var tekst0 = deel.textContent.trim() || "Link kopiëren";
+    var ICOON = '<svg aria-hidden="true" width="1.5rem" height="1.5rem" viewBox="0 0 24 24" fill="none">' +
+      '<path d="M16 2H8V5H16V2Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"/>' +
+      '<path d="M16 3H17.5L19 4.5V19.5L17.5 21H6.5L5 19.5V4.5L6.5 3H8" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"/></svg>';
+    deel.classList.add("button");
+    deel.innerHTML = '<span class="button-pill is-outline"><span class="button-roll"><span class="button-roll-text"></span></span></span>' +
+      '<span class="button-arrow is-outline">' + ICOON + "</span>";
+    deel.querySelector(".button-roll-text").textContent = tekst0;
+    var ico = deel.querySelector(".button-arrow svg");
+    var ico2 = ico.cloneNode(true);
+    ico2.classList.add("button-arrow-in");
+    ico.parentNode.appendChild(ico2);
+  }
+  var deelTekst = deel.querySelector(".button-roll-text");
+  var label = deelTekst.textContent.trim() || "Link kopiëren";
   var timer;
   var klik = function () {
     var url = location.href.split("#")[0];
     var klaar = function () {
       deel.classList.add("is-gekopieerd");
-      deel.firstElementChild ? (deel.firstElementChild.textContent = "Gekopieerd") : (deel.textContent = "Gekopieerd");
+      deelTekst.textContent = "Gekopieerd";
       clearTimeout(timer);
       timer = setTimeout(function () {
         deel.classList.remove("is-gekopieerd");
-        deel.firstElementChild ? (deel.firstElementChild.textContent = label) : (deel.textContent = label);
+        deelTekst.textContent = label;
       }, 2200);
     };
     if (navigator.share && matchMedia("(pointer: coarse)").matches) {

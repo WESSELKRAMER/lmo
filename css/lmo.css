@@ -1858,19 +1858,25 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
   border-top: 1px solid var(--_kleuren---zand--300, #dcd8cc);
 }
 [data-artikel="deel"] {
-  appearance: none; border: 1px solid var(--_kleuren---zand--400, #c9c4b4); background: transparent;
-  border-radius: 999px; padding: 0.6rem 1.1rem; cursor: pointer;
-  font-family: var(--_typografie---font--mono, monospace); font-size: 0.8125rem;
-  text-transform: uppercase; letter-spacing: 0.06em;
-  color: var(--_kleuren---groen--950, #0f1a0b);
-  transition: background-color 0.3s var(--lmo-ease, ease), border-color 0.3s var(--lmo-ease, ease), color 0.3s var(--lmo-ease, ease);
+  appearance: none; background: transparent; border: 0; padding: 0; margin: 0;
+  font: inherit; cursor: pointer; color: var(--_kleuren---groen--950, #0f1a0b);
 }
-[data-artikel="deel"]:hover { border-color: var(--_kleuren---groen--900, #182a12); }
-[data-artikel="deel"]:focus-visible { outline: 2px solid var(--_kleuren---koraal--500, #e8604a); outline-offset: 3px; }
-[data-artikel="deel"].is-gekopieerd {
+[data-artikel="deel"] .button-pill.is-outline,
+[data-artikel="deel"] .button-arrow.is-outline {
+  background-color: transparent; color: inherit;
+  border: 1px solid var(--_kleuren---zand--400, #c9c4b4);
+}
+[data-artikel="deel"]:hover .button-pill.is-outline,
+[data-artikel="deel"]:hover .button-arrow.is-outline {
+  background-color: var(--_kleuren---zand--100, #f0eee5);
+  border-color: var(--_kleuren---groen--900, #182a12);
+}
+[data-artikel="deel"].is-gekopieerd { color: var(--_kleuren---zand--50, #f7f7f5); }
+[data-artikel="deel"].is-gekopieerd .button-pill.is-outline,
+[data-artikel="deel"].is-gekopieerd .button-arrow.is-outline {
   background-color: var(--_kleuren---groen--900, #182a12); border-color: var(--_kleuren---groen--900, #182a12);
-  color: var(--_kleuren---zand--50, #f7f7f5);
 }
+[data-artikel="deel"]:focus-visible { outline: 2px solid var(--_kleuren---koraal--500, #e8604a); outline-offset: 3px; border-radius: 999px; }
 [data-artikel][hidden] { display: none !important; }
 [data-artikel="artikel"] + * { margin-top: 1rem; }
 
