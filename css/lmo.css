@@ -2005,3 +2005,65 @@ main > :is(.page-hero, [data-gemeente="hero"]) + :not(#lmo-x) { margin-top: var(
 /* Kruimelpad: huisje in plaats van "Home". */
 .breadcrumb-link.is-home { display: inline-flex; align-items: center; }
 .breadcrumb-link.is-home svg { display: block; transform: translateY(-0.05em); }
+
+/* Page hero zonder foto: geen groen blok maar tekst op het zand, opgebouwd
+   als de kop van "Kies een thema": kruimelpad bovenaan, titel links, intro
+   (en labels) rechts, met een lijn eronder. De gemeentehero zit in een eigen
+   wrapper en valt hier dus buiten. */
+main > .section.page-hero.is-dark:not([data-achtergrond]) {
+  background-color: transparent;
+  color: var(--_kleuren---groen--950, #060f05);
+  margin: 0;
+  border-radius: 0;
+  padding-top: 10.5rem;
+  padding-bottom: 0;
+}
+main > .section.page-hero.is-dark:not([data-achtergrond]) > .page-hero-inner {
+  width: 83%;
+  max-width: 100rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 1.5rem;
+  row-gap: 2.5rem;
+  align-items: start;
+  padding-bottom: 3.5rem;
+  border-bottom: 1px solid var(--_kleuren---zand--300, #d1cbbe);
+}
+main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb { grid-column: 1 / -1; }
+main > .section.page-hero.is-dark:not([data-achtergrond]) .h1 { grid-column: 1; color: var(--_kleuren---groen--950, #060f05); }
+main > .section.page-hero.is-dark:not([data-achtergrond]) .lead,
+main > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { grid-column: 2; }
+main > .section.page-hero.is-dark:not([data-achtergrond]) .lead {
+  color: var(--_kleuren---olijf--700, #4b4a3b);
+  font-size: var(--_typografie---grootte--lead);
+  line-height: 1.35;
+  letter-spacing: -.005em;
+  max-width: 40rem;
+  margin-top: .35em;
+}
+main > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { margin-top: -1rem; }
+main > .section.page-hero.is-dark:not([data-achtergrond]) .tag.is-dark {
+  background-color: var(--_kleuren---zand--200, #e4dfd3);
+  color: var(--_kleuren---groen--950, #060f05);
+}
+main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb-link { color: var(--_kleuren---olijf--700, #4b4a3b); }
+main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb-link:hover { color: var(--_kleuren---koraal--500, #f07c55); }
+main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb-separator { color: var(--_kleuren---zand--400, #b8b09f); }
+main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb-current { color: var(--_kleuren---groen--950, #060f05); }
+/* Het blok erna is geen aansluitend gekleurd blok meer: gewone afstand */
+main > .section.page-hero.is-dark:not([data-achtergrond]) + .section:is(.is-white, .is-dark):not([data-achtergrond]) { margin-top: 2rem; }
+@media (max-width: 991px) {
+  main > .section.page-hero.is-dark:not([data-achtergrond]) { padding-top: 8rem; }
+  main > .section.page-hero.is-dark:not([data-achtergrond]) > .page-hero-inner { width: 100%; }
+}
+@media (max-width: 767px) {
+  main > .section.page-hero.is-dark:not([data-achtergrond]) > .page-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.5rem;
+    padding-bottom: 2.5rem;
+  }
+  main > .section.page-hero.is-dark:not([data-achtergrond]) .lead,
+  main > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { grid-column: 1; }
+  main > .section.page-hero.is-dark:not([data-achtergrond]) .lead { margin-top: 0; }
+  main > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { margin-top: 0; }
+}
