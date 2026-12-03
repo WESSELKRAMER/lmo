@@ -2029,7 +2029,11 @@ main > .section.page-hero.is-dark:not([data-achtergrond]) > .page-hero-inner {
   padding-bottom: 3.5rem;
   border-bottom: 1px solid var(--_kleuren---zand--300, #d1cbbe);
 }
-main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb { grid-column: 1 / -1; }
+main > .section.page-hero.is-dark:not([data-achtergrond]) {
+  display: block;
+  min-height: 0;
+}
+main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb { grid-column: 1 / -1; position: static; }
 main > .section.page-hero.is-dark:not([data-achtergrond]) .h1 { grid-column: 1; color: var(--_kleuren---groen--950, #060f05); }
 main > .section.page-hero.is-dark:not([data-achtergrond]) .lead,
 main > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { grid-column: 2; }
@@ -2050,8 +2054,9 @@ main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb-link { col
 main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb-link:hover { color: var(--_kleuren---koraal--500, #f07c55); }
 main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb-separator { color: var(--_kleuren---zand--400, #b8b09f); }
 main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb-current { color: var(--_kleuren---groen--950, #060f05); }
-/* Het blok erna is geen aansluitend gekleurd blok meer: gewone afstand */
-main > .section.page-hero.is-dark:not([data-achtergrond]) + .section:is(.is-white, .is-dark):not([data-achtergrond]) { margin-top: 2rem; }
+/* Het blok erna sluit niet meer aan op een gekleurd blok: wat meer lucht */
+main > .section.page-hero.is-dark:not([data-achtergrond]) + * { margin-top: 3rem; }
+main > .section.page-hero.is-dark:not([data-achtergrond]) + .news { margin-top: 0; padding-top: 3.5rem; }
 @media (max-width: 991px) {
   main > .section.page-hero.is-dark:not([data-achtergrond]) { padding-top: 8rem; }
   main > .section.page-hero.is-dark:not([data-achtergrond]) > .page-hero-inner { width: 100%; }
@@ -2066,4 +2071,6 @@ main > .section.page-hero.is-dark:not([data-achtergrond]) + .section:is(.is-whit
   main > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { grid-column: 1; }
   main > .section.page-hero.is-dark:not([data-achtergrond]) .lead { margin-top: 0; }
   main > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { margin-top: 0; }
+  main > .section.page-hero.is-dark:not([data-achtergrond]) { padding-top: 7rem; padding-bottom: 0; }
+  main > .section.page-hero.is-dark:not([data-achtergrond]) + * { margin-top: 2rem; }
 }
