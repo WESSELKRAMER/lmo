@@ -1572,6 +1572,51 @@ LMO.pagina(function nieuwsbericht(root) {
   return function () { deel.removeEventListener("click", klik); clearTimeout(timer); };
 });
 
+// Agenda-item (Agenda Template): datum met weekdag, aanmeldknop zoals
+// de hoofd-CTA (koraal) en bij "Vol" of "Binnenkort" een notitie i.p.v.
+// de knop. Foto, tekst en link kopiëren doet nieuwsbericht hierboven.
+LMO.pagina(function agendaItem(root) {
+  var item = root.querySelector('[data-agenda="item"]');
+  if (!item) return;
+  var datum = item.querySelector('[data-agenda="datum"]');
+  if (datum && datum.textContent.trim() && !datum.hasAttribute("data-nl")) {
+    var d = new Date(datum.textContent.trim());
+    if (!isNaN(d)) {
+      datum.textContent = d.toLocaleDateString("nl-NL", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      datum.setAttribute("data-nl", "");
+    }
+  }
+  var statusEl = item.querySelector('[data-agenda="status"]');
+  var status = statusEl ? statusEl.textContent.trim().toLowerCase() : "";
+  var knop = item.querySelector('[data-agenda="aanmelden"]');
+  if (!knop) return;
+  var href = knop.getAttribute("href") || "";
+  var notitie = status === "vol" ? "Deze bijeenkomst is vol" :
+    status === "binnenkort" ? "Aanmelden opent binnenkort" : "";
+  if (notitie || !href || href === "#" || knop.classList.contains("w-dyn-bind-empty")) {
+    knop.hidden = true;
+    if (notitie && !item.querySelector('[data-agenda="notitie"]')) {
+      var p = document.createElement("p");
+      p.setAttribute("data-agenda", "notitie");
+      p.className = "meta-mono";
+      p.textContent = notitie;
+      knop.parentNode.insertBefore(p, knop.nextSibling);
+    }
+    return;
+  }
+  if (knop.classList.contains("button")) return;
+  var PIJL = '<svg aria-hidden="true" width="1.5rem" height="1.5rem" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M5 12H19M13 18L19 12L13 6"/></svg>';
+  var tekst = (knop.querySelector(".button-pill") || knop).textContent.trim() || "Meld je aan";
+  knop.classList.add("button");
+  knop.innerHTML = '<span class="button-pill is-coral"><span class="button-roll"><span class="button-roll-text"></span></span></span>' +
+    '<span class="button-arrow is-coral">' + PIJL + PIJL.replace("<svg ", '<svg class="button-arrow-in" ') + "</span>";
+  knop.querySelector(".button-roll-text").textContent = tekst;
+  if (/^https?:/i.test(href) && href.indexOf(location.host) < 0) {
+    knop.setAttribute("target", "_blank");
+    knop.setAttribute("rel", "noopener");
+  }
+});
+
 /* Logo-marquee (home, sectie .logos): vult beide sets met de logo's uit
    de CMS-lijst van gemeenten (.municipalities-data img[data-logo]), in
    hun eigen kleuren. Te weinig logo's voor een volle strook: de lijst
