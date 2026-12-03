@@ -1411,16 +1411,26 @@ function initListGridToggle() {
 
         const endRadii = flipElements.map(cornerRadius);
 
-        flip = Flip.from(state, {
-          duration: 0.8,
-          ease: "expo.inOut",
-          scale: true,
+        // LMO: alleen beeld en indicator schalen; tekst schalen vervormt de
+        // letters. Tekst verplaatst en past van maat zonder scale.
+        flip = gsap.timeline({
           onComplete() {
             gsap.set(fadeTargets.filter((el) => !fadeIn.includes(el)), {
               autoAlpha: 0,
             });
           },
-        });
+        })
+          .add(Flip.from(state, {
+            targets: flipElements,
+            duration: 0.8,
+            ease: "expo.inOut",
+            scale: true,
+          }), 0)
+          .add(Flip.from(state, {
+            targets: fadeTargets,
+            duration: 0.8,
+            ease: "expo.inOut",
+          }), 0);
 
         flipElements.forEach((el, index) => {
           gsap.fromTo(el, {
