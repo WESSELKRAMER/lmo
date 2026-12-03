@@ -1816,7 +1816,7 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
 [data-artikel="tekst"] a:hover { color: var(--_kleuren---koraal--700, #b8402d); }
 [data-artikel="tekst"] blockquote {
   margin: 2.25em 0; padding: 0 0 0 1.5rem;
-  border-left: 3px solid var(--_kleuren---koraal--500, #e8604a);
+  border-left: 0; position: relative;
   font-family: var(--_typografie---font--mono, "Google Sans Code", monospace);
   font-size: 1.1875rem; line-height: 1.55; letter-spacing: -0.01em;
   color: var(--_kleuren---groen--900, #182a12);
@@ -1988,3 +1988,10 @@ main > :is(.page-hero, [data-gemeente="hero"]) + :not(#lmo-x) { margin-top: var(
 
 /* Quotes in overige rich text ook in Google Sans Code. */
 .w-richtext blockquote { font-family: var(--_typografie---font--mono, "Google Sans Code", monospace); letter-spacing: -0.01em; }
+
+/* Koraallijn van de quote; lmo.js schaalt hem mee met scrollen. */
+[data-artikel="tekst"] blockquote::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--_kleuren---koraal--500, #e8604a);
+  transform: scaleY(var(--lmo-lijn, 1)); transform-origin: top;
+}

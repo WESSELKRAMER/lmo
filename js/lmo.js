@@ -284,6 +284,19 @@ LMO.pagina(function animaties(root) {
     };
   });
 
+  /* Quote in een artikel: de koraallijn groeit mee met scrollen en
+     krimpt weer bij terugscrollen (CSS-variabele --lmo-lijn). */
+  mm.add("(prefers-reduced-motion: no-preference)", function () {
+    var quotes = gsap.utils.toArray('[data-artikel="tekst"] blockquote', root);
+    quotes.forEach(function (q) {
+      gsap.fromTo(q, { "--lmo-lijn": 0 }, {
+        "--lmo-lijn": 1, ease: "none",
+        scrollTrigger: { trigger: q, start: "top 85%", end: "bottom 55%", scrub: 0.5 }
+      });
+    });
+    return function () { gsap.set(quotes, { clearProps: "--lmo-lijn" }); };
+  });
+
   /* Statement: markeerstift trekt regel voor regel over de accenttekst. */
   mm.add("(prefers-reduced-motion: no-preference)", function () {
     gsap.utils.toArray(".statement-accent", root).forEach(function (el) {
