@@ -2055,8 +2055,9 @@ main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb-link:hover
 main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb-separator { color: var(--_kleuren---zand--400, #b8b09f); }
 main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb-current { color: var(--_kleuren---groen--950, #060f05); }
 /* Het blok erna sluit niet meer aan op een gekleurd blok: wat meer lucht */
-main > .section.page-hero.is-dark:not([data-achtergrond]) + * { margin-top: 3rem; }
-main > .section.page-hero.is-dark:not([data-achtergrond]) + .news { margin-top: 0; padding-top: 3.5rem; }
+main > .section.page-hero.is-dark:not([data-achtergrond]) + :not(.section.is-white, .section.is-dark, .section[data-achtergrond="wit"], .section[data-achtergrond="zand-donker"], .section[data-achtergrond="donker"], .municipalities-section, .event-section, .newsletter) { margin-top: 0; padding-top: 4.5rem; }
+/* Een los blok (wit, donker, kaart, evenement) zweeft er op afstand onder */
+main > .section.page-hero.is-dark:not([data-achtergrond]) + :is(.section.is-white, .section.is-dark, .section[data-achtergrond="wit"], .section[data-achtergrond="zand-donker"], .section[data-achtergrond="donker"], .municipalities-section, .event-section, .newsletter) { margin-top: 3rem; }
 @media (max-width: 991px) {
   main > .section.page-hero.is-dark:not([data-achtergrond]) { padding-top: 8rem; }
   main > .section.page-hero.is-dark:not([data-achtergrond]) > .page-hero-inner { width: 100%; }
@@ -2072,5 +2073,6 @@ main > .section.page-hero.is-dark:not([data-achtergrond]) + .news { margin-top: 
   main > .section.page-hero.is-dark:not([data-achtergrond]) .lead { margin-top: 0; }
   main > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { margin-top: 0; }
   main > .section.page-hero.is-dark:not([data-achtergrond]) { padding-top: 7rem; padding-bottom: 0; }
-  main > .section.page-hero.is-dark:not([data-achtergrond]) + * { margin-top: 2rem; }
+  main > .section.page-hero.is-dark:not([data-achtergrond]) + :not(.section.is-white, .section.is-dark, .section[data-achtergrond="wit"], .section[data-achtergrond="zand-donker"], .section[data-achtergrond="donker"], .municipalities-section, .event-section, .newsletter) { padding-top: 3rem; }
+  main > .section.page-hero.is-dark:not([data-achtergrond]) + :is(.section.is-white, .section.is-dark, .section[data-achtergrond="wit"], .section[data-achtergrond="zand-donker"], .section[data-achtergrond="donker"], .municipalities-section, .event-section, .newsletter) { margin-top: 2rem; }
 }
