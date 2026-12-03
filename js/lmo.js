@@ -1536,8 +1536,8 @@ LMO.pagina(function nieuwsbericht(root) {
   if (!deel.querySelector(".button-pill")) {
     var tekst0 = deel.textContent.trim() || "Link kopiëren";
     var ICOON = '<svg aria-hidden="true" width="1.5rem" height="1.5rem" viewBox="0 0 24 24" fill="none">' +
-      '<path d="M16 2H8V5H16V2Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"/>' +
-      '<path d="M16 3H17.5L19 4.5V19.5L17.5 21H6.5L5 19.5V4.5L6.5 3H8" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"/></svg>';
+      '<path d="M16 2H8V5H16V2Z" stroke="currentColor" stroke-width="1.2" stroke-miterlimit="10"/>' +
+      '<path d="M16 3H17.5L19 4.5V19.5L17.5 21H6.5L5 19.5V4.5L6.5 3H8" stroke="currentColor" stroke-width="1.2" stroke-miterlimit="10"/></svg>';
     deel.classList.add("button");
     deel.innerHTML = '<span class="button-pill is-outline"><span class="button-roll"><span class="button-roll-text"></span></span></span>' +
       '<span class="button-arrow is-outline">' + ICOON + "</span>";
