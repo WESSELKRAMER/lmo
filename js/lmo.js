@@ -1588,6 +1588,7 @@ LMO.pagina(function agendaItem(root) {
   }
   var statusEl = item.querySelector('[data-agenda="status"]');
   var status = statusEl ? statusEl.textContent.trim().toLowerCase() : "";
+  if (statusEl) statusEl.hidden = true;
   var knop = item.querySelector('[data-agenda="aanmelden"]');
   if (!knop) return;
   var href = knop.getAttribute("href") || "";

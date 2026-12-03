@@ -2079,7 +2079,7 @@ main > .section.page-hero.is-dark:not([data-achtergrond]) + :is(.section.is-whit
 
 /* Agenda-item: aanmeldknop of notitie onder de meta-regel */
 [data-agenda="aanmelden"] { margin-top: 2rem; }
-[data-agenda="aanmelden"][hidden] { display: none; }
+[data-agenda="aanmelden"][hidden], [data-agenda="status"] { display: none; }
 [data-agenda="notitie"] {
   margin: 1.75rem 0 0; padding: 0.625rem 1rem; border-radius: 999px;
   background-color: var(--_kleuren---zand--200, #e8e4da);
