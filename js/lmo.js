@@ -1618,6 +1618,61 @@ LMO.pagina(function agendaItem(root) {
   }
 });
 
+/* Agendalijst (/agenda, CMS): de kaart krijgt de opbouw van de oude
+   vaste kaarten (datumblok, label, titel, meta, status), linkt naar de
+   eigen pagina en bijeenkomsten van vóór vandaag vallen weg. Zijn er
+   dan geen meer, dan verschijnt de lege melding van de lijst. */
+LMO.pagina(function agendaLijst(root) {
+  var kaarten = root.querySelectorAll('a[data-agenda-kaart="kaart"]');
+  if (!kaarten.length) return;
+  var vandaag = new Date();
+  vandaag.setHours(0, 0, 0, 0);
+  var KLEUR = ["", "is-blue", "is-green"];
+  var n = 0;
+  var lijst = null;
+  kaarten.forEach(function (kaart) {
+    var item = kaart.closest(".w-dyn-item") || kaart;
+    lijst = lijst || kaart.closest(".w-dyn-list");
+    if (kaart.hasAttribute("data-lmo-klaar")) { if (!item.hidden) n++; return; }
+    var veld = function (naam) {
+      var el = kaart.querySelector('[data-agenda-kaart="' + naam + '"]');
+      return el && !el.classList.contains("w-dyn-bind-empty") ? el.textContent.trim() : "";
+    };
+    var d = new Date(veld("datum"));
+    if (!isNaN(d) && d < vandaag) { item.hidden = true; kaart.setAttribute("data-lmo-klaar", ""); return; }
+    var slug = kaart.getAttribute("data-slug");
+    if (slug) kaart.setAttribute("href", "/agenda/" + slug);
+    var span = function (klasse, tekst) {
+      var el = document.createElement("span");
+      if (klasse) el.className = klasse;
+      if (tekst != null) el.textContent = tekst;
+      return el;
+    };
+    var samen = function (a, b) { return [a, b].filter(Boolean).join(" · "); };
+    var datum = span("event-date" + (KLEUR[n % 3] ? " " + KLEUR[n % 3] : ""));
+    if (!isNaN(d)) {
+      datum.appendChild(span("event-date-day", String(d.getDate())));
+      datum.appendChild(span("event-date-month", d.toLocaleDateString("nl-NL", { month: "short" }).replace(".", "")));
+      datum.setAttribute("aria-label", d.toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" }));
+    }
+    var tekst = span("event-card-text");
+    var label = samen(veld("plaats"), veld("soort"));
+    if (label) tekst.appendChild(span("meta-mono is-coral", label));
+    tekst.appendChild(span("event-card-title", veld("titel")));
+    var meta = samen(veld("tijd"), veld("locatie"));
+    if (meta) tekst.appendChild(span("event-card-meta", meta));
+    var status = veld("status");
+    kaart.textContent = "";
+    kaart.appendChild(datum);
+    kaart.appendChild(tekst);
+    if (status) kaart.appendChild(span("tag", status));
+    kaart.setAttribute("data-lmo-klaar", "");
+    n++;
+  });
+  var leeg = lijst && lijst.querySelector(".w-dyn-empty");
+  if (leeg) leeg.style.display = n ? "" : "block";
+});
+
 /* Logo-marquee (home, sectie .logos): vult beide sets met de logo's uit
    de CMS-lijst van gemeenten (.municipalities-data img[data-logo]), in
    hun eigen kleuren. Te weinig logo's voor een volle strook: de lijst

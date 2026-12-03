@@ -2084,3 +2084,10 @@ main > .section.page-hero.is-dark:not([data-achtergrond]) + :is(.section.is-whit
   background-color: var(--_kleuren---zand--200, #e8e4da);
   color: var(--_kleuren---groen--950, #060f05);
 }
+
+/* Agendalijst uit het CMS: onbewerkte velden niet tonen voor de JS */
+a[data-agenda-kaart="kaart"]:not([data-lmo-klaar]) { visibility: hidden; }
+.event-list + .w-dyn-empty {
+  padding: 1.5rem 1.75rem; border-radius: 1rem;
+  background-color: var(--_kleuren---neutraal--wit, #fff);
+}
