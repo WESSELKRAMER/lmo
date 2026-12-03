@@ -1930,3 +1930,10 @@ html.lmo-laden::after {
 @media (min-width: 992px) {
   .map-panel > .popup { max-height: 34rem; align-self: flex-end; margin-left: auto; }
 }
+
+/* Gewichten hooguit semibold (600). Koppen in rich text kregen het
+   browserstandaard bold (700); die volgen nu de koppen van de site (500).
+   Vet in lopende tekst (strong/b) wordt semibold. */
+:is(.w-richtext, [data-artikel="tekst"]) :is(h1, h2, h3, h4, h5, h6) { font-weight: 500; }
+b, strong { font-weight: 600; }
+.lmo-sr { font-weight: 600; }
