@@ -1937,3 +1937,23 @@ html.lmo-laden::after {
 :is(.w-richtext, [data-artikel="tekst"]) :is(h1, h2, h3, h4, h5, h6) { font-weight: 500; }
 b, strong { font-weight: 600; }
 .lmo-sr { font-weight: 600; }
+
+/* ───────────── Eén ruimte tussen alle losse blokken ─────────────
+   Elk zichtbaar blok (hero, wit/donker/zand-donker, kaart, evenement,
+   nieuwsbericht, nieuwsbrief, CTA) staat 3rem (mobiel 2rem) onder het
+   vorige; nooit meer de kleine 1rem-ruimtes. :not(#lmo-x) tilt deze regel
+   boven alle eerdere 1rem-regels. */
+:root { --lmo-blok-ruimte: 3rem; }
+@media (max-width: 767px) { :root { --lmo-blok-ruimte: 2rem; } }
+:is(.page-hero, .stage-hero, [data-gemeente="hero"], .section.is-white, .section.is-dark,
+    .section[data-achtergrond="wit"], .section[data-achtergrond="zand-donker"], .section[data-achtergrond="donker"],
+    .municipalities-section, .event-section, .newsletter, [data-artikel="artikel"], .section:has(> .cta-banner))
+  + :is(.page-hero, .section.is-white, .section.is-dark,
+    .section[data-achtergrond="wit"], .section[data-achtergrond="zand-donker"], .section[data-achtergrond="donker"],
+    .municipalities-section, .event-section, .newsletter, .section:has(> .cta-banner)):not(#lmo-x) {
+  margin-top: var(--lmo-blok-ruimte);
+}
+main > :is(.page-hero, [data-gemeente="hero"]) + :not(#lmo-x) { margin-top: var(--lmo-blok-ruimte); }
+
+/* Nieuwsbrief en CTA-banner even breed als de andere blokken. */
+.newsletter-block, .container-narrow.cta-banner { max-width: none; width: 100%; }
