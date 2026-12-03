@@ -2001,3 +2001,7 @@ main > :is(.page-hero, [data-gemeente="hero"]) + :not(#lmo-x) { margin-top: var(
   background: var(--_kleuren---koraal--500, #e8604a);
   transform: scaleY(var(--lmo-lijn, 1)); transform-origin: top;
 }
+
+/* Kruimelpad: huisje in plaats van "Home". */
+.breadcrumb-link.is-home { display: inline-flex; align-items: center; }
+.breadcrumb-link.is-home svg { display: block; transform: translateY(-0.05em); }

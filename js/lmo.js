@@ -1576,6 +1576,18 @@ LMO.pagina(function nieuwsbericht(root) {
    de CMS-lijst van gemeenten (.municipalities-data img[data-logo]), in
    hun eigen kleuren. Te weinig logo's voor een volle strook: de lijst
    wordt herhaald (minstens 8 per set). Snelheid: 4 s per logo. */
+/* Kruimelpad: "Home" wordt een huisje; de link houdt "Home" als naam. */
+LMO.pagina(function kruimelHome(root) {
+  root.querySelectorAll('nav.breadcrumb a.breadcrumb-link[href="/"]').forEach(function (a) {
+    if (a.classList.contains("is-home")) return;
+    a.classList.add("is-home");
+    a.setAttribute("aria-label", "Home");
+    a.innerHTML = '<svg aria-hidden="true" width="1.125em" height="1.125em" viewBox="0 0 24 24" fill="none">' +
+      '<path d="M4 11V21H20V11L12 3L4 11Z" stroke="currentColor" stroke-width="1.5"/>' +
+      '<path d="M9.5 21V13H14.5V21" stroke="currentColor" stroke-width="1.5"/></svg>';
+  });
+});
+
 /* Nieuwsoverzicht (List/Grid): nieuwste eerst, datum in het Nederlands,
    en een rustig vlak met de soort als een bericht geen foto heeft. */
 LMO.pagina(function nieuwsLijst(root) {
