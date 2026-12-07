@@ -2620,3 +2620,17 @@ main > .section.page-hero.is-dark[data-hero="groen"] .breadcrumb { position: sta
   [data-artikel="routes"] { margin-top: 3rem; }
   .thema-routes { grid-template-columns: 1fr; }
 }
+
+/* ---------------------------------------------------------------
+   Nieuwsbrief: knop en veld gelijk aan de CTA-knoppen (.button-pill:
+   2.8125rem hoog, 0.9375rem, regular, pill). Veld minstens 16px tekst,
+   anders zoomt iOS in bij focus.
+   --------------------------------------------------------------- */
+.newsletter-row .newsletter-button {
+  height: 2.8125rem; min-height: 2.8125rem; padding: 0 1.375rem;
+  border-radius: 999px; font-size: 0.9375rem; font-weight: 400; line-height: 1;
+}
+.newsletter-row .newsletter-input {
+  height: 2.8125rem; min-height: 2.8125rem; padding: 0 1.375rem;
+  border-radius: 999px; font-size: max(1rem, 16px);
+}
