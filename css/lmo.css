@@ -2446,6 +2446,8 @@ main > .section.page-hero.is-dark[data-hero="groen"] .breadcrumb { position: sta
 .kb-filters .lmo-select__knop { height: 3rem; font-size: 1rem; border-color: transparent; }
 .kb-filters .lmo-select.is-leeg .lmo-select__waarde { color: var(--_kleuren---groen--950, #060f05); }
 .kb-filters .lmo-select__optie { font-size: 1rem; }
+.kb-filters .lmo-select__lijst { right: auto; min-width: 100%; width: max-content; max-width: min(24rem, calc(100vw - 3rem)); }
+.kb-filter:last-of-type .lmo-select__lijst { left: auto; right: 0; }
 .kb-zoek {
   display: flex; align-items: center; gap: 0.625rem;
   height: 3rem; padding: 0 1rem;
@@ -2562,7 +2564,8 @@ main > .section.page-hero.is-dark[data-hero="groen"] .breadcrumb { position: sta
   [data-kb="grid"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
-  .kb-filters { grid-template-columns: minmax(0, 1fr); margin: 1.5rem 0 2rem; }
+  .kb-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; padding: 0.75rem; margin: 1.5rem 0 2rem; }
+  .kb-filter:nth-child(2) { grid-column: 1 / -1; }
   [data-kb="grid"] { grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
