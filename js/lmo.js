@@ -2316,6 +2316,16 @@ LMO.pagina(function nieuwsLijst(root) {
         el.setAttribute("datetime", d.toISOString());
         el.textContent = d.toLocaleDateString("nl-NL", { day: "numeric", month: "short", year: "numeric" }).replace(".", "");
       }
+      // CTA onderaan de kaart (alleen zichtbaar in de rasterweergave, zie lmo.css)
+      if (link && !link.querySelector(".list-grid__cta")) {
+        var PIJL = '<svg aria-hidden="true" fill="none" viewBox="0 0 24 24" height="1.5rem" width="1.5rem"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" stroke="currentColor" d="M5 12H19M13 18L19 12L13 6"/></svg>';
+        var cta = document.createElement("span");
+        cta.className = "button list-grid__cta";
+        cta.setAttribute("aria-hidden", "true");
+        cta.innerHTML = '<span class="button-pill"><span class="button-roll"><span class="button-roll-text">Lees bericht</span></span></span>' +
+          '<span class="button-arrow">' + PIJL + PIJL.replace("<svg ", '<svg class="button-arrow-in" ') + "</span>";
+        link.appendChild(cta);
+      }
       var media = item.querySelector(".list-grid__media");
       var img = media && media.querySelector("img");
       if (media && (!img || img.classList.contains("w-dyn-bind-empty") || !img.getAttribute("src"))) {
