@@ -2387,7 +2387,7 @@ LMO.pagina(function gemeentenTegels(root) {
   var zoek = function (r) { return [].slice.call(r.querySelectorAll(".municipalities-data [data-gemeente]")); };
   var bouw = function (bron) {
     if (!bron.length) return;
-    var bestaand = {};
+    var bestaand = {}, nieuw = [];
     [].forEach.call(grid.querySelectorAll(".member"), function (m) {
       var n = m.querySelector(".member-name");
       if (n) bestaand[n.textContent.trim().toLowerCase()] = m;
@@ -2407,6 +2407,7 @@ LMO.pagina(function gemeentenTegels(root) {
         tegel.querySelector(".member-name").textContent = naam;
         grid.appendChild(tegel);
         bestaand[naam.toLowerCase()] = tegel;
+        nieuw.push(tegel);
       }
       var img = tegel.querySelector("img");
       if (img && logo) { img.src = logo; img.alt = "Logo gemeente " + naam; }
@@ -2417,6 +2418,15 @@ LMO.pagina(function gemeentenTegels(root) {
     [].slice.call(grid.querySelectorAll(".member")).sort(function (a, b) {
       return a.textContent.trim().localeCompare(b.textContent.trim(), "nl");
     }).forEach(function (m) { grid.appendChild(m); });
+    // De stagger-animatie verbergt kinderen tot hij speelt; tegels die er
+    // later bij komen tonen we zelf, met dezelfde beweging.
+    if (!nieuw.length) return;
+    var gsap = window.gsap;
+    var stil = !gsap || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    nieuw.forEach(function (t) { t.style.visibility = "visible"; });
+    if (stil) return;
+    gsap.from(nieuw, Object.assign({ autoAlpha: 0, y: "1.5rem", duration: 0.7, ease: "power3.out", stagger: 0.06 },
+      window.ScrollTrigger ? { scrollTrigger: { trigger: grid, start: "top 85%", once: true } } : {}));
   };
   var bron = zoek(root);
   if (!bron.length && root !== document) bron = zoek(document);
