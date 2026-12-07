@@ -2176,6 +2176,61 @@ function lmoLoader() {
   setTimeout(klaar, 3500);
 }
 
+/* Nav-logo: bij hover tekent "LMO" zich opnieuw, met dezelfde Lottie als de
+   loader maar donker. Het LMO-deel van de png wordt zolang weggeknipt; de
+   kleine tekst rechts blijft staan. Op frame 112 is de Lottie gelijk aan de
+   png en wisselen we stil terug. Alleen met muis en zonder 'minder beweging'.
+   Plaatsing: de letters lopen in de png van x 0–394 en y 0–139 (van 720 ×
+   146); in de Lottie van x 30–960,5 en y 30–358,8 (van 991 × 389). */
+LMO.eenmalig(function navLogoTekenen() {
+  var link = document.querySelector(".nav-logo-link");
+  var img = link && link.querySelector(".nav-logo");
+  if (!img || !window.lottie || reducedMotion) return;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  var DONKER = [0.024, 0.059, 0.02, 1]; // Groen/950 #060f05
+  var data = JSON.parse(JSON.stringify(LMO_LOGO_LOTTIE), function (k, v) {
+    if (Array.isArray(v) && v.length === 4 && v[0] === 1 && v[1] === 1 && v[2] === 1 && v[3] === 1) return DONKER;
+    return v;
+  });
+
+  var wrap = document.createElement("span");
+  wrap.className = "lmo-navlogo";
+  img.parentNode.insertBefore(wrap, img);
+  wrap.appendChild(img);
+  var vak = document.createElement("span");
+  vak.className = "lmo-navlogo__anim";
+  vak.setAttribute("aria-hidden", "true");
+  wrap.appendChild(vak);
+
+  var anim = null, bezig = false, binnen = false;
+  var terug = function () {
+    bezig = false;
+    if (binnen) return;
+    wrap.classList.remove("is-tekenen");
+    if (anim) anim.goToAndStop(0, true);
+  };
+  var teken = function () {
+    if (bezig) return;
+    if (!anim) {
+      anim = window.lottie.loadAnimation({
+        container: vak, renderer: "svg", loop: false, autoplay: false, animationData: data,
+        rendererSettings: { preserveAspectRatio: "xMidYMid meet" }
+      });
+      anim.addEventListener("enterFrame", function (e) {
+        if (bezig && e.currentTime >= 112) { anim.pause(); terug(); }
+      });
+    }
+    bezig = true;
+    wrap.classList.add("is-tekenen");
+    anim.setSpeed(1.6);
+    anim.goToAndPlay(0, true);
+  };
+  link.addEventListener("mouseenter", function () { binnen = true; teken(); });
+  link.addEventListener("mouseleave", function () { binnen = false; if (!bezig) terug(); });
+  link.addEventListener("focus", teken);
+});
+
 function lmoTransitieMarkup() {
   if (document.querySelector("[data-transition-wrap]")) return;
   var wrap = document.createElement("div");

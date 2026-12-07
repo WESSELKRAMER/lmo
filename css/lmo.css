@@ -2384,3 +2384,30 @@ html body .w-webflow-badge {
 /* Nieuws in rasterweergave: de lijnen van de lijstweergave weg (dat deed de
    Osmo-toggle, die hier niet draait) en de indicator schuift mee. */
 .list-grid.is-tijdlijn[data-list-grid-view="grid"] [data-list-grid-fade="list"] { display: none; }
+
+/* Nav-logo tekent zich bij hover (lmo.js › navLogoTekenen). Het vak volgt de
+   Lottie-maten (991 × 389, letters vanaf 30) over de png-letters (720 × 146). */
+.lmo-navlogo { position: relative; display: block; }
+.lmo-navlogo > .nav-logo { display: block; }
+.lmo-navlogo__anim {
+  position: absolute; pointer-events: none; visibility: hidden;
+  left: -1.771%; top: -8.733%; width: 58.5%; height: 113.2%;
+}
+.lmo-navlogo__anim svg { display: block; width: 100% !important; height: 100% !important; }
+.lmo-navlogo.is-tekenen .lmo-navlogo__anim { visibility: visible; }
+.lmo-navlogo.is-tekenen > .nav-logo { clip-path: inset(0 0 0 57.5%); }
+
+/* Bijschrift bij de artikelfoto: in de foto, linksonder, als wit label. */
+[data-artikel="beeld"] { position: relative; }
+[data-artikel="beeld"] [data-artikel="bijschrift"] {
+  position: absolute; left: 1rem; bottom: 1rem; margin: 0;
+  max-width: calc(100% - 2rem);
+  padding: 0.375rem 0.75rem; border-radius: 0.5rem;
+  background-color: var(--_kleuren---neutraal--wit, #fff);
+  color: var(--_kleuren---groen--950, #060f05);
+  font-size: 0.8125rem; line-height: 1.4;
+}
+[data-artikel="bijschrift"]:has(.w-dyn-bind-empty), [data-artikel="bijschrift"]:empty { display: none; }
+@media (max-width: 767px) {
+  [data-artikel="beeld"] [data-artikel="bijschrift"] { left: 0.625rem; bottom: 0.625rem; max-width: calc(100% - 1.25rem); font-size: 0.75rem; padding: 0.3125rem 0.625rem; }
+}
