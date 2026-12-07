@@ -76,8 +76,9 @@ LMO.eenmalig(function lenis() {
 
 /* Nieuwsoverzicht als lijst, net als "Laatste nieuws" op home: datum links,
    soort met icoon en titel rechts, en bij hover een foto die de muis volgt.
-   De Webflow-collectie (List/Grid) blijft de bron; die wordt hier omgezet
-   en verborgen, en de lijst/raster-knoppen gaan weg. Staat vóór de
+   De Webflow-collectie (List/Grid) blijft de bron en is de rasterweergave;
+   de knoppen Lijst/Raster wisselen tussen deze lijst en dat raster, en de
+   keuze wordt onthouden. Staat vóór de
    animaties, zodat reveal, hover-tegels en de foto de nieuwe lijst zien. */
 LMO.pagina(function nieuwsTijdlijn(root) {
   var lg = root.querySelector(".news [data-list-grid-init]");
@@ -150,14 +151,47 @@ LMO.pagina(function nieuwsTijdlijn(root) {
     lijst.appendChild(a);
   });
 
-  var toggle = lg.querySelector(".list-grid__toggle");
-  if (toggle) toggle.remove();
   var bron = lg.querySelector(".list-grid__collection");
-  if (bron) bron.hidden = true;
   lg.insertBefore(lijst, bron);
-  // Zonder dit attribuut slaan de List/Grid-scripts deze lijst over.
+  // Zonder dit attribuut slaat de Osmo List/Grid-toggle dit blok over;
+  // het wisselen gebeurt hieronder.
   lg.removeAttribute("data-list-grid-init");
   lg.classList.add("is-tijdlijn");
+
+  var knoppen = [].slice.call(lg.querySelectorAll("[data-list-grid-toggle]"));
+  var streep = lg.querySelector(".list-grid__indicator");
+  var stil = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SLEUTEL = "lmoNieuwsWeergave";
+  var zet = function (weergave, animeer) {
+    var gsap = window.gsap;
+    var staat = animeer && window.Flip && streep ? window.Flip.getState(streep) : null;
+    lg.setAttribute("data-list-grid-view", weergave);
+    knoppen.forEach(function (k) {
+      k.setAttribute("aria-pressed", String(k.getAttribute("data-list-grid-toggle") === weergave));
+    });
+    var raster = weergave === "grid";
+    var nieuw = raster ? bron : lijst;
+    lijst.hidden = raster;
+    if (bron) bron.hidden = !raster;
+    if (staat) window.Flip.from(staat, { duration: 0.5, ease: "power3.inOut" });
+    if (animeer && gsap && !stil && nieuw) {
+      gsap.fromTo(nieuw, { autoAlpha: 0, y: "1rem" },
+        { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out", clearProps: "opacity,visibility,transform" });
+    }
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  };
+  var start = "list";
+  try { if (sessionStorage.getItem(SLEUTEL) === "grid") start = "grid"; } catch (e) {}
+  zet(start, false);
+  knoppen.forEach(function (k) {
+    k.addEventListener("click", function (e) {
+      e.preventDefault();
+      var w = k.getAttribute("data-list-grid-toggle");
+      if (w === lg.getAttribute("data-list-grid-view")) return;
+      try { sessionStorage.setItem(SLEUTEL, w); } catch (err) {}
+      zet(w, true);
+    });
+  });
 });
 
 LMO.pagina(function animaties(root) {
@@ -1983,7 +2017,7 @@ LMO.pagina(function kruimelHome(root) {
 /* Nieuwsoverzicht (List/Grid): nieuwste eerst, datum in het Nederlands,
    en een rustig vlak met de soort als een bericht geen foto heeft. */
 LMO.pagina(function nieuwsLijst(root) {
-  root.querySelectorAll("[data-list-grid-init] .list-grid__list").forEach(function (lijst) {
+  root.querySelectorAll(".list-grid .list-grid__list").forEach(function (lijst) {
     if (lijst.hasAttribute("data-lmo-klaar")) return;
     var items = [].slice.call(lijst.children);
     items.forEach(function (item) {
