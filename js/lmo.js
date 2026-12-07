@@ -1581,6 +1581,8 @@ LMO.pagina(function contactFormulier(root) {
   form.querySelectorAll("input[data-placeholder], textarea[data-placeholder]").forEach(function (veld) {
     veld.setAttribute("placeholder", veld.getAttribute("data-placeholder"));
   });
+  // Webflow-standaard "Example Text" nooit tonen.
+  form.querySelectorAll('[placeholder="Example Text"]').forEach(function (veld) { veld.removeAttribute("placeholder"); });
   var gevraagd = "";
   try { gevraagd = (new URLSearchParams(location.search).get("onderwerp") || "").toLowerCase(); } catch (e) {}
   form.querySelectorAll("select[data-opties]").forEach(function (select) {
