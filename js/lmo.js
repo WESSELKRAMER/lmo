@@ -2218,7 +2218,7 @@ LMO.eenmalig(function navLogoTekenen() {
         rendererSettings: { preserveAspectRatio: "xMidYMid meet" }
       });
       anim.addEventListener("enterFrame", function (e) {
-        if (bezig && e.currentTime >= 112) { anim.pause(); terug(); }
+        if (bezig && e.currentTime >= 112) { anim.goToAndStop(112, true); terug(); }
       });
     }
     bezig = true;
