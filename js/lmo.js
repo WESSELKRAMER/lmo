@@ -2522,11 +2522,61 @@ function lmoWebflowOpnieuw(nextHtml) {
       main.focus({ preventScroll: true });
     });
 
+    /* Vangnet voor terug/vooruit. Barba gaat hier niet altijd goed (een
+       popstate tijdens een lopende overgang, verkeerde scrollpositie, een
+       pagina uit de bfcache die half in een overgang stond). Daarom laden we
+       bij terug/vooruit de pagina gewoon opnieuw en zetten we de
+       scrollpositie terug die we per adres bijhouden. Een sprong binnen
+       dezelfde pagina (alleen een #anker) laten we aan de browser. */
+    var SCROLL = "lmoScroll:";
+    var adres = function () { return location.pathname + location.search; };
+    var sleutel = adres(), bewaren = true;
+    var bewaar = function () {
+      if (!bewaren) return;
+      try { sessionStorage.setItem(SCROLL + sleutel, String(Math.round(window.scrollY))); } catch (e) {}
+    };
+    var gepland = false;
+    window.addEventListener("scroll", function () {
+      if (gepland) return;
+      gepland = true;
+      requestAnimationFrame(function () { gepland = false; bewaar(); });
+    }, { passive: true });
+    window.addEventListener("pagehide", bewaar);
+    window.barba.hooks.before(function () { bewaar(); bewaren = false; });
+    window.barba.hooks.after(function () { sleutel = adres(); bewaren = true; bewaar(); });
+    var herlaad = function () {
+      bewaren = false;
+      try { sessionStorage.setItem("lmoTerug", "1"); } catch (e) {}
+      location.reload();
+    };
+    // Vóór barba.init, zodat dit eerder draait dan Barba's eigen popstate.
+    window.addEventListener("popstate", function (e) {
+      if (adres() === sleutel) return;
+      e.stopImmediatePropagation();
+      herlaad();
+    });
+    window.addEventListener("pageshow", function (e) { if (e.persisted) herlaad(); });
+    var terug = null;
+    try { if (sessionStorage.getItem("lmoTerug")) { sessionStorage.removeItem("lmoTerug"); terug = parseInt(sessionStorage.getItem(SCROLL + sleutel), 10); } } catch (e) {}
+    if (terug > 0) {
+      var zetTerug = function () {
+        window.scrollTo(0, terug);
+        if (window.lmoLenis) window.lmoLenis.scrollTo(terug, { immediate: true, force: true });
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      };
+      zetTerug();
+      if (document.readyState !== "complete") window.addEventListener("load", function () { requestAnimationFrame(zetTerug); });
+    }
+
     try {
       window.barba.init({
         debug: false,
         timeout: 7000,
         preventRunning: true,
+        // Lukt het ophalen van een pagina niet, dan gewoon de link volgen.
+        requestError: function (trigger, action, url) {
+          if (action === "click" && url) { location.href = url; return false; }
+        },
         prevent: function (o) {
           var el = o.el;
           return el.hasAttribute("data-barba-prevent") || el.hasAttribute("download") ||
