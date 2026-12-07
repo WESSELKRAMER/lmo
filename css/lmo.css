@@ -1935,19 +1935,19 @@ html.lmo-laden::after {
 .lmo-loader__logo svg { display: block; }
 
 /* Kaartje naast de kaart: niet meer de volle hoogte van de kaart, maar
-   hooguit 34rem en rechtsonder in het kaartblok. */
+   rechtsonder in het kaartblok, met het logo erboven. */
 @media (min-width: 992px) {
-  .map-panel > .popup { max-height: 36rem; align-self: flex-end; margin-left: auto; padding: 2.75rem; row-gap: 1.75rem; }
-  /* Logo boven het kaartje, licht op het donkergroen, rechts uitgelijnd
-     met het kaartje. De titel krijgt zo de volle breedte. */
+  .map-panel { position: relative; }
+  .map-panel > .popup { position: static; max-height: none; align-self: flex-end; margin-left: auto; margin-top: 5.5rem; padding: 2.75rem; row-gap: 1.5rem; }
+  /* Logo rechtsboven in het kaartblok, boven het kaartje, licht op het
+     donkergroen. Het kaartje houdt eronder ruimte vrij (margin-top). */
   .map-panel > .popup .popup-title { padding-right: 0; }
   .map-panel > .popup .popup-logo {
-    top: auto;
-    bottom: calc(100% + 2rem);
-    right: 0;
+    top: 1.5rem;
+    right: 1.5rem;
     width: 11rem;
     height: 3.5rem;
-    object-position: right bottom;
+    object-position: right center;
     filter: brightness(0) invert(1);
     opacity: 0.9;
   }
