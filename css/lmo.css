@@ -1937,7 +1937,20 @@ html.lmo-laden::after {
 /* Kaartje naast de kaart: niet meer de volle hoogte van de kaart, maar
    hooguit 34rem en rechtsonder in het kaartblok. */
 @media (min-width: 992px) {
-  .map-panel > .popup { max-height: 34rem; align-self: flex-end; margin-left: auto; }
+  .map-panel > .popup { max-height: 36rem; align-self: flex-end; margin-left: auto; padding: 2.75rem; row-gap: 1.75rem; }
+  /* Logo boven het kaartje, licht op het donkergroen, rechts uitgelijnd
+     met het kaartje. De titel krijgt zo de volle breedte. */
+  .map-panel > .popup .popup-title { padding-right: 0; }
+  .map-panel > .popup .popup-logo {
+    top: auto;
+    bottom: calc(100% + 2rem);
+    right: 0;
+    width: 11rem;
+    height: 3.5rem;
+    object-position: right bottom;
+    filter: brightness(0) invert(1);
+    opacity: 0.9;
+  }
 }
 
 /* Gewichten hooguit semibold (600). Koppen in rich text kregen het
