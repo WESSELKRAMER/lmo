@@ -2025,7 +2025,7 @@ main > :is(.page-hero, [data-gemeente="hero"]) + :not(#lmo-x) { margin-top: var(
    als de kop van "Kies een thema": kruimelpad bovenaan, titel links, intro
    (en labels) rechts, met een lijn eronder. De gemeentehero zit in een eigen
    wrapper en valt hier dus buiten. */
-main > .section.page-hero.is-dark:not([data-achtergrond]) {
+main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) {
   background-color: transparent;
   color: var(--_kleuren---groen--950, #060f05);
   margin: 0;
@@ -2033,7 +2033,7 @@ main > .section.page-hero.is-dark:not([data-achtergrond]) {
   padding-top: 14rem;
   padding-bottom: 0;
 }
-main > .section.page-hero.is-dark:not([data-achtergrond]) > .page-hero-inner {
+main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) > .page-hero-inner {
   width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -2041,15 +2041,15 @@ main > .section.page-hero.is-dark:not([data-achtergrond]) > .page-hero-inner {
   align-items: start;
   padding-bottom: 3.5rem;
 }
-main > .section.page-hero.is-dark:not([data-achtergrond]) {
+main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) {
   display: block;
   min-height: 0;
 }
-main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb { grid-column: 1; position: static; margin-bottom: 2.5rem; }
-main > .section.page-hero.is-dark:not([data-achtergrond]) .h1 { grid-column: 1; margin: 0; color: var(--_kleuren---groen--950, #060f05); }
-main > .section.page-hero.is-dark:not([data-achtergrond]) .lead,
-main > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { grid-column: 1; }
-main > .section.page-hero.is-dark:not([data-achtergrond]) .lead {
+main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb { grid-column: 1; position: static; margin-bottom: 2.5rem; }
+main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) .h1 { grid-column: 1; margin: 0; color: var(--_kleuren---groen--950, #060f05); }
+main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) .lead,
+main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { grid-column: 1; }
+main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) .lead {
   color: var(--_kleuren---olijf--700, #4b4a3b);
   font-size: var(--_typografie---grootte--lead);
   line-height: 1.35;
@@ -2057,33 +2057,33 @@ main > .section.page-hero.is-dark:not([data-achtergrond]) .lead {
   max-width: 44rem;
   margin-top: 1.5rem;
 }
-main > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { margin-top: 2rem; }
-main > .section.page-hero.is-dark:not([data-achtergrond]) .tag.is-dark {
+main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { margin-top: 2rem; }
+main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) .tag.is-dark {
   background-color: var(--_kleuren---zand--200, #e4dfd3);
   color: var(--_kleuren---groen--950, #060f05);
 }
-main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb-link { color: var(--_kleuren---olijf--700, #4b4a3b); }
-main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb-link:hover { color: var(--_kleuren---koraal--500, #f07c55); }
-main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb-separator { color: var(--_kleuren---zand--400, #b8b09f); }
-main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb-current { color: var(--_kleuren---groen--950, #060f05); }
+main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb-link { color: var(--_kleuren---olijf--700, #4b4a3b); }
+main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb-link:hover { color: var(--_kleuren---koraal--500, #f07c55); }
+main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb-separator { color: var(--_kleuren---zand--400, #b8b09f); }
+main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb-current { color: var(--_kleuren---groen--950, #060f05); }
 /* Het blok erna sluit niet meer aan op een gekleurd blok: wat meer lucht */
-main > .section.page-hero.is-dark:not([data-achtergrond]) + :not(.section.is-white, .section.is-dark, .section[data-achtergrond="wit"], .section[data-achtergrond="zand-donker"], .section[data-achtergrond="donker"], .municipalities-section, .event-section, .newsletter) { margin-top: 0; padding-top: 4.5rem; }
+main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) + :not(.section.is-white, .section.is-dark, .section[data-achtergrond="wit"], .section[data-achtergrond="zand-donker"], .section[data-achtergrond="donker"], .municipalities-section, .event-section, .newsletter) { margin-top: 0; padding-top: 4.5rem; }
 /* Een los blok (wit, donker, kaart, evenement) zweeft er op afstand onder */
-main > .section.page-hero.is-dark:not([data-achtergrond]) + :is(.section.is-white, .section.is-dark, .section[data-achtergrond="wit"], .section[data-achtergrond="zand-donker"], .section[data-achtergrond="donker"], .municipalities-section, .event-section, .newsletter) { margin-top: 3rem; }
+main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) + :is(.section.is-white, .section.is-dark, .section[data-achtergrond="wit"], .section[data-achtergrond="zand-donker"], .section[data-achtergrond="donker"], .municipalities-section, .event-section, .newsletter) { margin-top: 3rem; }
 @media (max-width: 991px) {
-  main > .section.page-hero.is-dark:not([data-achtergrond]) { padding-top: 11rem; }
-  main > .section.page-hero.is-dark:not([data-achtergrond]) > .page-hero-inner { width: 100%; }
+  main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) { padding-top: 11rem; }
+  main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) > .page-hero-inner { width: 100%; }
 }
 @media (max-width: 767px) {
-  main > .section.page-hero.is-dark:not([data-achtergrond]) > .page-hero-inner {
+  main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) > .page-hero-inner {
     padding-bottom: 2.5rem;
   }
-  main > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb { margin-bottom: 1.75rem; }
-  main > .section.page-hero.is-dark:not([data-achtergrond]) .lead { margin-top: 1.25rem; }
-  main > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { margin-top: 1.5rem; }
-  main > .section.page-hero.is-dark:not([data-achtergrond]) { padding-top: 9rem; padding-bottom: 0; }
-  main > .section.page-hero.is-dark:not([data-achtergrond]) + :not(.section.is-white, .section.is-dark, .section[data-achtergrond="wit"], .section[data-achtergrond="zand-donker"], .section[data-achtergrond="donker"], .municipalities-section, .event-section, .newsletter) { padding-top: 3rem; }
-  main > .section.page-hero.is-dark:not([data-achtergrond]) + :is(.section.is-white, .section.is-dark, .section[data-achtergrond="wit"], .section[data-achtergrond="zand-donker"], .section[data-achtergrond="donker"], .municipalities-section, .event-section, .newsletter) { margin-top: 2rem; }
+  main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) .breadcrumb { margin-bottom: 1.75rem; }
+  main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) .lead { margin-top: 1.25rem; }
+  main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) .tag-row { margin-top: 1.5rem; }
+  main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) { padding-top: 9rem; padding-bottom: 0; }
+  main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) + :not(.section.is-white, .section.is-dark, .section[data-achtergrond="wit"], .section[data-achtergrond="zand-donker"], .section[data-achtergrond="donker"], .municipalities-section, .event-section, .newsletter) { padding-top: 3rem; }
+  main:not([data-page-name="Nieuws"]) > .section.page-hero.is-dark:not([data-achtergrond]) + :is(.section.is-white, .section.is-dark, .section[data-achtergrond="wit"], .section[data-achtergrond="zand-donker"], .section[data-achtergrond="donker"], .municipalities-section, .event-section, .newsletter) { margin-top: 2rem; }
 }
 
 /* Agenda-item: aanmeldknop of notitie onder de meta-regel */
@@ -2410,4 +2410,13 @@ html body .w-webflow-badge {
 [data-artikel="bijschrift"]:has(.w-dyn-bind-empty), [data-artikel="bijschrift"]:empty { display: none; }
 @media (max-width: 767px) {
   [data-artikel="beeld"] [data-artikel="bijschrift"] { left: 0.625rem; bottom: 0.625rem; max-width: calc(100% - 1.25rem); font-size: 0.75rem; padding: 0.3125rem 0.625rem; }
+}
+
+/* Nieuws: groene hero (compact, tekst bovenaan) in plaats van tekst op het
+   zand, zodat de overgang naar de lijst eronder rustiger is. De Page
+   hero-component heeft geen achtergrondoptie; daarom op paginanaam. */
+main[data-page-name="Nieuws"] > .section.page-hero.is-dark { display: block; min-height: 0; }
+main[data-page-name="Nieuws"] > .section.page-hero.is-dark .breadcrumb { position: static; margin-bottom: 2.5rem; }
+@media (max-width: 767px) {
+  main[data-page-name="Nieuws"] > .section.page-hero.is-dark .breadcrumb { margin-bottom: 1.75rem; }
 }
