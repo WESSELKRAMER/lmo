@@ -1856,6 +1856,16 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
 }
 [data-artikel="download-actie"]::after { content: " ↓"; display: inline-block; transition: transform 0.4s var(--lmo-ease, ease); }
 [data-artikel="download"]:hover [data-artikel="download-actie"]::after { transform: translateY(3px); }
+/* Kennisbank: bestandsgrootte onder de naam */
+[data-artikel="download-naam"], [data-artikel="download-grootte"] { grid-column: 2; }
+[data-artikel="download-grootte"] {
+  margin-top: -1rem;
+  font-family: var(--_typografie---font--mono, monospace); font-size: 0.75rem;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--_kleuren---olijf--600, #4a5340);
+}
+[data-artikel="download"]:has(> [data-artikel="download-grootte"]:not([hidden])) > :is([data-artikel="download-type"], [data-artikel="download-actie"]) { grid-row: 1 / span 2; }
+[data-artikel="download-actie"] { grid-column: 3; }
 
 [data-artikel="voet"] {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
@@ -1894,6 +1904,8 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
   [data-artikel="tekst"] blockquote { font-size: 1.0625rem; padding-left: 1.125rem; }
   [data-artikel="download"] { grid-template-columns: auto 1fr; padding: 1rem 1.125rem; gap: 0.75rem 1rem; }
   [data-artikel="download-actie"] { grid-column: 2; }
+  [data-artikel="download"]:has(> [data-artikel="download-grootte"]:not([hidden])) > [data-artikel="download-actie"] { grid-row: auto; }
+  [data-artikel="download-grootte"] { margin-top: -0.5rem; }
 }
 
 /* Onder een page hero meer lucht dan tussen andere losse blokken, zodat

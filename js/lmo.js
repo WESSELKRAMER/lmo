@@ -87,7 +87,9 @@ LMO.pagina(function kennisbank(root) {
   if (!grid || !plek) return;
 
   var maanden = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
-  var pijl = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v13m0 0-5.5-5.5M12 17l5.5-5.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var pijl = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // Detailpagina's van de collectie Kennisbank (collectie-slug in Webflow)
+  var KB_PAD = "/kennisbank-document/";
 
   var items = Array.prototype.map.call(grid.querySelectorAll('[data-kb="item"]'), function (item) {
     var kaart = item.querySelector('[data-kb="kaart"]');
@@ -105,7 +107,7 @@ LMO.pagina(function kennisbank(root) {
       if (beeld) beeld.remove();
     }
 
-    // Voetregel: gemeente · datum · grootte, en Download
+    // Voetregel: gemeente · datum · grootte, en Bekijken
     if (!kaart.querySelector('[data-kb="voet"]')) {
       var voet = document.createElement("div");
       voet.setAttribute("data-kb", "voet");
@@ -114,24 +116,21 @@ LMO.pagina(function kennisbank(root) {
       info.textContent = [gemeente, isNaN(d) ? "" : maanden[d.getMonth()] + " " + jaar, grootte].filter(Boolean).join(" · ");
       var dl = document.createElement("span");
       dl.setAttribute("data-kb", "download");
-      dl.innerHTML = "<span>Download</span>" + pijl;
+      dl.innerHTML = "<span>Bekijken</span>" + pijl;
       voet.appendChild(info);
       voet.appendChild(dl);
       kaart.querySelector('[data-kb="tekst"]').appendChild(voet);
     }
 
-    // Bestand: nieuw tabblad, niet via Barba. Zonder bestand geen link.
-    var href = kaart.getAttribute("href") || "";
-    if (!href || href === "#") {
-      kaart.setAttribute("aria-disabled", "true");
-      kaart.addEventListener("click", function (e) { e.preventDefault(); });
-    } else {
-      kaart.target = "_blank";
-      kaart.rel = "noopener";
-      kaart.setAttribute("data-barba-prevent", "");
+    // Kaart opent de documentpagina (daar staat de download)
+    var slug = kaart.getAttribute("data-slug");
+    if (slug) {
+      kaart.setAttribute("href", KB_PAD + slug);
+      kaart.removeAttribute("target");
+      kaart.removeAttribute("data-barba-prevent");
     }
     kaart.setAttribute("aria-label", (kaart.querySelector('[data-kb="titel"]') || kaart).textContent.trim() +
-      ", " + type + (grootte ? ", " + grootte : "") + ", downloaden");
+      ", " + type + (grootte ? ", " + grootte : ""));
 
     return {
       el: item,
@@ -1876,6 +1875,8 @@ LMO.pagina(function nieuwsbericht(root) {
       if (ext && type) type.textContent = ext.toUpperCase();
       var naam = art.querySelector('[data-artikel="download-naam"]');
       if (naam && leeg(naam)) naam.textContent = "Bijlage";
+      var grootte = art.querySelector('[data-artikel="download-grootte"]');
+      if (grootte && leeg(grootte)) grootte.hidden = true;
     }
   }
 
@@ -2449,7 +2450,9 @@ LMO.eenmalig(function navLogoTekenen() {
         rendererSettings: { preserveAspectRatio: "xMidYMid meet" }
       });
       anim.addEventListener("enterFrame", function (e) {
-        if (bezig && e.currentTime >= 112) { anim.goToAndStop(112, true); terug(); }
+        // bezig eerst uit: goToAndStop vuurt zelf weer enterFrame, anders
+        // roept dit zichzelf eindeloos aan en blijft de Lottie hangen.
+        if (bezig && e.currentTime >= 112) { bezig = false; anim.goToAndStop(112, true); terug(); }
       });
     }
     bezig = true;
