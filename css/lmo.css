@@ -1636,6 +1636,7 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
   .stage-hero .stage-hero-media {
     width: min(80%, 60rem);
     align-self: center;
+    aspect-ratio: 2 / 1;
   }
 }
 
