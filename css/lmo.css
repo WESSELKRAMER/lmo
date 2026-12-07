@@ -2659,3 +2659,6 @@ main > .section.page-hero.is-dark[data-hero="groen"] .breadcrumb { position: sta
 :is(.section[data-achtergrond="wit"], .section.is-white:not([data-achtergrond])) .feature {
   background-color: var(--_kleuren---groen--50, #f6f7f6);
 }
+
+/* Zandkleurige routekaart valt weg op zand: lichte outline (inset, verandert de maat niet). */
+.route-card.is-sand { box-shadow: inset 0 0 0 1px var(--_kleuren---zand--300, #d1cbbe); }
