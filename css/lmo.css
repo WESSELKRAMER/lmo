@@ -2526,7 +2526,7 @@ main > .section.page-hero.is-dark[data-hero="groen"] .breadcrumb { position: sta
 [data-kb="thema"] { color: var(--_kleuren---olijf--600, #4a5340); }
 [data-kb="titel"] {
   margin: 0;
-  font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.01em;
+  font-size: 1.375rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 [data-kb="omschrijving"] {
