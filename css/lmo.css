@@ -2663,3 +2663,10 @@ main > .section.page-hero.is-dark[data-hero="groen"] .breadcrumb { position: sta
 
 /* Zandkleurige routekaart valt weg op zand: lichte outline (inset, verandert de maat niet). */
 .route-card.is-sand { box-shadow: inset 0 0 0 1px var(--_kleuren---zand--300, #d1cbbe); }
+
+/* Kennisbank "Alle documenten": bovenruimte gelijk aan de zijkanten. */
+.section[data-kennisbank="sectie"] { padding-top: 2rem; }
+.section[data-kennisbank="sectie"] .section-header h2 { margin-top: 0; }
+@media (max-width: 767px) {
+  .section[data-kennisbank="sectie"] { padding-top: 1.25rem; }
+}
