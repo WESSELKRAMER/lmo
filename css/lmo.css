@@ -2086,3 +2086,13 @@ a[data-agenda-kaart="kaart"]:not([data-lmo-klaar]) { visibility: hidden; }
   padding: 1.5rem 1.75rem; border-radius: 1rem;
   background-color: var(--_kleuren---neutraal--wit, #fff);
 }
+
+/* "Made in Webflow"-badge verbergen. Webflow zet zijn eigen regels met
+   !important; deze selector is specifieker en wint daardoor. */
+html body a.w-webflow-badge,
+html body .w-webflow-badge {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
