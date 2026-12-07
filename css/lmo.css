@@ -2272,3 +2272,20 @@ html body .w-webflow-badge {
 @media (max-width: 767px) {
   [data-contact="raster"] { padding: 2rem 1.25rem; border-radius: 1rem; }
 }
+/* Contactblok: foto linksonder in de infokolom */
+[data-contact="info"] { display: flex; flex-direction: column; align-self: stretch; }
+[data-contact="foto"] {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  aspect-ratio: 4 / 3;
+  margin-top: auto;
+  padding-top: 0;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+[data-contact="gegevens"] { margin-bottom: 3rem; }
+@media (max-width: 991px) {
+  [data-contact="foto"] { aspect-ratio: 16 / 9; max-width: none; }
+  [data-contact="gegevens"] { margin-bottom: 2rem; }
+}
