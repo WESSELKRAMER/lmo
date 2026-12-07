@@ -1600,6 +1600,17 @@ function initListGridToggle() {
 LMO.pagina(function nieuwsbericht(root) {
   var art = root.querySelector('[data-artikel="artikel"]');
   if (!art) return;
+
+  // "Alle berichten" onderaan als secundaire knop (donker), naast "Link kopiëren".
+  var terug = art.querySelector('a[data-artikel="terug"].text-link');
+  if (terug) {
+    var PIJL = '<svg aria-hidden="true" fill="none" viewBox="0 0 24 24" height="1.5rem" width="1.5rem"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" stroke="currentColor" d="M5 12H19M13 18L19 12L13 6"/></svg>';
+    var label = terug.textContent.trim() || "Alle berichten";
+    terug.className = "button";
+    terug.innerHTML = '<span class="button-pill"><span class="button-roll"><span class="button-roll-text"></span></span></span>' +
+      '<span class="button-arrow">' + PIJL + PIJL.replace("<svg ", '<svg class="button-arrow-in" ') + "</span>";
+    terug.querySelector(".button-roll-text").textContent = label;
+  }
   var leeg = function (el) {
     return !el || el.classList.contains("w-dyn-bind-empty") || !el.textContent.trim();
   };
