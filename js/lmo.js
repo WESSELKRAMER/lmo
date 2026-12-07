@@ -1814,6 +1814,55 @@ function initListGridToggle() {
 }
 
 
+// Thema's: slug zoals Webflow die van de naam maakt (é → e, haakjes weg).
+function lmoThemaSlug(naam) {
+  return String(naam || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+// Themalijsten (Thema's-component) en footerlinks wijzen naar de themapagina.
+LMO.pagina(function themaLinks(root) {
+  root.querySelectorAll(".theme-row").forEach(function (rij) {
+    var titel = rij.querySelector(".theme-row-title");
+    if (titel && titel.textContent.trim()) rij.setAttribute("href", "/themas/" + lmoThemaSlug(titel.textContent));
+  });
+  root.querySelectorAll('a.footer-link[href="/themas"]').forEach(function (a) {
+    var t = a.textContent.trim();
+    if (t && !/^alle thema|^thema/i.test(t)) a.setAttribute("href", "/themas/" + lmoThemaSlug(t));
+  });
+});
+
+// Themapagina: twee routes verder (kennisbank gefilterd op dit thema, praktijkvoorbeelden).
+LMO.pagina(function themaRoutes(root) {
+  var plek = root.querySelector('[data-artikel="routes"]');
+  if (!plek || plek.children.length) return;
+  var titel = root.querySelector('[data-artikel="titel"]');
+  var naam = titel ? titel.textContent.trim() : "";
+  var PIJL = '<svg aria-hidden="true" fill="none" viewBox="0 0 24 24" width="1.5rem" height="1.5rem"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" stroke="currentColor" d="M5 12H19M13 18L19 12L13 6"/></svg>';
+  var routes = [
+    { kicker: "Kennisbank", titel: "Documenten over dit thema", tekst: "Stappenplannen, kaders en templates om te downloaden.", href: "/kennisbank" + (naam ? "?onderwerp=" + encodeURIComponent(naam) : "") },
+    { kicker: "Praktijk", titel: "Praktijkvoorbeelden", tekst: "Zo pakken gemeenten in het leernetwerk het aan.", href: "/praktijkvoorbeelden" }
+  ];
+  var kop = document.createElement("h2");
+  kop.className = "thema-routes__kop";
+  kop.textContent = "Verder met dit thema";
+  plek.appendChild(kop);
+  var lijst = document.createElement("div");
+  lijst.className = "thema-routes";
+  routes.forEach(function (r) {
+    var a = document.createElement("a");
+    a.className = "thema-route";
+    a.href = r.href;
+    a.innerHTML = '<span class="meta-mono is-coral"></span><span class="thema-route__titel"></span>' +
+      '<span class="thema-route__tekst"></span><span class="thema-route__pijl">' + PIJL + "</span>";
+    a.children[0].textContent = r.kicker;
+    a.children[1].textContent = r.titel;
+    a.children[2].textContent = r.tekst;
+    lijst.appendChild(a);
+  });
+  plek.appendChild(lijst);
+});
+
 // Nieuwsbericht: Nederlandse datum, leestijd, link kopiëren en lege
 // onderdelen (geen foto, bijschrift of download) verbergen.
 LMO.pagina(function nieuwsbericht(root) {
