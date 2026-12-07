@@ -1572,6 +1572,39 @@ LMO.pagina(function nieuwsbericht(root) {
   return function () { deel.removeEventListener("click", klik); clearTimeout(timer); };
 });
 
+// Contactformulier: de dropdown krijgt zijn opties uit data-opties
+// (Webflow kan die headless niet instellen), velden hun placeholder uit
+// data-placeholder. ?onderwerp=aansluiten kiest alvast een onderwerp.
+LMO.pagina(function contactFormulier(root) {
+  var form = root.querySelector('[data-contact="formulier"]');
+  if (!form) return;
+  form.querySelectorAll("input[data-placeholder], textarea[data-placeholder]").forEach(function (veld) {
+    veld.setAttribute("placeholder", veld.getAttribute("data-placeholder"));
+  });
+  var gevraagd = "";
+  try { gevraagd = (new URLSearchParams(location.search).get("onderwerp") || "").toLowerCase(); } catch (e) {}
+  form.querySelectorAll("select[data-opties]").forEach(function (select) {
+    if (select.hasAttribute("data-lmo-klaar")) return;
+    select.innerHTML = "";
+    var leeg = document.createElement("option");
+    leeg.value = "";
+    leeg.disabled = true;
+    leeg.selected = true;
+    leeg.textContent = select.getAttribute("data-placeholder") || "Kies een optie";
+    select.appendChild(leeg);
+    select.getAttribute("data-opties").split("|").forEach(function (tekst) {
+      tekst = tekst.trim();
+      if (!tekst) return;
+      var optie = document.createElement("option");
+      optie.value = tekst;
+      optie.textContent = tekst;
+      if (gevraagd && tekst.toLowerCase().indexOf(gevraagd) === 0) { optie.selected = true; leeg.selected = false; }
+      select.appendChild(optie);
+    });
+    select.setAttribute("data-lmo-klaar", "");
+  });
+});
+
 // Agenda-item (Agenda Template): datum met weekdag, aanmeldknop zoals
 // de hoofd-CTA (koraal) en bij "Vol" of "Binnenkort" een notitie i.p.v.
 // de knop. Foto, tekst en link kopiëren doet nieuwsbericht hierboven.
