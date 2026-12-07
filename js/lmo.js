@@ -1922,18 +1922,46 @@ LMO.pagina(function nieuwsbericht(root) {
   var dl = art.querySelector('[data-artikel="download"]');
   if (dl) {
     var href = dl.getAttribute("href") || "";
-    if (!href || href === "#" || dl.classList.contains("w-dyn-bind-empty")) dl.hidden = true;
+    var geenBestand = !href || href === "#" || dl.classList.contains("w-dyn-bind-empty");
+    // Op een kennisbankdocument staat de downloadkaart er altijd (het
+    // document is de reden van de pagina); zonder bestand als "volgt".
+    var isDocument = /^\/kennisbank-document\//.test(location.pathname);
+    if (geenBestand && !isDocument) dl.hidden = true;
     else {
-      dl.setAttribute("download", "");
-      dl.setAttribute("target", "_blank");
-      dl.setAttribute("rel", "noopener");
+      dl.hidden = false;
+      if (geenBestand) {
+        dl.removeAttribute("href");
+        dl.setAttribute("aria-disabled", "true");
+        dl.classList.add("is-leeg");
+      } else {
+        dl.setAttribute("download", "");
+        dl.setAttribute("target", "_blank");
+        dl.setAttribute("rel", "noopener");
+        dl.setAttribute("data-barba-prevent", "");
+      }
       var ext = (href.split("?")[0].match(/\.([a-z0-9]{2,5})$/i) || [])[1];
       var type = art.querySelector('[data-artikel="download-type"]');
-      if (ext && type) type.textContent = ext.toUpperCase();
+      if (type) {
+        var typeTekst = (ext ? ext.toUpperCase() : type.textContent.trim()) || "Bestand";
+        type.innerHTML = '<svg aria-hidden="true" width="1.5rem" height="1.5rem" viewBox="0 0 24 24" fill="none">' +
+          '<path d="M14 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V7.5L14 3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>' +
+          '<path d="M14 3v4.5h4.5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span></span>';
+        type.querySelector("span").textContent = typeTekst;
+      }
       var naam = art.querySelector('[data-artikel="download-naam"]');
       if (naam && leeg(naam)) naam.textContent = "Bijlage";
       var grootte = art.querySelector('[data-artikel="download-grootte"]');
       if (grootte && leeg(grootte)) grootte.hidden = true;
+      // Actie wordt een echte knop (zelfde opbouw als .button), pijl omlaag.
+      var actie = art.querySelector('[data-artikel="download-actie"]');
+      if (actie && !actie.querySelector(".button-pill")) {
+        var PIJL = '<svg aria-hidden="true" width="1.5rem" height="1.5rem" viewBox="0 0 24 24" fill="none">' +
+          '<path d="M12 4V15M7 10L12 15L17 10M5 20H19" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        actie.classList.add("button");
+        actie.innerHTML = '<span class="button-pill"><span class="button-roll"><span class="button-roll-text"></span></span></span>' +
+          '<span class="button-arrow">' + PIJL + PIJL.replace("<svg ", '<svg class="button-arrow-in" ') + "</span>";
+        actie.querySelector(".button-roll-text").textContent = geenBestand ? "Volgt binnenkort" : "Download";
+      }
     }
   }
 

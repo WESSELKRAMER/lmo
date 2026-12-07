@@ -2670,3 +2670,42 @@ main > .section.page-hero.is-dark[data-hero="groen"] .breadcrumb { position: sta
 @media (max-width: 767px) {
   .section[data-kennisbank="sectie"] { padding-top: 1.25rem; }
 }
+
+/* CTA-tekst overal gelijk (0.9375rem, zoals .button): ook bij een
+   <button> die font: inherit heeft, zoals "Link kopiëren". */
+.button-pill { font-size: 0.9375rem; }
+
+/* Downloadkaart op kennisbankdocumenten: bestandsicoon + type,
+   naam en grootte, en een echte Download-knop. */
+[data-artikel="download"] {
+  padding: 1.5rem; gap: 0.25rem 1.5rem;
+  border: 1px solid var(--_kleuren---zand--300, #d1cbbe);
+}
+[data-artikel="download-type"] {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem;
+  width: 3.75rem; height: 4.25rem; font-size: 0.6875rem;
+}
+[data-artikel="download-type"] svg { width: 1.5rem; height: 1.5rem; }
+[data-artikel="download-naam"] { font-size: 1.125rem; }
+[data-artikel="download-grootte"] { margin-top: 0; }
+[data-artikel="download-actie"].button {
+  font-family: inherit; text-transform: none; letter-spacing: 0; font-size: 0.9375rem;
+  color: var(--_kleuren---neutraal--wit, #fff);
+}
+[data-artikel="download-actie"].button::after { content: none; }
+[data-artikel="download-actie"] .button-arrow .button-arrow-in { transform: translateY(-2.25rem); }
+[data-artikel="download"]:not(.is-leeg):hover [data-artikel="download-actie"] .button-roll-text { transform: translateY(-1.5em); }
+[data-artikel="download"]:not(.is-leeg):hover [data-artikel="download-actie"] .button-arrow svg { transform: translateY(2.25rem); }
+[data-artikel="download"]:not(.is-leeg):hover [data-artikel="download-actie"] .button-arrow .button-arrow-in { transform: translateY(0); }
+[data-artikel="download"]:not(.is-leeg):hover [data-artikel="download-actie"] :is(.button-pill, .button-arrow) { background-color: var(--_kleuren---groen--800, #2d3e27); }
+[data-artikel="download"].is-leeg { cursor: default; }
+[data-artikel="download"].is-leeg:hover { background-color: var(--_kleuren---zand--100, #f0eee5); }
+[data-artikel="download"].is-leeg [data-artikel="download-actie"] { color: var(--_kleuren---groen--900, #182a12); }
+[data-artikel="download"].is-leeg [data-artikel="download-actie"] :is(.button-pill, .button-arrow) { background-color: var(--_kleuren---zand--300, #d1cbbe); }
+@media (max-width: 767px) {
+  [data-artikel="download"] { padding: 1.25rem; }
+  [data-artikel="download-actie"].button { justify-self: start; margin-top: 0.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-artikel="download"]:hover [data-artikel="download-actie"] :is(.button-roll-text, .button-arrow svg) { transform: none !important; }
+}
