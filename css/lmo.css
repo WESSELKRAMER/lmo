@@ -2377,3 +2377,7 @@ html body .w-webflow-badge {
   .lmo-select__lijst { animation: none; }
   .lmo-select__pijl { transition: none; }
 }
+
+/* Nieuwsoverzicht als lijst (lmo.js › nieuwsTijdlijn). Bericht zonder foto:
+   groen vlak in de meebewegende preview. */
+.list-preview-slide:empty { background-color: var(--_kleuren---groen--900, #1f3b2d); }

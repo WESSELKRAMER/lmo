@@ -74,6 +74,91 @@ LMO.eenmalig(function lenis() {
   }
 });
 
+/* Nieuwsoverzicht als lijst, net als "Laatste nieuws" op home: datum links,
+   soort met icoon en titel rechts, en bij hover een foto die de muis volgt.
+   De Webflow-collectie (List/Grid) blijft de bron; die wordt hier omgezet
+   en verborgen, en de lijst/raster-knoppen gaan weg. Staat vóór de
+   animaties, zodat reveal, hover-tegels en de foto de nieuwe lijst zien. */
+LMO.pagina(function nieuwsTijdlijn(root) {
+  var lg = root.querySelector(".news [data-list-grid-init]");
+  if (!lg) return;
+  var KRANT = '<svg aria-hidden="true" fill="none" viewBox="0 0 16 16" height="1rem" width="1rem"><path fill="currentColor" d="M5.5 7C5.5 6.86 5.55 6.74 5.64 6.64C5.74 6.55 5.86 6.5 6 6.5H11C11.13 6.5 11.25 6.55 11.35 6.64C11.44 6.74 11.5 6.86 11.5 7C11.5 7.13 11.44 7.25 11.35 7.35C11.25 7.44 11.13 7.5 11 7.5H6C5.86 7.5 5.74 7.44 5.64 7.35C5.55 7.25 5.5 7.13 5.5 7ZM6 9.5H11C11.13 9.5 11.25 9.44 11.35 9.35C11.44 9.25 11.5 9.13 11.5 9C11.5 8.86 11.44 8.74 11.35 8.64C11.25 8.55 11.13 8.5 11 8.5H6C5.86 8.5 5.74 8.55 5.64 8.64C5.55 8.74 5.5 8.86 5.5 9C5.5 9.13 5.55 9.25 5.64 9.35C5.74 9.44 5.86 9.5 6 9.5ZM14.5 4V11.5C14.5 11.89 14.34 12.27 14.06 12.56C13.77 12.84 13.39 13 13 13H2C1.6 13 1.22 12.84 0.94 12.56C0.66 12.28 0.5 11.9 0.5 11.5V5.5C0.5 5.36 0.55 5.24 0.64 5.14C0.74 5.05 0.86 5 1 5C1.13 5 1.25 5.05 1.35 5.14C1.44 5.24 1.5 5.36 1.5 5.5V11.5C1.5 11.63 1.55 11.75 1.64 11.85C1.74 11.94 1.86 12 2 12C2.13 12 2.25 11.94 2.35 11.85C2.44 11.75 2.5 11.63 2.5 11.5V4C2.5 3.73 2.6 3.48 2.79 3.29C2.98 3.1 3.23 3 3.5 3H13.5C13.76 3 14.01 3.1 14.2 3.29C14.39 3.48 14.5 3.73 14.5 4ZM13.5 4H3.5V11.5C3.5 11.67 3.47 11.83 3.41 12H13C13.13 12 13.25 11.94 13.35 11.85C13.44 11.75 13.5 11.63 13.5 11.5V4Z"/></svg>';
+  var DOWNLOAD = '<svg aria-hidden="true" fill="none" viewBox="0 0 18 18" height="1rem" width="1rem"><path fill="currentColor" d="M15.75 10.12V14.62C15.75 14.77 15.69 14.91 15.58 15.02C15.47 15.12 15.33 15.18 15.18 15.18H2.81C2.66 15.18 2.52 15.12 2.41 15.02C2.3 14.91 2.25 14.77 2.25 14.62V10.12C2.25 9.97 2.3 9.83 2.41 9.72C2.52 9.62 2.66 9.56 2.81 9.56C2.96 9.56 3.1 9.62 3.21 9.72C3.31 9.83 3.37 9.97 3.37 10.12V14.06H14.62V10.12C14.62 9.97 14.68 9.83 14.78 9.72C14.89 9.62 15.03 9.56 15.18 9.56C15.33 9.56 15.47 9.62 15.58 9.72C15.69 9.83 15.75 9.97 15.75 10.12Z"/><path fill="currentColor" d="M8.6 10.52C8.65 10.57 8.71 10.61 8.78 10.64C8.85 10.67 8.92 10.68 9 10.68C9.07 10.68 9.14 10.67 9.21 10.64C9.28 10.61 9.34 10.57 9.39 10.52L12.21 7.71C12.26 7.65 12.3 7.59 12.33 7.52C12.36 7.45 12.37 7.38 12.37 7.31C12.37 7.23 12.36 7.16 12.33 7.09C12.3 7.02 12.26 6.96 12.21 6.91C12.15 6.86 12.09 6.82 12.02 6.79C11.95 6.76 11.88 6.74 11.81 6.74C11.73 6.74 11.66 6.76 11.59 6.79C11.52 6.82 11.46 6.86 11.41 6.91L9.56 8.76V2.25C9.56 2.1 9.5 1.95 9.39 1.85C9.29 1.74 9.14 1.68 9 1.68C8.85 1.68 8.7 1.74 8.6 1.85C8.49 1.95 8.43 2.1 8.43 2.25V8.76L6.58 6.91C6.48 6.8 6.33 6.74 6.18 6.74C6.03 6.74 5.89 6.8 5.78 6.91C5.68 7.02 5.62 7.16 5.62 7.31C5.62 7.46 5.68 7.6 5.78 7.71L8.6 10.52Z"/></svg>';
+  var tekst = function (el) { return el ? el.textContent.trim() : ""; };
+  var mono = function (t) {
+    var s = document.createElement("span");
+    s.className = "meta-mono is-green";
+    s.textContent = t;
+    return s;
+  };
+
+  var berichten = [].slice.call(lg.querySelectorAll(".list-grid__item")).map(function (item) {
+    var link = item.querySelector("a");
+    var slug = link && link.getAttribute("data-slug");
+    var img = item.querySelector(".list-grid__media img");
+    var src = img && !img.classList.contains("w-dyn-bind-empty") && img.getAttribute("src");
+    var datumTekst = tekst(item.querySelector("[data-lmo-datum], .list-grid__year"));
+    var d = new Date(datumTekst);
+    return {
+      href: slug ? "/nieuws/" + slug : (link ? link.getAttribute("href") : "#"),
+      titel: tekst(item.querySelector(".list-grid__title")),
+      soort: tekst(item.querySelector(".list-grid__category")),
+      datum: isNaN(d) ? null : d,
+      datumTekst: datumTekst,
+      foto: src || ""
+    };
+  }).filter(function (b) { return b.titel; });
+  if (!berichten.length) return;
+  berichten.sort(function (a, b) { return (b.datum ? b.datum.getTime() : 0) - (a.datum ? a.datum.getTime() : 0); });
+
+  var lijst = document.createElement("div");
+  lijst.className = "timeline";
+  berichten.forEach(function (b) {
+    var a = document.createElement("a");
+    a.className = "news-item";
+    a.href = b.href;
+    if (b.foto) a.setAttribute("data-image", b.foto);
+
+    var datum = document.createElement(b.datum ? "time" : "span");
+    datum.className = "meta-mono is-olive news-date";
+    if (b.datum) {
+      datum.setAttribute("datetime", b.datum.toISOString().slice(0, 10));
+      datum.textContent = b.datum.toLocaleDateString("nl-NL", { day: "numeric", month: "short", year: "numeric" }).replace(".", "");
+    } else datum.textContent = b.datumTekst;
+
+    var rechts = document.createElement("span");
+    rechts.className = "news-text";
+    var label = document.createElement("span");
+    label.className = "news-label";
+    var download = /opbrengst/i.test(b.soort);
+    label.innerHTML = download ? DOWNLOAD : KRANT;
+    if (b.soort) label.appendChild(mono(b.soort));
+    if (download) {
+      var punt = document.createElement("span");
+      punt.className = "news-dot";
+      label.appendChild(punt);
+      label.appendChild(mono("Download (pdf)"));
+    }
+    var kop = document.createElement("h3");
+    kop.className = "news-heading";
+    kop.textContent = b.titel;
+    rechts.appendChild(label);
+    rechts.appendChild(kop);
+
+    a.appendChild(datum);
+    a.appendChild(rechts);
+    lijst.appendChild(a);
+  });
+
+  var toggle = lg.querySelector(".list-grid__toggle");
+  if (toggle) toggle.remove();
+  var bron = lg.querySelector(".list-grid__collection");
+  if (bron) bron.hidden = true;
+  lg.insertBefore(lijst, bron);
+  // Zonder dit attribuut slaan de List/Grid-scripts deze lijst over.
+  lg.removeAttribute("data-list-grid-init");
+  lg.classList.add("is-tijdlijn");
+});
 
 LMO.pagina(function animaties(root) {
 
