@@ -565,11 +565,11 @@ LMO.pagina(function animaties(root) {
           scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
       }
     });
-    /* Stage hero: de foto komt als een gordijn van onder naar boven in
+    /* Stage hero: de foto komt als een gordijn van boven naar onder in
        beeld, de foto zelf zoomt daarbij rustig uit. */
     gsap.utils.toArray(".stage-hero-media", root).forEach(function (media) {
       var st = { trigger: media, start: "top 90%", once: true };
-      gsap.from(media, { clipPath: "inset(100% 0% 0% 0% round 1.5rem)", duration: 1.4, ease: "power4.inOut", delay: 0.2, scrollTrigger: st });
+      gsap.from(media, { clipPath: "inset(0% 0% 100% 0% round 1.5rem)", duration: 1.4, ease: "power4.inOut", delay: 0.2, scrollTrigger: st });
       var img = media.querySelector("img");
       if (img) gsap.from(img, { scale: 1.25, duration: 1.8, ease: "power3.out", delay: 0.2, scrollTrigger: st });
     });
