@@ -74,6 +74,226 @@ LMO.eenmalig(function lenis() {
   }
 });
 
+// Kennisbank: kaarten uit het CMS (collectie Kennisbank) met filters op
+// onderwerp, gemeente en jaar plus een zoekveld. De keuzes komen uit de
+// kaarten zelf (data-kb-*), dus nieuwe opties in het CMS verschijnen vanzelf.
+// De filterstand staat in de URL (?onderwerp=…&gemeente=…&jaar=…&zoek=…).
+LMO.pagina(function kennisbank(root) {
+  var sectie = root.querySelector('[data-kennisbank="sectie"]');
+  if (!sectie) return;
+  var grid = sectie.querySelector('[data-kb="grid"]');
+  var plek = sectie.querySelector('[data-kennisbank="filters"]');
+  var aantal = sectie.querySelector('[data-kennisbank="aantal"]');
+  if (!grid || !plek) return;
+
+  var maanden = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
+  var pijl = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v13m0 0-5.5-5.5M12 17l5.5-5.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  var items = Array.prototype.map.call(grid.querySelectorAll('[data-kb="item"]'), function (item) {
+    var kaart = item.querySelector('[data-kb="kaart"]');
+    var d = new Date(kaart.getAttribute("data-kb-datum") || "");
+    var jaar = isNaN(d) ? "" : String(d.getFullYear());
+    var gemeente = kaart.getAttribute("data-kb-gemeente") || "";
+    var grootte = kaart.getAttribute("data-kb-grootte") || "";
+    var type = kaart.getAttribute("data-kb-type") || "";
+
+    // Media: zonder afbeelding een groen vlak met het bestandstype
+    var media = kaart.querySelector('[data-kb="media"]');
+    var beeld = kaart.querySelector('[data-kb="beeld"]');
+    if (media && (!beeld || !beeld.getAttribute("src") || beeld.classList.contains("w-dyn-bind-empty"))) {
+      media.classList.add("is-leeg");
+      if (beeld) beeld.remove();
+    }
+
+    // Voetregel: gemeente · datum · grootte, en Download
+    if (!kaart.querySelector('[data-kb="voet"]')) {
+      var voet = document.createElement("div");
+      voet.setAttribute("data-kb", "voet");
+      var info = document.createElement("span");
+      info.className = "meta-mono";
+      info.textContent = [gemeente, isNaN(d) ? "" : maanden[d.getMonth()] + " " + jaar, grootte].filter(Boolean).join(" · ");
+      var dl = document.createElement("span");
+      dl.setAttribute("data-kb", "download");
+      dl.innerHTML = "<span>Download</span>" + pijl;
+      voet.appendChild(info);
+      voet.appendChild(dl);
+      kaart.querySelector('[data-kb="tekst"]').appendChild(voet);
+    }
+
+    // Bestand: nieuw tabblad, niet via Barba. Zonder bestand geen link.
+    var href = kaart.getAttribute("href") || "";
+    if (!href || href === "#") {
+      kaart.setAttribute("aria-disabled", "true");
+      kaart.addEventListener("click", function (e) { e.preventDefault(); });
+    } else {
+      kaart.target = "_blank";
+      kaart.rel = "noopener";
+      kaart.setAttribute("data-barba-prevent", "");
+    }
+    kaart.setAttribute("aria-label", (kaart.querySelector('[data-kb="titel"]') || kaart).textContent.trim() +
+      ", " + type + (grootte ? ", " + grootte : "") + ", downloaden");
+
+    return {
+      el: item,
+      tijd: isNaN(d) ? 0 : d.getTime(),
+      thema: kaart.getAttribute("data-kb-thema") || "",
+      gemeente: gemeente,
+      jaar: jaar,
+      tekst: (kaart.textContent + " " + type).toLowerCase()
+    };
+  });
+
+  // Nieuwste eerst
+  items.sort(function (a, b) { return b.tijd - a.tijd; });
+  items.forEach(function (it) { grid.appendChild(it.el); });
+
+  var uniek = function (sleutel, sorteer) {
+    var lijst = [];
+    items.forEach(function (it) { if (it[sleutel] && lijst.indexOf(it[sleutel]) < 0) lijst.push(it[sleutel]); });
+    return lijst.sort(sorteer);
+  };
+  var filters = [
+    { sleutel: "thema", param: "onderwerp", label: "Onderwerp", alles: "Alle onderwerpen", opties: uniek("thema", function (a, b) { return a.localeCompare(b, "nl"); }) },
+    { sleutel: "gemeente", param: "gemeente", label: "Gemeente", alles: "Alle gemeenten", opties: uniek("gemeente", function (a, b) { return a === "Landelijk" ? 1 : b === "Landelijk" ? -1 : a.localeCompare(b, "nl"); }) },
+    { sleutel: "jaar", param: "jaar", label: "Jaar", alles: "Alle jaren", opties: uniek("jaar", function (a, b) { return b - a; }) }
+  ];
+
+  // Filterbalk opbouwen
+  var balk = document.createElement("form");
+  balk.className = "kb-filters";
+  balk.setAttribute("role", "search");
+  balk.setAttribute("aria-label", "Documenten filteren");
+  balk.addEventListener("submit", function (e) { e.preventDefault(); });
+  var id = "kb-" + (++LMO.teller);
+
+  var zoekVeld = document.createElement("div");
+  zoekVeld.className = "kb-filter kb-filter--zoek";
+  zoekVeld.innerHTML = '<label class="kb-filter__label" for="' + id + '-zoek">Zoeken</label>' +
+    '<div class="kb-zoek"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+    '<input type="search" id="' + id + '-zoek" placeholder="Zoek op titel of trefwoord" autocomplete="off"></div>';
+  balk.appendChild(zoekVeld);
+  var zoek = zoekVeld.querySelector("input");
+
+  var opruim = [];
+  var params = new URLSearchParams(location.search);
+  filters.forEach(function (f) {
+    var veld = document.createElement("div");
+    veld.className = "kb-filter";
+    var lbl = document.createElement("label");
+    lbl.className = "kb-filter__label";
+    lbl.setAttribute("for", id + "-" + f.param);
+    lbl.textContent = f.label;
+    var sel = document.createElement("select");
+    sel.id = id + "-" + f.param;
+    var leeg = document.createElement("option");
+    leeg.value = "";
+    leeg.textContent = f.alles;
+    sel.appendChild(leeg);
+    var gevraagd = params.get(f.param) || "";
+    f.opties.forEach(function (o) {
+      var opt = document.createElement("option");
+      opt.value = o;
+      opt.textContent = o;
+      if (o.toLowerCase() === gevraagd.toLowerCase()) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    veld.appendChild(lbl);
+    veld.appendChild(sel);
+    balk.appendChild(veld);
+    f.select = sel;
+  });
+
+  var wis = document.createElement("button");
+  wis.type = "button";
+  wis.className = "kb-wis";
+  wis.textContent = "Wis filters";
+  balk.appendChild(wis);
+  plek.appendChild(balk);
+  zoek.value = params.get("zoek") || "";
+
+  filters.forEach(function (f) {
+    var stop = LMO.keuzelijst(f.select);
+    if (stop) opruim.push(stop);
+  });
+
+  var leegMelding = document.createElement("div");
+  leegMelding.className = "kb-leeg";
+  leegMelding.hidden = true;
+  leegMelding.innerHTML = '<p class="kb-leeg__titel">Geen documenten gevonden</p>' +
+    '<p>Probeer een ander onderwerp, een andere gemeente of minder filters.</p>';
+  var leegWis = document.createElement("button");
+  leegWis.type = "button";
+  leegWis.className = "kb-wis";
+  leegWis.textContent = "Wis filters";
+  leegMelding.appendChild(leegWis);
+  grid.parentNode.insertBefore(leegMelding, grid.nextSibling);
+
+  var live = document.createElement("p");
+  live.className = "kb-sr";
+  live.setAttribute("aria-live", "polite");
+  plek.appendChild(live);
+
+  var eerste = true;
+  var pas = function () {
+    var q = zoek.value.trim().toLowerCase();
+    var woorden = q ? q.split(/\s+/) : [];
+    var gekozen = {};
+    filters.forEach(function (f) { gekozen[f.sleutel] = f.select.value; });
+    var zichtbaar = [];
+    items.forEach(function (it) {
+      var ok = filters.every(function (f) { return !gekozen[f.sleutel] || it[f.sleutel] === gekozen[f.sleutel]; }) &&
+        woorden.every(function (w) { return it.tekst.indexOf(w) >= 0; });
+      it.el.hidden = !ok;
+      if (ok) zichtbaar.push(it.el);
+    });
+    var n = zichtbaar.length;
+    var tekst = n + (n === 1 ? " document" : " documenten");
+    if (aantal) aantal.textContent = tekst;
+    leegMelding.hidden = n > 0;
+    var actief = !!q || filters.some(function (f) { return f.select.value; });
+    wis.hidden = !actief;
+    sectie.classList.toggle("kb-is-gefilterd", actief);
+
+    // URL bijwerken zonder nieuwe geschiedenis
+    var p = new URLSearchParams(location.search);
+    filters.forEach(function (f) { f.select.value ? p.set(f.param, f.select.value) : p.delete(f.param); });
+    q ? p.set("zoek", zoek.value.trim()) : p.delete("zoek");
+    var qs = p.toString();
+    var url = location.pathname + (qs ? "?" + qs : "") + location.hash;
+    if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", url);
+
+    if (!eerste) {
+      live.textContent = tekst + " gevonden";
+      if (window.gsap && !reducedMotion && n) {
+        gsap.fromTo(zichtbaar.slice(0, 12), { autoAlpha: 0, y: 16 },
+          { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.04, overwrite: true, clearProps: "transform,opacity,visibility" });
+      }
+    }
+    eerste = false;
+  };
+
+  var zoekTimer;
+  var opZoek = function () { clearTimeout(zoekTimer); zoekTimer = setTimeout(pas, 150); };
+  zoek.addEventListener("input", opZoek);
+  balk.addEventListener("change", function (e) { if (e.target.tagName === "SELECT") pas(); });
+  var wisAlles = function () {
+    zoek.value = "";
+    filters.forEach(function (f) {
+      f.select.value = "";
+      f.select.dispatchEvent(new Event("change", { bubbles: false }));
+    });
+    pas();
+  };
+  wis.addEventListener("click", function () { wisAlles(); zoek.focus(); });
+  leegWis.addEventListener("click", function () { wisAlles(); zoek.focus(); });
+
+  pas();
+  return function () {
+    clearTimeout(zoekTimer);
+    opruim.forEach(function (f) { f(); });
+  };
+});
+
 /* Nieuwsoverzicht als lijst, net als "Laatste nieuws" op home: datum links,
    soort met icoon en titel rechts, en bij hover een foto die de muis volgt.
    De Webflow-collectie (List/Grid) blijft de bron en is de rasterweergave;
