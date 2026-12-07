@@ -2199,13 +2199,12 @@ html body .w-webflow-badge {
 }
 
 /* ---------------------------------------------------------------
-   Tabel "Opvang in de kerngroep": rij licht op bij hover, elk cijfer
+   Tabel "Opvang in de kerngroep": rij licht op bij hover (rechte hoeken), elk cijfer
    in een eigen wit blokje. Alle rijen krijgen zijpadding zodat de
    hover-achtergrond ruimte heeft en de kolommen gelijk blijven.
    --------------------------------------------------------------- */
 .data-row { padding-left: 1rem; padding-right: 1rem; }
 .data-row:not(.is-head) {
-  border-radius: 0.75rem;
   transition: background-color 0.2s ease;
 }
 .data-row:not(.is-head):hover { background-color: var(--_kleuren---zand--200, #e8e3d9); }
