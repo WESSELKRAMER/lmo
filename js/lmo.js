@@ -153,9 +153,9 @@ LMO.pagina(function kennisbank(root) {
     return lijst.sort(sorteer);
   };
   var filters = [
-    { sleutel: "thema", param: "onderwerp", label: "Onderwerp", alles: "Alle onderwerpen", opties: uniek("thema", function (a, b) { return a.localeCompare(b, "nl"); }) },
-    { sleutel: "gemeente", param: "gemeente", label: "Gemeente", alles: "Alle gemeenten", opties: uniek("gemeente", function (a, b) { return a === "Landelijk" ? 1 : b === "Landelijk" ? -1 : a.localeCompare(b, "nl"); }) },
-    { sleutel: "jaar", param: "jaar", label: "Jaar", alles: "Alle jaren", opties: uniek("jaar", function (a, b) { return b - a; }) }
+    { sleutel: "thema", param: "onderwerp", label: "Onderwerp", alles: "Alle", opties: uniek("thema", function (a, b) { return a.localeCompare(b, "nl"); }) },
+    { sleutel: "gemeente", param: "gemeente", label: "Gemeente", alles: "Alle", opties: uniek("gemeente", function (a, b) { return a === "Landelijk" ? 1 : b === "Landelijk" ? -1 : a.localeCompare(b, "nl"); }) },
+    { sleutel: "jaar", param: "jaar", label: "Jaar", alles: "Alle", opties: uniek("jaar", function (a, b) { return b - a; }) }
   ];
 
   // Filterbalk opbouwen

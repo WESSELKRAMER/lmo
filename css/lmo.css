@@ -2567,6 +2567,7 @@ main > .section.page-hero.is-dark[data-hero="groen"] .breadcrumb { position: sta
   .kb-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; padding: 0.75rem; margin: 1.5rem 0 2rem; }
   .kb-filter:nth-child(2) { grid-column: 1 / -1; }
   [data-kb="grid"] { grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; }
+  [data-kb="voet"] .meta-mono { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-kb="beeld"], [data-kb="download"] svg { transition: none; }
