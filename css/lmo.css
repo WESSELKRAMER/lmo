@@ -1743,7 +1743,7 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
   padding: 3.5rem var(--artikel-zij) 6rem;
   background-color: var(--_kleuren---neutraal--wit, #fff);
   border-radius: 1.5rem;
-  margin: 7rem 2rem 0;
+  margin: 9rem 2rem 0;
 }
 [data-artikel="kop"] .breadcrumb-link { color: var(--_kleuren---olijf--600, #4a5340); }
 [data-artikel="kop"] .breadcrumb-link:hover { color: var(--_kleuren---groen--950, #060f05); }
@@ -1881,7 +1881,7 @@ main:has([data-gemeente="quote"] .testimonial-quote.w-dyn-bind-empty) > .section
 [data-artikel="artikel"] + * { margin-top: 1rem; }
 
 @media (max-width: 767px) {
-  [data-artikel="artikel"] { --artikel-zij: 1.25rem; margin: 5.5rem 1rem 0; border-radius: 1rem; padding-top: 2rem; padding-bottom: 4rem; }
+  [data-artikel="artikel"] { --artikel-zij: 1.25rem; margin: 6.5rem 1rem 0; border-radius: 1rem; padding-top: 2rem; padding-bottom: 4rem; }
   [data-artikel="kop"] .breadcrumb { margin-bottom: 2rem; }
   [data-artikel="beeld"] { margin-top: 2.5rem; }
   [data-artikel="foto"] { aspect-ratio: 4 / 3; border-radius: 0.875rem; }
