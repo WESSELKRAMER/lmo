@@ -1605,7 +1605,178 @@ LMO.pagina(function contactFormulier(root) {
     });
     select.setAttribute("data-lmo-klaar", "");
   });
+  var opruim = [];
+  form.querySelectorAll("select[data-opties]").forEach(function (select) {
+    var stop = LMO.keuzelijst(select);
+    if (stop) opruim.push(stop);
+  });
+  return function () { opruim.forEach(function (f) { f(); }); };
 });
+
+// Eigen keuzelijst over een <select>: knop + listbox in de huisstijl.
+// De echte select blijft (onzichtbaar) in het formulier staan, zodat
+// Webflow de waarde verstuurt en "verplicht" blijft werken.
+// Toetsen: pijltjes, Home/End, Enter/spatie, Escape, Tab en typen.
+LMO.keuzelijst = function (select) {
+  if (select.hasAttribute("data-lmo-keuzelijst")) return null;
+  select.setAttribute("data-lmo-keuzelijst", "");
+  var id = select.id || ("keuze-" + (++LMO.teller));
+  if (!select.id) select.id = id;
+  var label = select.ownerDocument.querySelector('label[for="' + id + '"]');
+  if (label && !label.id) label.id = id + "-label";
+
+  var wrap = document.createElement("div");
+  wrap.className = "lmo-select";
+  select.parentNode.insertBefore(wrap, select);
+  wrap.appendChild(select);
+  select.tabIndex = -1;
+  select.setAttribute("aria-hidden", "true");
+
+  var knop = document.createElement("button");
+  knop.type = "button";
+  knop.id = id + "-knop";
+  knop.className = "lmo-select__knop";
+  knop.setAttribute("aria-haspopup", "listbox");
+  knop.setAttribute("aria-expanded", "false");
+  knop.setAttribute("aria-controls", id + "-lijst");
+  if (label) knop.setAttribute("aria-labelledby", label.id + " " + knop.id);
+  knop.innerHTML = '<span class="lmo-select__waarde"></span>' +
+    '<svg class="lmo-select__pijl" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+    '<path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var waarde = knop.firstChild;
+
+  var lijst = document.createElement("ul");
+  lijst.id = id + "-lijst";
+  lijst.className = "lmo-select__lijst";
+  lijst.setAttribute("role", "listbox");
+  lijst.setAttribute("tabindex", "-1");
+  lijst.setAttribute("data-lenis-prevent", "");
+  if (label) lijst.setAttribute("aria-labelledby", label.id);
+  lijst.hidden = true;
+  wrap.appendChild(knop);
+  wrap.appendChild(lijst);
+
+  var opties = [];
+  Array.prototype.forEach.call(select.options, function (o, i) {
+    if (o.disabled && o.value === "") return; // placeholder niet als keuze
+    var li = document.createElement("li");
+    li.id = id + "-optie-" + i;
+    li.className = "lmo-select__optie";
+    li.setAttribute("role", "option");
+    li.setAttribute("data-waarde", o.value);
+    li.innerHTML = '<span></span><svg class="lmo-select__vink" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<path d="M5 12.5 10 17.5 19 7" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    li.firstChild.textContent = o.textContent;
+    lijst.appendChild(li);
+    opties.push(li);
+  });
+
+  var actief = -1;
+  var toon = function () {
+    var gekozen = select.selectedIndex >= 0 ? select.options[select.selectedIndex] : null;
+    var leeg = !gekozen || gekozen.value === "";
+    waarde.textContent = gekozen ? gekozen.textContent : "";
+    wrap.classList.toggle("is-leeg", leeg);
+    opties.forEach(function (li) {
+      li.setAttribute("aria-selected", String(!leeg && li.getAttribute("data-waarde") === select.value));
+    });
+  };
+  var markeer = function (i) {
+    if (!opties.length) return;
+    actief = Math.max(0, Math.min(opties.length - 1, i));
+    opties.forEach(function (li, j) { li.classList.toggle("is-actief", j === actief); });
+    lijst.setAttribute("aria-activedescendant", opties[actief].id);
+    var li = opties[actief];
+    if (li.offsetTop < lijst.scrollTop) lijst.scrollTop = li.offsetTop;
+    else if (li.offsetTop + li.offsetHeight > lijst.scrollTop + lijst.clientHeight) lijst.scrollTop = li.offsetTop + li.offsetHeight - lijst.clientHeight;
+  };
+  var isOpen = function () { return !lijst.hidden; };
+  var open = function (start) {
+    if (isOpen()) return;
+    lijst.hidden = false;
+    wrap.classList.add("is-open");
+    knop.setAttribute("aria-expanded", "true");
+    var huidig = -1;
+    opties.forEach(function (li, j) { if (li.getAttribute("aria-selected") === "true") huidig = j; });
+    markeer(start === "laatste" ? opties.length - 1 : huidig >= 0 ? huidig : 0);
+    lijst.focus({ preventScroll: true });
+  };
+  var sluit = function (focusKnop) {
+    if (!isOpen()) return;
+    lijst.hidden = true;
+    wrap.classList.remove("is-open");
+    knop.setAttribute("aria-expanded", "false");
+    lijst.removeAttribute("aria-activedescendant");
+    if (focusKnop) knop.focus({ preventScroll: true });
+  };
+  var kies = function (i) {
+    var li = opties[i];
+    if (!li) return;
+    select.value = li.getAttribute("data-waarde");
+    select.dispatchEvent(new Event("input", { bubbles: true }));
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    toon();
+    sluit(true);
+  };
+
+  var zoek = "", zoekTimer;
+  var typ = function (teken) {
+    clearTimeout(zoekTimer);
+    zoek += teken.toLowerCase();
+    zoekTimer = setTimeout(function () { zoek = ""; }, 600);
+    for (var k = 0; k < opties.length; k++) {
+      if (opties[k].textContent.toLowerCase().indexOf(zoek) === 0) { markeer(k); return true; }
+    }
+    return false;
+  };
+
+  knop.addEventListener("click", function () { isOpen() ? sluit(true) : open(); });
+  knop.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      open(e.key === "ArrowUp" ? "laatste" : null);
+    } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      open(); typ(e.key);
+    }
+  });
+  lijst.addEventListener("keydown", function (e) {
+    switch (e.key) {
+      case "ArrowDown": e.preventDefault(); markeer(actief + 1); break;
+      case "ArrowUp": e.preventDefault(); markeer(actief - 1); break;
+      case "Home": e.preventDefault(); markeer(0); break;
+      case "End": e.preventDefault(); markeer(opties.length - 1); break;
+      case "Enter": case " ": e.preventDefault(); kies(actief); break;
+      case "Escape": e.preventDefault(); sluit(true); break;
+      case "Tab": sluit(false); break;
+      default:
+        if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); typ(e.key); }
+    }
+  });
+  lijst.addEventListener("mousemove", function (e) {
+    var li = e.target.closest(".lmo-select__optie");
+    if (li) { var j = opties.indexOf(li); if (j !== actief) markeer(j); }
+  });
+  lijst.addEventListener("click", function (e) {
+    var li = e.target.closest(".lmo-select__optie");
+    if (li) kies(opties.indexOf(li));
+  });
+  var buiten = function (e) { if (!wrap.contains(e.target)) sluit(false); };
+  document.addEventListener("pointerdown", buiten);
+  // Label-klik opent de lijst (de echte select is niet bereikbaar)
+  var labelKlik = function (e) { e.preventDefault(); knop.focus(); open(); };
+  if (label) label.addEventListener("click", labelKlik);
+  // Bij ongeldig versturen: knop markeren en focussen
+  var ongeldig = function () { wrap.classList.add("is-fout"); knop.focus(); };
+  select.addEventListener("invalid", ongeldig);
+  select.addEventListener("change", function () { wrap.classList.remove("is-fout"); toon(); });
+  toon();
+
+  return function () {
+    document.removeEventListener("pointerdown", buiten);
+    if (label) label.removeEventListener("click", labelKlik);
+    clearTimeout(zoekTimer);
+  };
+};
 
 // Agenda-item (Agenda Template): datum met weekdag, aanmeldknop zoals
 // de hoofd-CTA (koraal) en bij "Vol" of "Binnenkort" een notitie i.p.v.
