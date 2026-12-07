@@ -1902,7 +1902,9 @@ main > :is(.page-hero, [data-gemeente="hero"]) + :not(#lmo-x) { margin-top: 3rem
 /* Alle zwevende blokken even breed: evenement en kaart hadden een
    maximale breedte (120rem) en werden op brede schermen smaller dan de
    heroes en witte blokken; op mobiel zaten ze 0,25rem verder naar binnen. */
-.event, .municipalities-block { max-width: 90rem; }
+.municipalities-block { max-width: none; }
+/* Lage blokken (evenement, nieuwsbrief, CTA-banner) maximaal 90rem, gecentreerd. */
+.event { max-width: 90rem; }
 @media (max-width: 767px) {
   .event-section, .municipalities-section { padding-left: 1rem; padding-right: 1rem; }
 }
@@ -2095,23 +2097,6 @@ html body .w-webflow-badge {
   visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
-}
-
-/* ---------------------------------------------------------------
-   Zwevende blokken maximaal 90rem breed. Op brede schermen groeit de
-   marge mee zodat het blok gecentreerd blijft; daaronder blijft 2rem.
-   --------------------------------------------------------------- */
-@media (min-width: 768px) {
-  .section:is([data-achtergrond="wit"], [data-achtergrond="zand-donker"], [data-achtergrond="donker"]):not(#lmo-x),
-  .section:is(.is-white, .is-dark):is(:not([data-achtergrond]), [data-achtergrond=""]):not(#lmo-x) {
-    margin-left: max(2rem, calc((100% - 90rem) / 2));
-    margin-right: max(2rem, calc((100% - 90rem) / 2));
-  }
-  [data-artikel="artikel"]:not(#lmo-x) {
-    margin-left: max(2rem, calc((100% - 90rem) / 2));
-    margin-right: max(2rem, calc((100% - 90rem) / 2));
-  }
-  [data-gemeente="hero"] { --hero-zij: max(2rem, calc((100% - 90rem) / 2)); }
 }
 
 /* ---------------------------------------------------------------
