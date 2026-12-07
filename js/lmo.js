@@ -2377,6 +2377,57 @@ LMO.pagina(function nieuwsLijst(root) {
   });
 });
 
+/* Gemeenten-overzicht (/gemeenten, "Alle gemeenten op een rij"): de
+   tegels komen uit dezelfde CMS-lijst als de kaart (van de homepage als
+   die hier niet staat). Bestaande tegels houden hun tekst en krijgen het
+   logo; gemeenten die er nog niet staan komen erbij, alfabetisch. */
+LMO.pagina(function gemeentenTegels(root) {
+  var grid = root.querySelector(".member-grid");
+  if (!grid) return;
+  var zoek = function (r) { return [].slice.call(r.querySelectorAll(".municipalities-data [data-gemeente]")); };
+  var bouw = function (bron) {
+    if (!bron.length) return;
+    var bestaand = {};
+    [].forEach.call(grid.querySelectorAll(".member"), function (m) {
+      var n = m.querySelector(".member-name");
+      if (n) bestaand[n.textContent.trim().toLowerCase()] = m;
+    });
+    bron.forEach(function (el) {
+      var naam = el.dataset.gemeente || "";
+      if (!naam) return;
+      var logoEl = el.querySelector("img[data-logo]");
+      var logo = logoEl && !logoEl.classList.contains("w-dyn-bind-empty") && logoEl.getAttribute("src");
+      if (logo && /placeholder/i.test(logo)) logo = "";
+      var tegel = bestaand[naam.toLowerCase()];
+      if (!tegel) {
+        tegel = document.createElement("a");
+        tegel.className = "member";
+        tegel.href = "/gemeenten/" + (el.dataset.slug || "");
+        tegel.innerHTML = '<span class="member-name"></span><img loading="lazy" alt="">';
+        tegel.querySelector(".member-name").textContent = naam;
+        grid.appendChild(tegel);
+        bestaand[naam.toLowerCase()] = tegel;
+      }
+      var img = tegel.querySelector("img");
+      if (img && logo) { img.src = logo; img.alt = "Logo gemeente " + naam; }
+    });
+    [].forEach.call(grid.querySelectorAll(".member img"), function (img) {
+      if (!img.getAttribute("src")) img.remove();
+    });
+    [].slice.call(grid.querySelectorAll(".member")).sort(function (a, b) {
+      return a.textContent.trim().localeCompare(b.textContent.trim(), "nl");
+    }).forEach(function (m) { grid.appendChild(m); });
+  };
+  var bron = zoek(root);
+  if (!bron.length && root !== document) bron = zoek(document);
+  if (bron.length) return bouw(bron);
+  if (!window.fetch || !window.DOMParser) return;
+  fetch("/", { credentials: "same-origin" })
+    .then(function (r) { return r.ok ? r.text() : ""; })
+    .then(function (html) { bouw(zoek(new DOMParser().parseFromString(html, "text/html"))); })
+    .catch(function () {});
+});
+
 LMO.pagina(function logoMarquee(root) {
   var track = root.querySelector(".logos-track");
   if (!track) return;
