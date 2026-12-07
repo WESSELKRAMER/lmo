@@ -1921,24 +1921,21 @@ function runPageLeaveAnimation(current, next) {
     duration: 0.8,
   }, 0);
 
-  tl.fromTo(transitionLabel, {
-    autoAlpha: 0
-  },{
-    autoAlpha: 1,
-    duration: 0.2
-  }, "<+=0.2");
+  tl.set(transitionLabel, { autoAlpha: 1 }, 0);
 
-  // Letters komen licht omhoog, één voor één.
+  // Letters komen één voor één omhoog zodra het paneel bijna dicht is.
+  // Lange namen krijgen samen hooguit 0.4 s spreiding, zodat elke naam
+  // even lang stilstaat voordat de pagina opent.
   tl.fromTo(tekens, {
-    yPercent: 45,
+    yPercent: 70,
     autoAlpha: 0
   },{
     yPercent: 0,
     autoAlpha: 1,
-    duration: 0.6,
+    duration: 0.55,
     ease: "power3.out",
-    stagger: 0.025
-  }, "<");
+    stagger: { each: 0.035, amount: Math.min(0.4, tekens.length * 0.035) }
+  }, 0.4);
 
   tl.fromTo(current,{
     y: "0vh"
@@ -1965,7 +1962,8 @@ function runPageEnterAnimation(next){
     return new Promise(resolve => tl.call(resolve, null, "pageReady"));
   }
 
-  tl.add("startEnter", 1.25);
+  // Pas openen als de naam ~0.4 s heeft stilgestaan (letters klaar op ~1.35 s).
+  tl.add("startEnter", 1.75);
 
   tl.set(next, {
     autoAlpha: 1,
@@ -1984,14 +1982,16 @@ function runPageEnterAnimation(next){
     autoAlpha: 0
   }, ">");
 
-  tl.fromTo(transitionLabel, {
-    autoAlpha: 1
-  },{
+  // De letters gaan mee omhoog met het paneel en vervagen.
+  tl.to(transitionLabel.querySelectorAll(".transition__char"), {
+    yPercent: -60,
     autoAlpha: 0,
-    duration: 0.4,
-    overwrite: "auto",
-    immediateRender: false
-  }, "startEnter+=0.1");
+    duration: 0.45,
+    ease: "power2.in",
+    stagger: { amount: 0.15 },
+    overwrite: "auto"
+  }, "startEnter-=0.05");
+  tl.set(transitionLabel, { autoAlpha: 0 }, "startEnter+=0.55");
 
   tl.from(next, {
     y: "15vh",
