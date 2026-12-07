@@ -10,6 +10,11 @@ html {
   text-rendering: optimizeLegibility;
 }
 
+/* Nooit zwaarder dan semibold: Webflows basisstijl zet koppen, labels
+   en strong op bold (700). Klassen in Webflow overschrijven dit. */
+h1, h2, h3, h4, h5, h6, label, optgroup { font-weight: 500; }
+b, strong { font-weight: 600; }
+
 /* ---------------------------------------------------------------
    Vloeiende schaal
    Alle maten in Webflow staan in rem. Door de root mee te laten
