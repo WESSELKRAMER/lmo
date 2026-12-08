@@ -830,6 +830,32 @@ LMO.pagina(function animaties(root) {
 /* ---------------------------------------------------------------
    Nav-items: tekst in een rol-span (rolt bij hover omhoog). CSS in lmo.css.
    --------------------------------------------------------------- */
+/* ---------------------------------------------------------------
+   Ankers op dezelfde pagina (zoals #nieuwsbrief op home): zelf scrollen
+   met Lenis, met de ruimte van scroll-padding-top boven het blok, zodat
+   het onder de zwevende nav uitkomt. Draait in de capture-fase, vóór
+   Webflow's eigen ankerscroll (die met die ruimte geen rekening houdt).
+   --------------------------------------------------------------- */
+LMO.eenmalig(function ankers() {
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest("a[href*='#']");
+    if (!a || a.target === "_blank" || a.classList.contains("skip-link")) return;  // skiplink: browser zet de focus
+    var url;
+    try { url = new URL(a.href, location.href); } catch (err) { return; }
+    if (!url.hash || url.hash === "#" || url.origin !== location.origin ||
+        url.pathname.replace(/\/$/, "") !== location.pathname.replace(/\/$/, "") || url.search !== location.search) return;
+    var doel = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!doel) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var ruimte = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    if (location.hash !== url.hash) history.pushState(history.state, "", url.hash);
+    if (window.lmoLenis) window.lmoLenis.scrollTo(doel, { offset: -ruimte, duration: 1.2 });
+    else window.scrollTo({ top: doel.getBoundingClientRect().top + window.scrollY - ruimte, behavior: "smooth" });
+  }, true);
+});
+
 LMO.eenmalig(function navRoll() {
   document.querySelectorAll(".nav-link").forEach(function (link) {
     if (link.querySelector(".nav-roll") || link.children.length) return;
