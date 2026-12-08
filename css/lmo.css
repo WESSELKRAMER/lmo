@@ -2785,4 +2785,6 @@ main > .section.page-hero.is-dark[data-hero="groen"] .breadcrumb { position: sta
   .search-panel { padding: 1.5rem 1.25rem 2rem; }
   .search-panel::before { left: 1.25rem; right: 1.25rem; }
   .search-inner { width: 100%; }
+  /* filterrij scrolt tot de rand van het paneel, eerste knop lijnt uit met de rest */
+  .search-overlay-filters { margin-left: -1.25rem; margin-right: -1.25rem; }
 }
