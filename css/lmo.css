@@ -2687,6 +2687,8 @@ main > .section.page-hero.is-dark[data-hero="groen"] .breadcrumb { position: sta
 /* CTA-tekst overal gelijk (0.9375rem, zoals .button): ook bij een
    <button> die font: inherit heeft, zoals "Link kopiëren". */
 .button-pill { font-size: 0.9375rem; }
+/* Zoekknop (hero en zoekvenster): zelfde tekst als de andere CTA's. */
+.search-submit { font-size: 0.9375rem; font-weight: 400; }
 
 /* Downloadkaart op kennisbankdocumenten: bestandsicoon + type,
    naam en grootte, en een echte Download-knop. */
