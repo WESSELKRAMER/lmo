@@ -2782,7 +2782,20 @@ function runPageLeaveAnimation(current, next) {
   const transitionLabelText = transitionWrap.querySelector("[data-transition-label-text]");
 
   const nextPageName = next.getAttribute("data-page-name")
-  const tekens = lmoZetLetters(transitionLabelText, nextPageName || lmoPaginaNaam(next) || "Hi there");
+  // Naar een gemeentepagina: het logo van de gemeente in plaats van de naam.
+  const logo = lmoTransitieLogo(next);
+  let tekens;
+  if (logo) {
+    transitionLabelText.textContent = "";
+    const img = document.createElement("img");
+    img.className = "transition__char transition__logo";
+    img.alt = "";
+    img.src = logo;
+    transitionLabelText.appendChild(img);
+    tekens = [img];
+  } else {
+    tekens = lmoZetLetters(transitionLabelText, nextPageName || lmoPaginaNaam(next) || "Hi there");
+  }
 
   const tl = gsap.timeline({
     defaults: { ease: LMO.ease, duration: 0.6 },
@@ -2947,6 +2960,14 @@ function lmoZetLetters(el, tekst) {
   return letters;
 }
 
+// Logo van de gemeente op de volgende pagina (gemeente-template), of "".
+function lmoTransitieLogo(container) {
+  var img = container.querySelector('img[data-gemeente="hero-logo"]');
+  if (!img || img.classList.contains("w-dyn-bind-empty")) return "";
+  var src = img.getAttribute("src") || "";
+  return /placeholder/i.test(src) ? "" : src;
+}
+
 // Fallback voor de naam als data-page-name ontbreekt (bijv. CMS-pagina's).
 function lmoPaginaNaam(container) {
   var h1 = container.querySelector("h1");
@@ -3047,6 +3068,23 @@ function lmoWebflowOpnieuw(nextHtml) {
       var main = data.next.container;
       if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
       main.focus({ preventScroll: true });
+      // Link met #anker naar een andere pagina (zoals /#nieuwsbrief): na de
+      // wissel naar het blok scrollen, met dezelfde ruimte boven als
+      // scroll-padding-top (onder de zwevende nav).
+      var hash = (data.next.url && data.next.url.hash) || "";
+      if (!hash && data.trigger && data.trigger.getAttribute) {
+        var h = data.trigger.getAttribute("href") || "";
+        hash = h.indexOf("#") > -1 ? h.split("#")[1] : "";
+      }
+      var doel = hash ? document.getElementById(decodeURIComponent(hash.replace(/^#/, ""))) : null;
+      if (doel) {
+        if (location.hash !== "#" + doel.id) history.replaceState(history.state, "", location.pathname + location.search + "#" + doel.id);
+        var ruimte = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        requestAnimationFrame(function () {
+          if (window.lmoLenis) window.lmoLenis.scrollTo(doel, { offset: -ruimte, duration: 1.2, force: true });
+          else window.scrollTo({ top: doel.getBoundingClientRect().top + window.scrollY - ruimte, behavior: "smooth" });
+        });
+      }
     });
 
     /* Vangnet voor terug/vooruit. Barba gaat hier niet altijd goed (een

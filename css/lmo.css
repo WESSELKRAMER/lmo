@@ -1170,6 +1170,15 @@ html:not(.lmo-accordion) .accordion-panel { height: auto; }
 }
 .transition__word { display: inline-block; white-space: nowrap; }
 .transition__char { display: inline-block; will-change: transform, opacity; }
+/* Gemeentelogo in plaats van de naam (naar een gemeentepagina), wit op groen */
+.transition__logo {
+  display: block;
+  width: auto;
+  height: clamp(4.5rem, 12vw, 8rem);
+  max-width: min(32rem, 70vw);
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
 /* De nieuwe <main> krijgt tijdens de wissel tabindex=-1 voor de focus;
    geen focusring op het hele blok. */
 [data-barba="container"]:focus { outline: none; }
@@ -2811,3 +2820,7 @@ main > .section.page-hero.is-dark[data-hero="groen"] .breadcrumb { position: sta
   /* filterrij scrolt tot de rand van het paneel, eerste knop lijnt uit met de rest */
   .search-overlay-filters { margin-left: -1.25rem; margin-right: -1.25rem; }
 }
+
+/* Ankers (zoals /#nieuwsbrief) komen onder de zwevende nav uit, met lucht */
+html { scroll-padding-top: 8rem; }
+@media (max-width: 767px) { html { scroll-padding-top: 6rem; } }
