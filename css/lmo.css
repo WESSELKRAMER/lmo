@@ -2796,17 +2796,18 @@ main > .section.page-hero.is-dark[data-hero="groen"] .breadcrumb { position: sta
   content: "";
   position: absolute;
   top: 0;
-  left: 1.25rem;
-  right: 1.25rem;
+  left: 1rem;
+  right: 1rem;
   height: 1px;
   background-color: var(--_kleuren---zand--200, #e8e3d9);
 }
-.search-inner { width: min(79.4vw, var(--_typografie---ruimte--max-breedte, 120rem)); }
+/* inhoud lijnt uit met de nav: links met het logo, rechts met de laatste knop */
+.search-inner { width: 100%; margin: 0; padding: 0 1rem; }
 .lmo-zoek-uit-nav .nav { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 @media (max-width: 767px) {
   .search-panel { padding: 1.5rem 1.25rem 2rem; }
   .search-panel::before { left: 1.25rem; right: 1.25rem; }
-  .search-inner { width: 100%; }
+  .search-inner { padding: 0; }
   /* filterrij scrolt tot de rand van het paneel, eerste knop lijnt uit met de rest */
   .search-overlay-filters { margin-left: -1.25rem; margin-right: -1.25rem; }
 }
