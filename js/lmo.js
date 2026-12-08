@@ -1298,8 +1298,8 @@ function lmoBouwKaart(blok, bron) {
 }
 
 /* ---------------------------------------------------------------
-   Mobiel menu (Figma: "Mobiel menu – open"). De Menu-knop in de nav
-   opent een donkergroen paneel met zoekveld, de nav-links genummerd
+   Mobiel menu. De Menu-knop in de nav klapt de navbalk uit tot een
+   wit paneel (zelfde breedte, direct eronder) met zoekveld, de nav-links genummerd
    (01–07), de nieuwsbriefknop en het e-mailadres uit de footer.
    De links komen uit .nav-menu, dus aanpassen in de Nav-component
    werkt hier vanzelf door.
@@ -1324,10 +1324,12 @@ LMO.eenmalig(function mobielMenu() {
   paneel.setAttribute("aria-modal", "true");
   paneel.setAttribute("aria-label", "Menu");
   paneel.innerHTML =
+    '<div class="lmo-menu-scrim"></div>' +
+    '<div class="lmo-menu-blad">' +
     '<div class="lmo-menu-inner">' +
       '<form class="search-bar lmo-menu-search" role="search" action="/zoeken">' +
         '<label class="lmo-sr" for="lmo-menu-zoek">Zoek in het leernetwerk</label>' +
-        '<div class="search-field">' + ZOEK + '<input id="lmo-menu-zoek" class="search-input" type="search" name="q" autocomplete="off" placeholder="Zoek in het leernetwerk"></div>' +
+        '<div class="search-field search-field-overlay">' + ZOEK + '<input id="lmo-menu-zoek" class="search-input" type="search" name="q" autocomplete="off" placeholder="Zoek in het leernetwerk"></div>' +
         '<button type="submit" class="search-submit lmo-form-button" aria-label="Zoeken"><span class="button-roll"><span class="button-roll-text">Zoeken</span></span><span class="lmo-form-button-icon">' + ZOEK + "</span></button>" +
       "</form>" +
       '<ol class="lmo-menu-list">' +
@@ -1344,6 +1346,7 @@ LMO.eenmalig(function mobielMenu() {
           '<span class="button-pill is-coral"><span class="button-roll"><span class="button-roll-text">Schrijf je in voor de nieuwsbrief</span></span></span>' +
           '<span class="button-arrow is-coral">' + PIJL + PIJL.replace("<svg ", '<svg class="button-arrow-in" ') + "</span></a>" +
       "</div>" +
+    "</div>" +
     "</div>";
   if (mail) {
     var m = mail.cloneNode(true);
@@ -1351,6 +1354,8 @@ LMO.eenmalig(function mobielMenu() {
     paneel.querySelector(".lmo-menu-actions").appendChild(m);
   }
   document.body.appendChild(paneel);
+  var blad = paneel.querySelector(".lmo-menu-blad");
+  var scrim = paneel.querySelector(".lmo-menu-scrim");
 
   var open = false;
   var gsap = window.gsap;
@@ -1367,25 +1372,33 @@ LMO.eenmalig(function mobielMenu() {
     else knop.textContent = dicht ? tekst : "Sluiten";
   }
 
-  // Vorm van de Menu-knop als clip-path: het paneel groeit daaruit en
-  // krimpt er weer in terug.
-  function knopVorm() {
-    var r = knop.getBoundingClientRect();
-    var rond = parseFloat(getComputedStyle(knop).borderTopLeftRadius) || r.height / 2;
-    rond = Math.min(rond, r.height / 2);
-    return "inset(" + r.top + "px " + (window.innerWidth - r.right) + "px " +
-      (window.innerHeight - r.bottom) + "px " + r.left + "px round " + rond + "px)";
+  // Het blad sluit aan op de onderkant van de nav en heeft dezelfde
+  // breedte; het klapt open met een clip-path van boven naar beneden.
+  var navRond = "0px";
+  function meetNav() {
+    var nav = document.querySelector(".nav");
+    if (!nav) return;
+    var r = nav.getBoundingClientRect();
+    var o = paneel.getBoundingClientRect();
+    navRond = getComputedStyle(nav).borderTopLeftRadius || "0px";
+    paneel.style.setProperty("--lmo-nav-onder", (r.bottom - o.top) + "px");
+    paneel.style.setProperty("--lmo-nav-links", (r.left - o.left) + "px");
+    paneel.style.setProperty("--lmo-nav-rechts", Math.max(0, o.right - r.right) + "px");
+    paneel.style.setProperty("--lmo-nav-rond", navRond);
   }
-  var VOL = "inset(0px 0px 0px 0px round 0px)";
+  function knip(dicht) {
+    return "inset(0px 0px " + (dicht ? "100%" : "0%") + " 0px round 0px 0px " + navRond + " " + navRond + ")";
+  }
+  window.addEventListener("resize", function () { if (open) meetNav(); });
 
   var inhoud = function () { return paneel.querySelectorAll(".lmo-menu-inner > *"); };
   var vangnet = 0;
   // Animeert de clip-path vanaf waar hij nu is (ook als je halverwege
   // opnieuw tikt), in plaats van terug te springen naar het begin.
   function clipNaar(doel, vars) {
-    gsap.killTweensOf(paneel);
-    if (!paneel.style.clipPath) gsap.set(paneel, { clipPath: VOL });
-    return gsap.to(paneel, Object.assign({ clipPath: doel, ease: "power3.inOut" }, vars));
+    gsap.killTweensOf(blad);
+    if (!blad.style.clipPath) gsap.set(blad, { clipPath: knip(false) });
+    return gsap.to(blad, Object.assign({ clipPath: doel, ease: "power3.inOut" }, vars));
   }
 
   function openMenu() {
@@ -1394,15 +1407,18 @@ LMO.eenmalig(function mobielMenu() {
     clearTimeout(vangnet);
     var wasDicht = paneel.hidden;
     paneel.hidden = false;
-    document.documentElement.classList.add("lmo-menu-open", "lmo-menu-lock");
+    document.documentElement.classList.add("lmo-menu-open", "lmo-menu-lock", "lmo-menu-uit-nav");
+    meetNav();
     knop.setAttribute("aria-expanded", "true");
     zetKnop(false);
     if (window.lmoLenis) window.lmoLenis.stop();
     if (gsap && !stil.matches) {
       gsap.killTweensOf(inhoud());
       gsap.set(inhoud(), { clearProps: "opacity,visibility" });
-      if (wasDicht) gsap.set(paneel, { clipPath: knopVorm() });
-      clipNaar(VOL, { duration: 0.7, onComplete: function () { gsap.set(paneel, { clearProps: "clipPath" }); } });
+      if (wasDicht) gsap.set(blad, { clipPath: knip(true) });
+      if (wasDicht) gsap.set(scrim, { autoAlpha: 0 });
+      clipNaar(knip(false), { duration: 0.6, ease: "expo.out", onComplete: function () { gsap.set(blad, { clearProps: "clipPath" }); } });
+      gsap.to(scrim, { autoAlpha: 1, duration: 0.3, ease: "power1.out", overwrite: true });
       gsap.fromTo(paneel.querySelectorAll(".lmo-menu-search, .lmo-menu-list li, .lmo-menu-actions > *"),
         { autoAlpha: 0, y: "1rem" },
         { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.035, delay: wasDicht ? 0.35 : 0, overwrite: true, clearProps: "transform,opacity,visibility" });
@@ -1421,18 +1437,19 @@ LMO.eenmalig(function mobielMenu() {
       if (open) return;
       clearTimeout(vangnet);
       paneel.hidden = true;
-      document.documentElement.classList.remove("lmo-menu-lock");
+      document.documentElement.classList.remove("lmo-menu-lock", "lmo-menu-uit-nav");
       // Niet weer laten scrollen als het zoeken intussen open is.
       if (window.lmoLenis && !document.documentElement.classList.contains("lmo-search-open")) window.lmoLenis.start();
       if (gsap) {
-        gsap.set(paneel, { clearProps: "clipPath" });
+        gsap.set(blad, { clearProps: "clipPath" });
         gsap.set(inhoud(), { clearProps: "opacity,visibility" });
       }
     };
     if (gsap && !stil.matches) {
       gsap.killTweensOf(paneel.querySelectorAll(".lmo-menu-search, .lmo-menu-list li, .lmo-menu-actions > *"));
       gsap.to(inhoud(), { autoAlpha: 0, duration: 0.15, ease: "power1.in", overwrite: true });
-      clipNaar(knopVorm(), { duration: 0.55, delay: 0.05, onComplete: klaar });
+      clipNaar(knip(true), { duration: 0.4, delay: 0.05, ease: "power3.in", onComplete: klaar });
+      gsap.to(scrim, { autoAlpha: 0, duration: 0.3, delay: 0.1, overwrite: true });
       clearTimeout(vangnet);
       vangnet = setTimeout(klaar, 1000);
     } else klaar();
@@ -1447,6 +1464,7 @@ LMO.eenmalig(function mobielMenu() {
     if (e.key === " ") { e.preventDefault(); knop.click(); }
   });
 
+  scrim.addEventListener("click", function () { sluit(true); });
   paneel.addEventListener("click", function (e) {
     var a = e.target.closest("a");
     if (a) sluit(false);  // naar een link of anker: menu dicht

@@ -824,23 +824,44 @@ button.chip {
   position: fixed;
   inset: 0;
   z-index: 99;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  background-color: var(--_kleuren---groen--900, #182a12);
-  color: var(--_kleuren---neutraal--wit, #fff);
   font-family: var(--_typografie---font--sans, "Google Sans Flex", Arial, sans-serif);
-  will-change: clip-path;
+  color: var(--_kleuren---groen--950, #060f05);
 }
 .lmo-menu[hidden] { display: none; }
+.lmo-menu-scrim { position: absolute; inset: 0; background-color: rgba(6, 15, 5, 0.2); }
+/* Het witte blad klapt uit de navbalk: zelfde breedte, direct eronder
+   (maten via --lmo-nav-* uit lmo.js), nav verliest zijn onderste hoeken. */
+.lmo-menu-blad {
+  position: absolute;
+  top: var(--lmo-nav-onder, 4.625rem);
+  left: var(--lmo-nav-links, 0.75rem);
+  right: var(--lmo-nav-rechts, 0.75rem);
+  max-height: calc(100% - var(--lmo-nav-onder, 4.625rem) - var(--lmo-nav-links, 0.75rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--_kleuren---neutraal--wit, #fff);
+  border-radius: 0 0 var(--lmo-nav-rond, 0.5rem) var(--lmo-nav-rond, 0.5rem);
+  will-change: clip-path;
+}
+.lmo-menu-blad::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.25rem;
+  right: 1.25rem;
+  height: 1px;
+  background-color: var(--_kleuren---zand--200, #e8e3d9);
+}
+.lmo-menu-uit-nav .nav { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .lmo-menu-inner {
   display: flex;
   flex-direction: column;
-  row-gap: 1.75rem;
+  row-gap: 1.5rem;
   width: 100%;
   max-width: 36rem;
-  padding: 6.5625rem 1.25rem 2.5rem;
+  padding: 1.5rem 1.25rem 1.75rem;
 }
-@media (min-width: 768px) { .lmo-menu-inner { padding: 8rem 2rem 3rem; } }
+@media (min-width: 768px) { .lmo-menu-inner { padding: 2rem 2rem 2.5rem; } }
 .lmo-menu-search .search-field { height: 3.25rem; }
 .lmo-menu-search .search-input { font-size: 1rem; }
 
@@ -850,8 +871,8 @@ button.chip {
   align-items: center;
   column-gap: 1rem;
   padding: 1.0625rem 0;
-  border-bottom: 1px solid rgba(240, 238, 229, 0.14);
-  color: var(--_kleuren---neutraal--wit, #fff);
+  border-bottom: 1px solid var(--_kleuren---zand--200, #e8e3d9);
+  color: var(--_kleuren---groen--950, #060f05);
   text-decoration: none;
 }
 .lmo-menu-number {
@@ -861,10 +882,10 @@ button.chip {
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.03em;
-  color: var(--_kleuren---koraal--500, #f28658);
+  color: var(--_kleuren---koraal--700, #a14a22);
 }
 .lmo-menu-text { flex: 1 1 0%; font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.01em; }
-.lmo-menu-arrow { display: flex; color: var(--_kleuren---koraal--500, #f28658); transition: transform 0.4s var(--lmo-ease); }
+.lmo-menu-arrow { display: flex; color: var(--_kleuren---koraal--700, #a14a22); transition: transform 0.4s var(--lmo-ease); }
 .lmo-menu-link:hover .lmo-menu-arrow,
 .lmo-menu-link:focus-visible .lmo-menu-arrow { transform: translateX(0.25rem); }
 .lmo-menu-link:focus-visible { outline: 2px solid var(--_kleuren---koraal--500, #f28658); outline-offset: 2px; }
@@ -873,6 +894,7 @@ button.chip {
 .lmo-menu-button { width: 100%; }
 .lmo-menu-button .button-pill { flex: 1 1 0%; justify-content: center; color: var(--_kleuren---groen--950, #060f05); }
 .lmo-menu-button .button-arrow { color: var(--_kleuren---groen--950, #060f05); }
+.lmo-menu .lmo-menu-mail { color: var(--_kleuren---groen--950, #060f05); }
 
 /* Nav tijdens het menu: alleen logo en "Sluiten" (zoals in Figma) */
 .lmo-menu-open .nav .search-button { display: none; }
