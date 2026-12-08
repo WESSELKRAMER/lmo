@@ -197,9 +197,7 @@
   }
 
   var bewegingUit = window.matchMedia("(prefers-reduced-motion: reduce)");
-  // Vanaf tablet klapt het paneel uit de navbalk: zelfde breedte, sluit
-  // er direct onder aan. Mobiel blijft het een paneel over het hele scherm.
-  var alsNav = window.matchMedia("(min-width: 768px)");
+  // Het paneel klapt uit de navbalk: zelfde breedte, sluit er direct onder aan.
   var navRond = "0px";
   function meetNav() {
     var nav = document.querySelector(".nav");
@@ -462,10 +460,7 @@
     if (gsap && !bewegingUit.matches) {
       gsap.killTweensOf([overlay.querySelector(".search-scrim"), paneel]);
       gsap.fromTo(overlay.querySelector(".search-scrim"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: "power1.out" });
-      if (alsNav.matches) {
-        gsap.set(paneel, { yPercent: 0 });
-        gsap.fromTo(paneel, { clipPath: knip(true) }, { clipPath: knip(false), duration: 0.6, ease: "expo.out", clearProps: "clipPath" });
-      } else gsap.fromTo(paneel, { yPercent: -100 }, { yPercent: 0, duration: 0.6, ease: "expo.out" });
+      gsap.fromTo(paneel, { clipPath: knip(true) }, { clipPath: knip(false), duration: 0.6, ease: "expo.out", clearProps: "clipPath" });
       gsap.fromTo(overlay.querySelectorAll(".search-inner > *"), { autoAlpha: 0, y: "1rem" },
         { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.04, delay: 0.15, clearProps: "transform,opacity,visibility" });
     }
@@ -489,8 +484,7 @@
     var gsap = window.gsap;
     if (gsap && !bewegingUit.matches) {
       gsap.to(overlay.querySelector(".search-scrim"), { autoAlpha: 0, duration: 0.25 });
-      if (alsNav.matches) gsap.fromTo(paneel, { clipPath: knip(false) }, { clipPath: knip(true), duration: 0.4, ease: "power3.in", onComplete: klaar });
-      else gsap.to(paneel, { yPercent: -100, duration: 0.4, ease: "power3.in", onComplete: klaar });
+      gsap.fromTo(paneel, { clipPath: knip(false) }, { clipPath: knip(true), duration: 0.4, ease: "power3.in", onComplete: klaar });
       setTimeout(klaar, 500);  // ook als de animatie niet afloopt (bijv. tab op de achtergrond)
     } else klaar();
     var terug = trigger || laatsteFocus;
