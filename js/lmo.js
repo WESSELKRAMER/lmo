@@ -2469,6 +2469,11 @@ LMO.pagina(function gemeentenTegels(root) {
 LMO.pagina(function praktijkOverzicht(root) {
   var sectie = root.querySelector('[data-pv="sectie"]');
   if (!sectie) return;
+  // De kaart linkt naar de collectiepagina; de slug maakt er het juiste item van.
+  sectie.querySelectorAll("a[data-pv-slug]").forEach(function (a) {
+    var slug = a.getAttribute("data-pv-slug");
+    if (slug) a.setAttribute("href", "/praktijkvoorbeeld/" + slug);
+  });
   var balk = sectie.querySelector('[data-pv="filters"]');
   var items = Array.prototype.slice.call(sectie.querySelectorAll(".w-dyn-item"));
   if (!balk || !items.length) return;
