@@ -2753,3 +2753,32 @@ main > .section.page-hero.is-dark[data-hero="groen"] .breadcrumb { position: sta
 .practice-card-photo[data-pv="foto"].w-dyn-bind-empty + [data-pv="foto-gemeente"] { display: block; }
 [data-pv="sectie"] .w-dyn-item[hidden] { display: none; }
 [data-pv="sectie"] .practice-card { height: 100%; }
+
+/* ---------------------------------------------------------------
+   Zoeken klapt uit de navbalk (vanaf 768px): het paneel heeft de
+   breedte van .nav en sluit er direct onder aan, de nav verliest zijn
+   onderste hoeken. Maten komen uit zoeken.js (--lmo-nav-*).
+   --------------------------------------------------------------- */
+@media (min-width: 768px) {
+  .search-panel {
+    position: absolute;
+    top: var(--lmo-nav-onder, 5.5rem);
+    left: var(--lmo-nav-links, 1.3125rem);
+    right: var(--lmo-nav-rechts, 1.3125rem);
+    max-height: calc(100% - var(--lmo-nav-onder, 5.5rem) - var(--lmo-nav-links, 1.3125rem));
+    padding: 2.5rem 0 3rem;
+    background-color: var(--_kleuren---neutraal--wit, #fff);
+    border-radius: 0 0 var(--lmo-nav-rond, 0.4375rem) var(--lmo-nav-rond, 0.4375rem);
+  }
+  .search-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 1.25rem;
+    right: 1.25rem;
+    height: 1px;
+    background-color: var(--_kleuren---zand--200, #e8e3d9);
+  }
+  .search-inner { width: min(79.4vw, var(--_typografie---ruimte--max-breedte, 120rem)); }
+  .lmo-zoek-uit-nav .nav { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+}

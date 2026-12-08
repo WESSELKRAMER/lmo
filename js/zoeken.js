@@ -197,6 +197,24 @@
   }
 
   var bewegingUit = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // Vanaf tablet klapt het paneel uit de navbalk: zelfde breedte, sluit
+  // er direct onder aan. Mobiel blijft het een paneel over het hele scherm.
+  var alsNav = window.matchMedia("(min-width: 768px)");
+  var navRond = "0px";
+  function meetNav() {
+    var nav = document.querySelector(".nav");
+    if (!nav || !overlay) return;
+    var r = nav.getBoundingClientRect();
+    var cs = getComputedStyle(nav);
+    navRond = cs.borderTopLeftRadius || "0px";
+    overlay.style.setProperty("--lmo-nav-onder", r.bottom + "px");
+    overlay.style.setProperty("--lmo-nav-links", r.left + "px");
+    overlay.style.setProperty("--lmo-nav-rechts", Math.max(0, document.documentElement.clientWidth - r.right) + "px");
+    overlay.style.setProperty("--lmo-nav-rond", navRond);
+  }
+  function knip(dicht) {
+    return "inset(0px 0px " + (dicht ? "100%" : "0%") + " 0px round 0px 0px " + navRond + " " + navRond + ")";
+  }
 
   /* =================================================================
      OVERLAY
@@ -431,7 +449,8 @@
       teken();
     });
     overlay.hidden = false;
-    document.documentElement.classList.add("lmo-search-open");
+    document.documentElement.classList.add("lmo-search-open", "lmo-zoek-uit-nav");
+    meetNav();
     if (trigger) {
       trigger.setAttribute("aria-expanded", "true");
       trigger.setAttribute("aria-label", "Zoeken sluiten");
@@ -442,7 +461,10 @@
     if (gsap && !bewegingUit.matches) {
       gsap.killTweensOf([overlay.querySelector(".search-scrim"), paneel]);
       gsap.fromTo(overlay.querySelector(".search-scrim"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: "power1.out" });
-      gsap.fromTo(paneel, { yPercent: -100 }, { yPercent: 0, duration: 0.6, ease: "expo.out" });
+      if (alsNav.matches) {
+        gsap.set(paneel, { yPercent: 0 });
+        gsap.fromTo(paneel, { clipPath: knip(true) }, { clipPath: knip(false), duration: 0.6, ease: "expo.out", clearProps: "clipPath" });
+      } else gsap.fromTo(paneel, { yPercent: -100 }, { yPercent: 0, duration: 0.6, ease: "expo.out" });
       gsap.fromTo(overlay.querySelectorAll(".search-inner > *"), { autoAlpha: 0, y: "1rem" },
         { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.04, delay: 0.15, clearProps: "transform,opacity,visibility" });
     }
@@ -458,11 +480,16 @@
       trigger.setAttribute("aria-label", "Zoeken");
     }
     if (window.lmoLenis) window.lmoLenis.start();
-    var klaar = function () { if (!open) overlay.hidden = true; };
+    var klaar = function () {
+      if (open) return;
+      overlay.hidden = true;
+      document.documentElement.classList.remove("lmo-zoek-uit-nav");
+    };
     var gsap = window.gsap;
     if (gsap && !bewegingUit.matches) {
       gsap.to(overlay.querySelector(".search-scrim"), { autoAlpha: 0, duration: 0.25 });
-      gsap.to(paneel, { yPercent: -100, duration: 0.4, ease: "power3.in", onComplete: klaar });
+      if (alsNav.matches) gsap.fromTo(paneel, { clipPath: knip(false) }, { clipPath: knip(true), duration: 0.4, ease: "power3.in", onComplete: klaar });
+      else gsap.to(paneel, { yPercent: -100, duration: 0.4, ease: "power3.in", onComplete: klaar });
       setTimeout(klaar, 500);  // ook als de animatie niet afloopt (bijv. tab op de achtergrond)
     } else klaar();
     var terug = trigger || laatsteFocus;
@@ -476,6 +503,7 @@
       window.LMO.zoek = openOverlay;                           // mobiel menu en andere zoekvelden
     }
     window.lmoZoek = openOverlay;
+    window.addEventListener("resize", function () { if (open) meetNav(); });
     // Met pijltjes gekozen opties volgen bij Enter; muis-hover niet.
     invoer.addEventListener("keydown", function (e) {
       if ((e.key === "ArrowDown" || e.key === "ArrowUp") && opties[actief]) {
