@@ -2724,3 +2724,15 @@ main > .section.page-hero.is-dark[data-hero="groen"] .breadcrumb { position: sta
 @media (prefers-reduced-motion: reduce) {
   [data-artikel="download"]:hover [data-artikel="download-actie"] :is(.button-roll-text, .button-arrow svg) { transform: none !important; }
 }
+
+/* Kop-animatie (h1–h4): woorden schuiven uit een masker omhoog. De padding
+   met negatieve marge houdt accenten en staartjes (É, g, j) binnen het masker
+   zonder de regelhoogte te veranderen. */
+.lmo-kop-woord {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.12em 0.04em 0.14em;
+  margin: -0.12em -0.04em -0.14em;
+}
+.lmo-kop-binnen { display: inline-block; }

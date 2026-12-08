@@ -478,6 +478,27 @@ LMO.pagina(function animaties(root) {
     });
   });
 
+  /* Koppen (h1–h4): elk woord schuift uit een masker omhoog als de kop in
+     beeld komt. Niet in kaarten die al per stuk binnenkomen (stagger), niet
+     in menu, footer, zoekvenster of verborgen delen. Uitzetten per kop:
+     data-lmo-kop="uit". */
+  mm.add("(prefers-reduced-motion: no-preference)", function () {
+    var uit = "nav, footer, dialog, [role='dialog'], [aria-hidden='true'], #lmo-zoek, " +
+              "[data-lmo-zoektitel], [data-lmo-kop='uit'], [data-lmo-stagger] > *";
+    gsap.utils.toArray("h1, h2, h3, h4", root).forEach(function (kop) {
+      if (kop.closest(uit) || kop.hasAttribute("data-lmo-kop") || !kop.textContent.trim()) return;
+      var binnen = lmoKopWoorden(kop);
+      if (!binnen.length) return;
+      gsap.from(binnen, {
+        yPercent: 110,
+        duration: 0.9,
+        ease: "power4.out",
+        stagger: { amount: Math.min(0.35, binnen.length * 0.05) },
+        scrollTrigger: { trigger: kop, start: "top 90%", once: true }
+      });
+    });
+  });
+
   /* Hero-vormen — Figma: "elke 2,5 s schuiven de vormen één vak met de
      klok mee (ease in-out, 0,9 s); elke vorm draait per stap 90° mee".
      Raster 2×2: boog linksboven, cirkel rechtsboven, blad linksonder,
@@ -2783,6 +2804,36 @@ function runPageEnterAnimation(next){
   return new Promise(resolve => {
     tl.call(resolve, null, "pageReady");
   });
+}
+
+// Kop opdelen in woorden voor de kop-animatie. Elementen in de kop (links,
+// <em>, <br>) blijven staan; alleen tekst wordt per woord verpakt in
+// .lmo-kop-woord (masker) > .lmo-kop-binnen (beweegt). Geeft de binnenkanten terug.
+function lmoKopWoorden(kop) {
+  kop.setAttribute("data-lmo-kop", "");
+  var teksten = [];
+  var loper = document.createTreeWalker(kop, NodeFilter.SHOW_TEXT);
+  while (loper.nextNode()) teksten.push(loper.currentNode);
+  var binnen = [];
+  teksten.forEach(function (node) {
+    var delen = node.nodeValue.split(/(\s+)/);
+    if (delen.length === 1 && !delen[0]) return;
+    var frag = document.createDocumentFragment();
+    delen.forEach(function (deel) {
+      if (!deel) return;
+      if (/^\s+$/.test(deel)) { frag.appendChild(document.createTextNode(deel)); return; }
+      var w = document.createElement("span");
+      w.className = "lmo-kop-woord";
+      var b = document.createElement("span");
+      b.className = "lmo-kop-binnen";
+      b.textContent = deel;
+      w.appendChild(b);
+      frag.appendChild(w);
+      binnen.push(b);
+    });
+    node.parentNode.replaceChild(frag, node);
+  });
+  return binnen;
 }
 
 // Zet de naam in het label als losse letters (per woord gegroepeerd, zodat
