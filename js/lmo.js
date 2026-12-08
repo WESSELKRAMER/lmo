@@ -58,6 +58,8 @@ LMO.eenmalig(function lenis() {
       gsap.ticker.add(tick);
       gsap.ticker.lagSmoothing(0);
       window.lmoLenis = lenis;
+      // Page loader loopt nog: Lenis pas na het wegschuiven vrijgeven.
+      if (document.documentElement.classList.contains("lmo-scroll-slot")) lenis.stop();
 
       // Opruimen als de gebruiker alsnog 'minder beweging' aanzet.
       return function () {
@@ -2538,15 +2540,22 @@ function lmoLoader() {
   el.setAttribute("aria-hidden", "true");
   el.innerHTML = '<div class="lmo-loader__logo"></div>';
   document.body.appendChild(el);
+  // Scrollen staat uit zolang het paneel er staat (CSS: html.lmo-scroll-slot).
+  html.classList.add("lmo-scroll-slot");
   html.classList.remove("lmo-laden");
+  var vrij = function () {
+    html.classList.remove("lmo-scroll-slot");
+    if (window.lmoLenis) window.lmoLenis.start();
+  };
 
   var main = document.querySelector('[data-barba="container"]') || document.querySelector("main");
   var weg = false;
   var klaar = function () {
     if (weg) return;
     weg = true;
-    if (reducedMotion || !gsap) { el.remove(); return; }
-    gsap.to(el, { yPercent: -100, duration: 1, ease: LMO.ease, onComplete: function () { el.remove(); } });
+    el.classList.add("is-weg");
+    if (reducedMotion || !gsap) { el.remove(); vrij(); return; }
+    gsap.to(el, { yPercent: -100, duration: 1, ease: LMO.ease, onComplete: function () { el.remove(); vrij(); } });
     if (main) gsap.from(main, { y: "15vh", duration: 1, ease: LMO.ease, clearProps: "transform" });
   };
   if (reducedMotion || !window.lottie) { setTimeout(klaar, 150); return; }

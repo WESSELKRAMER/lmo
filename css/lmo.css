@@ -68,7 +68,9 @@ html { font-size: 16px; }
 html.lenis,
 html.lenis body { height: auto; }
 
-.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+/* hidden i.p.v. clip: alleen een scrollcontainer houdt de ruimte van
+   scrollbar-gutter vast, dus zo verspringt de pagina niet bij stoppen. */
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: hidden; }
 
 .lenis [data-lenis-prevent],
 .lenis [data-lenis-prevent-wheel],
@@ -1949,6 +1951,11 @@ html.lmo-laden::after {
   background-color: var(--_kleuren---groen--900, #182a12);
   pointer-events: none;
 }
+/* Tijdens de loader niet scrollen; de scrollbalkruimte blijft
+   (html heeft scrollbar-gutter: stable). */
+html.lmo-laden, html.lmo-scroll-slot { overflow: hidden; }
+html.lmo-scroll-slot body { overscroll-behavior: none; }
+.lmo-loader:not(.is-weg) { pointer-events: auto; touch-action: none; }
 .lmo-loader__logo { width: clamp(10rem, 24vw, 20rem); aspect-ratio: 991 / 389; }
 .lmo-loader__logo svg { display: block; }
 
