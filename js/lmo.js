@@ -2461,6 +2461,71 @@ LMO.pagina(function gemeentenTegels(root) {
     .catch(function () {});
 });
 
+/* ---------------------------------------------------------------
+   Praktijkvoorbeelden-overzicht (collectie Praktijkvoorbeelden):
+   filterknoppen per thema boven de kaarten, met aantallen.
+   ?thema=Taal in de url zet een filter vooraf aan.
+   --------------------------------------------------------------- */
+LMO.pagina(function praktijkOverzicht(root) {
+  var sectie = root.querySelector('[data-pv="sectie"]');
+  if (!sectie) return;
+  var balk = sectie.querySelector('[data-pv="filters"]');
+  var items = Array.prototype.slice.call(sectie.querySelectorAll(".w-dyn-item"));
+  if (!balk || !items.length) return;
+
+  var themaVan = function (item) {
+    var el = item.querySelector('[data-pv="thema"]');
+    return el ? el.textContent.trim() : "";
+  };
+  var tellingen = {};
+  items.forEach(function (item) {
+    var t = themaVan(item);
+    item.setAttribute("data-pv-thema", t);
+    if (t) tellingen[t] = (tellingen[t] || 0) + 1;
+  });
+  var themas = Object.keys(tellingen).sort(function (a, b) {
+    return tellingen[b] - tellingen[a] || a.localeCompare(b, "nl");
+  });
+  if (themas.length < 2) return;
+
+  balk.textContent = "";
+  balk.classList.add("search-filters");
+  balk.setAttribute("aria-label", "Filter op thema");
+  var knoppen = [];
+  var maak = function (label, waarde, aantal) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "search-filter";
+    b.setAttribute("data-waarde", waarde);
+    b.appendChild(document.createTextNode(label));
+    var n = document.createElement("span");
+    n.className = "search-filter-count";
+    n.textContent = aantal;
+    b.appendChild(n);
+    b.addEventListener("click", function () { kies(waarde); });
+    balk.appendChild(b);
+    knoppen.push(b);
+  };
+  var kies = function (waarde) {
+    knoppen.forEach(function (b) {
+      var aan = b.getAttribute("data-waarde") === waarde;
+      b.classList.toggle("is-active", aan);
+      b.setAttribute("aria-pressed", aan ? "true" : "false");
+    });
+    items.forEach(function (item) {
+      item.hidden = !!waarde && item.getAttribute("data-pv-thema") !== waarde;
+    });
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  };
+  maak("Alles", "", items.length);
+  themas.forEach(function (t) { maak(t, t, tellingen[t]); });
+
+  var vooraf = "";
+  try { vooraf = new URLSearchParams(location.search).get("thema") || ""; } catch (e) {}
+  var match = themas.filter(function (t) { return t.toLowerCase() === vooraf.toLowerCase(); })[0] || "";
+  kies(match);
+});
+
 LMO.pagina(function logoMarquee(root) {
   var track = root.querySelector(".logos-track");
   if (!track) return;

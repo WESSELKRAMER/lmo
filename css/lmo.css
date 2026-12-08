@@ -2736,3 +2736,20 @@ main > .section.page-hero.is-dark[data-hero="groen"] .breadcrumb { position: sta
   margin: -0.12em -0.04em -0.14em;
 }
 .lmo-kop-binnen { display: inline-block; }
+
+/* ---------------------------------------------------------------
+   Praktijkvoorbeelden-overzicht (collectie): kaartjes uit de CMS,
+   filterknoppen via lmo.js. Zonder eigen foto toont de kaart de
+   herofoto van de gemeente.
+   --------------------------------------------------------------- */
+[data-pv="sectie"] .overview-header { flex-wrap: wrap; gap: 1rem; }
+[data-pv="gemeente"] > div,
+[data-pv="thema"] > div { display: inline; }
+[data-pv="thema"]::before { content: " · "; }
+[data-pv="thema"]:has(> .w-dyn-bind-empty)::before,
+[data-pv="gemeente"]:has(> .w-dyn-bind-empty) + [data-pv="thema"]::before { content: none; }
+.practice-card-photo[data-pv="foto-gemeente"] { display: none; }
+.practice-card-photo[data-pv="foto"].w-dyn-bind-empty { display: none; }
+.practice-card-photo[data-pv="foto"].w-dyn-bind-empty + [data-pv="foto-gemeente"] { display: block; }
+[data-pv="sectie"] .w-dyn-item[hidden] { display: none; }
+[data-pv="sectie"] .practice-card { height: 100%; }
