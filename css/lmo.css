@@ -2652,16 +2652,22 @@ main > .section.page-hero.is-dark[data-hero="groen"] .breadcrumb { position: sta
 .list-grid__link:hover .list-grid__cta .button-arrow .button-arrow-in { transform: translateX(0); }
 .list-grid__link:hover .list-grid__cta :is(.button-pill, .button-arrow) { background-color: var(--_kleuren---groen--800, #2d3e27); }
 
-/* Statement op donkergroen (Over ons, "Onze visie"): maximaal 90rem, gecentreerd. */
-.section[data-achtergrond="donker"]:has(> .statement) {
+/* Statement op donkergroen (Over ons, "Onze visie") en Speerpunten op een
+   gemeentepagina: maximaal 90rem, gecentreerd. */
+.section[data-achtergrond="donker"]:has(> .statement),
+.section[data-gemeente="speerpunten"] {
   width: calc(100% - 4rem);
   max-width: 90rem;
   margin-left: auto;
   margin-right: auto;
 }
 @media (max-width: 767px) {
-  .section[data-achtergrond="donker"]:has(> .statement) { width: calc(100% - 2rem); }
+  .section[data-achtergrond="donker"]:has(> .statement),
+  .section[data-gemeente="speerpunten"] { width: calc(100% - 2rem); }
 }
+
+/* Gemeentepagina "In cijfers": donker zand in plaats van wit. */
+.section.is-white:has(> .stats) { background-color: var(--_kleuren---zand--200, #e8e3d9); }
 
 /* Kenmerken (icoon, titel, tekst) op een witte section: lichtgrijze kaart. */
 :is(.section[data-achtergrond="wit"], .section.is-white:not([data-achtergrond])) .feature {
