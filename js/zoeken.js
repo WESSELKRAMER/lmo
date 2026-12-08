@@ -207,9 +207,10 @@
     var r = nav.getBoundingClientRect();
     var cs = getComputedStyle(nav);
     navRond = cs.borderTopLeftRadius || "0px";
-    overlay.style.setProperty("--lmo-nav-onder", r.bottom + "px");
-    overlay.style.setProperty("--lmo-nav-links", r.left + "px");
-    overlay.style.setProperty("--lmo-nav-rechts", Math.max(0, document.documentElement.clientWidth - r.right) + "px");
+    var o = overlay.getBoundingClientRect();  // rand van de overlay, niet van het venster (scrollbalk)
+    overlay.style.setProperty("--lmo-nav-onder", (r.bottom - o.top) + "px");
+    overlay.style.setProperty("--lmo-nav-links", (r.left - o.left) + "px");
+    overlay.style.setProperty("--lmo-nav-rechts", Math.max(0, o.right - r.right) + "px");
     overlay.style.setProperty("--lmo-nav-rond", navRond);
   }
   function knip(dicht) {
