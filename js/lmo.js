@@ -2807,7 +2807,9 @@ function runPageLeaveAnimation(current, next) {
   const transitionLabel = transitionWrap.querySelector("[data-transition-label]");
   const transitionLabelText = transitionWrap.querySelector("[data-transition-label-text]");
 
-  const nextPageName = next.getAttribute("data-page-name")
+  let nextPageName = next.getAttribute("data-page-name")
+  // Thema-template heeft vast "Thema" als naam: toon de naam van het thema zelf.
+  if (nextPageName === "Thema") nextPageName = lmoPaginaNaam(next) || nextPageName;
   // Naar een gemeentepagina: het logo van de gemeente in plaats van de naam.
   const logo = lmoTransitieLogo(next);
   let tekens;
