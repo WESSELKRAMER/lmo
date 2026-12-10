@@ -2830,3 +2830,19 @@ main > .section.page-hero.is-dark[data-hero="groen"] .breadcrumb { position: sta
 /* Ankers (zoals /#nieuwsbrief) komen onder de zwevende nav uit, met lucht */
 html { scroll-padding-top: 8rem; }
 @media (max-width: 767px) { html { scroll-padding-top: 6rem; } }
+
+/* Zwevende blokken (wit, zand-donker, donker) maximaal 90rem, gecentreerd,
+   net als nieuwsbrief, CTA-banner en statement. Hero's blijven breed. */
+.section:is([data-achtergrond="wit"], [data-achtergrond="zand-donker"], [data-achtergrond="donker"],
+    .is-white:not([data-achtergrond]), .is-dark:not([data-achtergrond]),
+    .is-white[data-achtergrond=""], .is-dark[data-achtergrond=""]):not(.page-hero) {
+  width: calc(100% - 4rem);
+  max-width: 90rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 767px) {
+  .section:is([data-achtergrond="wit"], [data-achtergrond="zand-donker"], [data-achtergrond="donker"],
+      .is-white:not([data-achtergrond]), .is-dark:not([data-achtergrond]),
+      .is-white[data-achtergrond=""], .is-dark[data-achtergrond=""]):not(.page-hero) { width: calc(100% - 2rem); }
+}
