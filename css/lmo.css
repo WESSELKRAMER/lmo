@@ -1242,6 +1242,8 @@ html { scrollbar-gutter: stable; }
   margin-left: 0 !important;
   margin-right: 0 !important;
   border-radius: 0 !important;
+  width: auto !important;
+  max-width: none !important;
 }
 
 /* Twee routes: secundaire CTA met label onderaan de kaart (de kaart zelf is de link) */
@@ -1404,6 +1406,8 @@ main:has([data-gemeente]) .section:has(.stats-row):not(:has(.stat-number:not(:em
   margin-left: 0 !important;
   margin-right: 0 !important;
   border-radius: 0 !important;
+  width: auto !important;
+  max-width: none !important;
 }
 
 /* Gemeentepagina: websiteknop als secundaire CTA in de zijkolom;
